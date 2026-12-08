@@ -14,5 +14,6 @@
 ## Dual Formal Verification
 
 - **Layer 1 (Lean 4.36.0, zero-Mathlib `Init`-only):** `lean -DwarningAsError=true lean/BohrBochnerOpticalBlochCurvature.lean` — 30/30 theorems (`thm01`–`thm30`), 0 `sorry`, 0 warnings, 0 custom axioms.
-- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$ Python):** `python3 verify/verify_zero_float.py` — 6/6 suites PASS, `ZERO_FLOAT_AST_CLEAN`, deterministic certificate `verify/c27_exact_certificate.json` (`master_sha256 = 3480fa27a9a511f250bab46e1986ae93b06caef2cf3eb590f75e3a9f46fbf3da`).
+- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$ Python):** `python3 verify/verify_zero_float.py` — 6/6 suites PASS, `ZERO_FLOAT_AST_CLEAN`, deterministic certificate `verify/c27_exact_certificate.json` (`master_sha256 = 1aea21c7f9f1d34c1bbe6b4862c499a5dcd25330147a8e708d9ca33d5b54c046`).
+- **Layer 3 (Reproducible Floating-Point Benchmarks & Figures):** `python3 scripts/reproduce_numerics.py` and `python3 scripts/generate_figures.py` reproduce every decimal estimate in Tables 1–2, Remarks 3.2 & 4.2, and Figures 1–2.
 - **Pytest suite:** `pytest -q tests/test_c27.py`

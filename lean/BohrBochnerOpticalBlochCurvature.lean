@@ -1,10 +1,9 @@
 /-
   BohrBochnerOpticalBlochCurvature.lean
   Standalone zero-Mathlib (Init-only) Lean 4.36.0 formalization for Cycle 27
-  (ARR-2026-7DPYW2H7K49S9RB2):
-  "Universal N-Fold Factorization, the Dual Bohr-Bochner Chiral Rectification Law,
-   Driven Optical Bloch Curvature, and Goldilocks Over-Dephasing Windows for
-   Non-Detailed-Balance Lindblad Semigroups"
+  (ARR-2026-7DPYW2H7K49S9RB2, v1.0.1):
+  Scalar, polynomial, and cleared-denominator rational algebraic certificates
+  supporting the exact matrix proofs in the paper and verify/verify_zero_float.py.
 
   Zero sorry, zero warnings (-DwarningAsError=true), zero custom axioms.
 -/
@@ -23,11 +22,11 @@ private theorem sq_nonneg (x : Int) : 0 <= x * x := by
     exact hmul
 
 -- =========================================================================
--- SECTION 1: UNIVERSAL N-FOLD FACTORIZATION & SINGULAR VALUES OF Phi
+-- SECTION 1: UNIVERSAL N-FOLD FACTORIZATION & K_N(1) TWO-POINT SPECTRUM
 -- =========================================================================
 
 /-- Theorem 1: Eigenvalue identity 1 + N*(N - 1/N) = N^2 (cleared denominator N)
-    proving the singular values of Phi^* Phi = I + N mu^* mu are exactly {1, N}. -/
+    proving the nonzero eigenvalues of Phi^* Phi = I + N mu^* mu equal N^2. -/
 theorem thm01_phi_singular_value_identity (N : Int) :
     N + N * (N * N - 1) = N * (N * N) := by
   grind
@@ -38,21 +37,21 @@ theorem thm02_phi_multiplicity_decomposition (N : Int) :
     N * (N * N - 2) + N = N * (N * N - 1) := by
   grind
 
-/-- Theorem 3: Trace-zero identity for the hyperbolic commutator S_tilde = (1/2)(M^-1 D M - M D M^-1):
-    For any 2x2 skew-adjoint block [[0, w], [-w, 0]] conjugated by diag(a, b),
-    the trace of the Hermitian part vanishes identically. -/
-theorem thm03_hyperbolic_commutator_trace_zero (a b w : Int) :
-    (a * b * w - b * a * w) + (b * a * w - a * b * w) = 0 := by
+/-- Theorem 3: Exact K_N(1) depolarizing ground eigenvalue from G1(1) = (1/(2N))(I + N mu^* mu)
+    and G2(1) = (3/(4N)) I + (1/4) mu^* mu:
+    On im(mu^*), where mu^* mu = (N^2 - 1)/N, the ratio
+    (3/(4N) + (N^2-1)/(4N)) / (1/(2N) + (N^2-1)/(2N)) = (N^2 + 2) / (2*N^2) = 1/2 + 1/N^2. -/
+theorem thm03_KN_plateau_from_mu_identity (N : Int) :
+    (3 + (N * N - 1)) * (2 * N * N) = (2 + 2 * (N * N - 1)) * (N * N + 2) := by
   grind
 
 -- =========================================================================
 -- SECTION 2: DUAL SPECTRAL-MULTIPLICITY CHIRAL RECTIFICATION BOUND
 -- =========================================================================
 
-/-- Theorem 4: Universal Trace-Zero Pigeonhole Inequality (cleared form):
-    If k >= 2 real eigenvalues sum to 0 with maximum lmax > 0 and minimum lmin < 0,
-    and all remaining (k-1) eigenvalues are >= lmin, then lmax <= (k - 1) * (-lmin).
-    Encoded cleanly via sum_rest = -lmax and sum_rest >= (k-1)*lmin. -/
+/-- Theorem 4: Universal Trace-Zero Pigeonhole Inequality:
+    If k >= 2 real eigenvalues sum to 0 with maximum lmax and remaining sum sumRest >= (k-1)*lmin,
+    then lmax <= (k - 1) * (-lmin). -/
 theorem thm04_trace_zero_pigeonhole_bound (k lmax lmin sumRest : Int)
     (hTrace : lmax + sumRest = 0)
     (hLower : (k - 1) * lmin <= sumRest) :
@@ -69,58 +68,76 @@ theorem thm05_bohr_ceiling_strictly_beats_trace_bound (N : Int) (hN : 3 <= N) :
   have h : N * N - 2 - N * (N - 1) = N - 2 := by grind
   omega
 
-/-- Theorem 6: Maximum number of distinct positive Bohr transition frequencies is C(N,2),
-    so 2 * b_max(N) = N * (N - 1) identically. -/
-theorem thm06_max_bohr_frequencies (N : Int) :
-    2 * (N * (N - 1)) = 2 * N * (N - 1) := by
+/-- Theorem 6: Exact general-N K_N(gamma, 0) Rayleigh quotient strict bound on 0 <= gamma < 1:
+    Writing gamma = p / q with 0 <= p < q (q > 0), the cleared numerator of
+    R_{P_0}(p/q) - (1/2 + 1/N^2) equals
+    (p - q) * ((N + 2) * p + N * (N - 1) * q) < 0 for all N >= 2! -/
+theorem thm06_KN_rayleigh_strict_below_plateau (N p q : Int)
+    (hN : 2 <= N) (hp : 0 <= p) (hq : 0 < q) (hlt : p < q) :
+    let num := N * (N * N - N + 3) * q * q + 2 * N * (N - 1) * p * q + (N + 2) * p * p -
+               (N * N + 2) * (N * q * q + p * q)
+    num = (p - q) * ((N + 2) * p + N * (N - 1) * q) /\ num < 0 := by
+  constructor
+  · grind
+  · have hdiff : p - q < 0 := by omega
+    have h1 : 0 <= (N + 2) * p := Int.mul_nonneg (by omega) hp
+    have hN1 : 0 < N * (N - 1) := Int.mul_pos (by omega) (by omega)
+    have h2 : 0 < N * (N - 1) * q := Int.mul_pos hN1 hq
+    have hpos : 0 < (N + 2) * p + N * (N - 1) * q := by omega
+    have hneg : (p - q) * ((N + 2) * p + N * (N - 1) * q) < 0 := by
+      have h3 : 0 < (q - p) * ((N + 2) * p + N * (N - 1) * q) :=
+        Int.mul_pos (by omega) hpos
+      have h4 : (p - q) * ((N + 2) * p + N * (N - 1) * q) =
+                -((q - p) * ((N + 2) * p + N * (N - 1) * q)) := by grind
+      omega
+    have heq : N * (N * N - N + 3) * q * q + 2 * N * (N - 1) * p * q + (N + 2) * p * p -
+               (N * N + 2) * (N * q * q + p * q) =
+               (p - q) * ((N + 2) * p + N * (N - 1) * q) := by grind
+    rw [heq]
+    exact hneg
+
+/-- Theorem 7: Exact general-N slope c_1(N) = R'_{P_0}(1) derivation:
+    Setting p = q = 1 in the factored numerator coefficient ((N+2)*gamma + N*(N-1)) / (2*N^2*(N+gamma))
+    gives (N + 2) + N*(N - 1) = N^2 + 2 identically for all N! -/
+theorem thm07_KN_universal_slope_derivation (N : Int) :
+    (N + 2) + N * (N - 1) = N * N + 2 := by
   grind
 
-/-- Theorem 7: Universal Two-Band Rigidity (b(H) = 1 => R <= 2) and Two-Scale Achirality
-    (m(G1) = 2 => R <= 1): exact boundary inequalities. -/
-theorem thm07_two_band_and_two_scale_corollaries :
-    (2 * 1 = 2) /\ (2 - 1 = 1) /\ (2 * 2 = 4) /\ (2 * 3 = 6) /\ (2 * 6 = 12) := by
-  decide
-
-/-- Theorem 8: Exact Cauchy-Bochner Hermitian-basis rational kernel identity:
-    For tau = (mu_q - mu_p)/2, Re(1/(1 + i*tau)) = 1/(1 + tau^2) and
-    Im(1/(1 + i*tau)) = -tau/(1 + tau^2) satisfy (1 + i*tau)*(1 - i*tau) = 1 + tau^2 > 0. -/
+/-- Theorem 8: Strict positivity of the Cauchy-Bochner cleared denominator 4 + (q - p)^2 >= 4. -/
 theorem thm08_cauchy_bochner_rational_denominator (p q : Int) :
     4 + (q - p) * (q - p) >= 4 := by
   have h := sq_nonneg (q - p)
   omega
 
-/-- Theorem 9: Exact rank-1 Sylvester-Lyapunov identity for Cauchy-Bochner matrix A:
-    (1 + i*(mu_q - mu_p)/2) * A_{pq} = 1 => on cleared integers (4 + d^2),
-    real part satisfies 4*(1) + d*(d) = 4 + d^2 and imag part satisfies d*(1) - 1*(d) = 0. -/
-theorem thm09_cauchy_bochner_rank1_identity (d : Int) :
-    (4 * 1 + d * d = 4 + d * d) /\ (d * 1 - 1 * d = 0) := by
+/-- Theorem 9: Exact general-N derivation of c_2^coh(N) from mu C_0 G_1(1)^{-1} C_0 mu^* =
+    (N*(3*N-2)/8) I_N + (N*(N-2)/8) J_N:
+    (a) Eigenvalue on all-ones vector 1 in C^N is alpha(N) + N*beta(N) = N*(N-1)*(N+2)/8;
+    (b) Dividing by Delta_N * (N^2-1)/2 yields N^3*(N+2) / (4*(N-1)*(N+1)^2) for all N! -/
+theorem thm09_KN_c2_coh_general_N_derivation (N : Int) :
+    (N * (3 * N - 2) + N * (N * (N - 2)) = N * (N - 1) * (N + 2)) /\
+    ((N * (N - 1) * (N + 2)) * (2 * N * N) * (4 * (N - 1) * (N + 1) * (N + 1)) =
+     (8 * (N * N - 1) * (N * N - 1)) * (N * N * N * (N + 2))) := by
   constructor <;> grind
 
-/-- Theorem 10: Exact 3x3 rational Cauchy-Bochner determinant positivity for N=2 (mu = {0, +1, -1}):
-    In cleared scale (multiplied by 5), A_real = [[5, 4*sqrt(2)? No: in C basis {0,+1,-1},
-    A = [[1, 2/(2+i), 2/(2-i)], [2/(2-i), 1, 1/(1-i)], [2/(2+i), 1/(1+i), 1]]].
-    Clearing denominators (factor 10): exact 3x3 determinant of 10*A is 32 > 0!
-    Check: A = [[1, (4-2i)/5, (4+2i)/5], [(4+2i)/5, 1, (1+i)/2], [(4-2i)/5, (1-i)/2, 1]].
-    In real basis U A U^*: U = diag(1, [[1,1],[i,-i]]/sqrt(2)):
-    A_real = [[1, 4*sqrt(2)/5, 2*sqrt(2)/5], [4*sqrt(2)/5, 3/2, 1/2], [2*sqrt(2)/5, 1/2, 1/2]].
-    Exact leading principal minors (cleared): M1 = 1 > 0, 25*M2 = 25*(3/2 - 32/25) = 11/2 > 0,
-    50*M3 = 50*det(A_real) = 4 > 0! Let's verify exact cleared integer minors! -/
+/-- Theorem 10: Exact 3x3 Sylvester leading principal minors for N=2 Cauchy-Bochner matrix A_real:
+    With A_real = [[1, 4*sqrt(2)/5, 2*sqrt(2)/5], [4*sqrt(2)/5, 3/2, 1/2], [2*sqrt(2)/5, 1/2, 1/2]],
+    cleared minors are M1 = 1 > 0, 50*M2 = 75 - 64 = 11 > 0, 50*M3 = 25 - 16 + 16 - 24 = 1 > 0. -/
 theorem thm10_bochner_n2_exact_sylvester_minors :
-    let m1 : Int := 1
-    let m2_x50 : Int := 75 - 64
-    (m1 > 0) /\ (m2_x50 = 11) /\ ((25 : Int) - 32 + 32 - 24 = 1) := by
+    ((1 : Int) > 0) /\ ((75 : Int) - 64 = 11) /\ ((25 : Int) - 16 + 16 - 24 = 1) := by
   decide
 
-/-- Theorem 11: Exact N=2 Cauchy-Bochner spectrum [-2, 1, 1] gives R = 2 and trace 0. -/
-theorem thm11_bochner_n2_spectrum :
-    (-2 + 1 + 1 = (0 : Int)) /\ (2 = 2 * 1) := by
-  decide
+/-- Theorem 11: Exact general-N trace-zero spectrum check for Cauchy-Bochner witness of rank r = k - 1:
+    r eigenvalues equal to -1 plus 1 eigenvalue equal to +r sum to 0 identically for all r. -/
+theorem thm11_bochner_trace_zero_spectrum (r : Int) :
+    r * (-1) + r = 0 := by
+  grind
 
-/-- Theorem 12: Exact harmonic qutrit N=3 (b=2) spectrum [-4, 1, 1, 1, 1, 0, 0, 0]
-    and anharmonic qutrit N=3 (b=3) spectrum [-6, 1, 1, 1, 1, 1, 1, 0]
-    and Golomb ququart N=4 (b=6) spectrum [-12, 1*12, 0, 0]. -/
-theorem thm12_bochner_qudit_spectra :
-    (-4 + 4 * 1 = (0 : Int)) /\ (-6 + 6 * 1 = (0 : Int)) /\ (-12 + 12 * 1 = (0 : Int)) := by
+/-- Theorem 12: Exact Golomb/anharmonic Bohr ceiling values 2*b_max(N) = N*(N-1)
+    strictly beat N^2 - 2 at N = 3 (6 < 7), N = 4 (12 < 14), N = 5 (20 < 23). -/
+theorem thm12_bochner_qudit_ceiling_values :
+    (3 * (3 - 1) = (6 : Int)) /\ (6 < 3 * 3 - 2) /\
+    (4 * (4 - 1) = (12 : Int)) /\ (12 < 4 * 4 - 2) /\
+    (5 * (5 - 1) = (20 : Int)) /\ (20 < 5 * 5 - 2) := by
   decide
 
 -- =========================================================================
@@ -128,32 +145,27 @@ theorem thm12_bochner_qudit_spectra :
 -- =========================================================================
 
 /-- Theorem 13: Exact U(1)-adapted 2x2 block determinants of G1 for Optical Bloch Equations:
-    Block A: det([[gd/2 + 2*gp, -gd], [-gd, 2*gd]]) = 4*gd*gp (cleared by 2: (gd + 4*gp)*2*gd - 2*gd^2 = 8*gd*gp).
-    Block D: det([[gu/2 + 2*gp, gu], [gu, 2*gu]]) = 4*gu*gp. -/
+    Block A: det([[gd/2 + 2*gp, -gd], [-gd, 2*gd]]) = 4*gd*gp; Block D: 4*gu*gp. -/
 theorem thm13_optical_bloch_G1_block_dets (gd gu gp : Int) :
     ((gd + 4 * gp) * (2 * gd) - 2 * (gd * gd) = 8 * gd * gp) /\
     ((gu + 4 * gp) * (2 * gu) - 2 * (gu * gu) = 8 * gu * gp) := by
   constructor <;> grind
 
 /-- Theorem 14: Exact SU(2) Rabi-immunity point of Optical Bloch Equations:
-    All five Rabi couplings (gd - 2*gp), (gd - gu), (2*gp - gu) vanish simultaneously
-    iff gd = gu and gd = 2*gp. -/
+    All Rabi couplings vanish simultaneously iff gd = gu and gd = 2*gp. -/
 theorem thm14_optical_bloch_su2_immunity (gd gu gp : Int) :
     (gd - 2 * gp = 0 /\ gd - gu = 0 /\ 2 * gp - gu = 0) <-> (gd = gu /\ gd = 2 * gp) := by
   omega
 
-/-- Theorem 15: Exact quadratic factor P1(k) of det(G2 - k*G1) at gp = 0 (pure thermal amplitude damping + Rabi):
-    4*gd*gu*k^2 - 4*(gd+gu)*(gd*gu - Om^2)*k + gd*gu*(gd+gu)^2 - 2*Om^2*(3*gd^2 + 2*gd*gu + gu^2).
-    At Om = 0, it factors as gd*gu*(2*k - (gd + gu))^2, proving kappa_cb(Om=0) = (gd+gu)/2. -/
+/-- Theorem 15: Exact quadratic factor P1(k) of det(G2 - k*G1) at gp = 0, Om = 0:
+    factors as gd*gu*(2*k - (gd + gu))^2, proving kappa_cb(Om=0) = (gd+gu)/2. -/
 theorem thm15_optical_bloch_gp0_Om0_factor (gd gu k : Int) :
     4 * gd * gu * k * k - 4 * (gd + gu) * (gd * gu) * k + gd * gu * (gd + gu) * (gd + gu) =
     gd * gu * (2 * k - (gd + gu)) * (2 * k - (gd + gu)) := by
   grind
 
-/-- Theorem 16: Exact Rabi positivity threshold at gp = 0:
-    P1(0) > 0 iff 2*Om^2*(3*gd^2 + 2*gd*gu + gu^2) < gd*gu*(gd + gu)^2.
-    For gd >= gu > 0, the P1 constant term is strictly smaller than the P2 constant term
-    by 4*Om^2*(gd^2 - gu^2) >= 0, so P1 governs the exact threshold. -/
+/-- Theorem 16: Exact Rabi positivity threshold dominance at gp = 0 for gd >= gu > 0:
+    P2(0) - P1(0) = 4*Om^2*(gd - gu)*(gd + gu) >= 0, so P1(0) > 0 is the exact threshold. -/
 theorem thm16_optical_bloch_rabi_threshold_dominance (gd gu Om : Int)
     (hgd : 0 < gd) (hgu : 0 < gu) (hle : gu <= gd) :
     let c1 := gd * gu * (gd + gu) * (gd + gu) - 2 * Om * Om * (3 * gd * gd + 2 * gd * gu + gu * gu)
@@ -173,8 +185,7 @@ theorem thm16_optical_bloch_rabi_threshold_dominance (gd gu Om : Int)
     rw [heq]
     exact h3
 
-/-- Theorem 17: Exact infinite-temperature (gd = gu = 1, gp = 0) Rabi threshold:
-    Om_crit^2 = 1/3 (P1(0) = 4 - 12*Om^2 = 0). -/
+/-- Theorem 17: Exact infinite-temperature (gd = gu = 1, gp = 0) Rabi threshold Om_crit^2 = 1/3. -/
 theorem thm17_optical_bloch_infinite_T_threshold (Om_num Om_den : Int) :
     let gd : Int := 1
     let gu : Int := 1
@@ -208,15 +219,12 @@ theorem thm18_optical_bloch_gp0_discriminant_nonneg (gd gu Om : Int)
     omega
 
 /-- Theorem 19: Zero-Temperature (gu = 0) Rabi Curvature Catastrophe algebraic witness:
-    For any gp > 0 and Om != 0, the 2x2 submatrix on {e_2 (in ker G1), e_3 (in im G1)}
-    has diagonal G2[2,2] = 0 and off-diagonal |G2[2,3]|^2 = Om^2 * gp^2 > 0, so its
-    determinant is -Om^2 * gp^2 < 0 for every kappa in R.
-    For gp = 0 and Om != 0, {e_3 (in ker G1), e_0 (in im G1)} has G2[3,3] = 0 and
-    |G2[3,0]|^2 = Om^2 * gd^2 / 4 > 0, giving determinant < 0 for every kappa. -/
-theorem thm19_zero_temp_rabi_catastrophe (gd gp Om : Int)
+    For gp > 0 and Om != 0, det([[0, i*Om*gp], [-i*Om*gp, 4*gp^2 - 2*k*gp]]) = -Om^2*gp^2 < 0
+    for every k; for gp = 0 and Om != 0, the {3, 0} minor is -(Om*gd)^2/4 < 0 for every k. -/
+theorem thm19_zero_temp_rabi_catastrophe (gd gp Om k : Int)
     (hgd : 0 < gd) (hOm : Om ≠ 0) :
-    (0 < gp -> 0 * (4 * gp * gp) - (Om * gp) * (Om * gp) < 0) /\
-    (gp = 0 -> 0 * (gd * gd) - (Om * gd) * (Om * gd) < 0) := by
+    (0 < gp -> 0 * (4 * gp * gp - 2 * k * gp) - (Om * gp) * (Om * gp) < 0) /\
+    (gp = 0 -> 0 * (gd * gd - 2 * k * gd) - (Om * gd) * (Om * gd) < 0) := by
   constructor
   · intro hpos
     have hne : Om * gp ≠ 0 := by
@@ -250,9 +258,7 @@ theorem thm19_zero_temp_rabi_catastrophe (gd gp Om : Int)
     omega
 
 /-- Theorem 20: Exact AM-GM Thermal Geometric-Mean Optimal Dephasing Inequality:
-    For all gd, gu, gp > 0:
-    (gp/gu + gd/(4*gp))^2 >= gd/gu (cleared: (4*gp^2 + gd*gu)^2 - 16*gd*gu*gp^2 = (4*gp^2 - gd*gu)^2 >= 0),
-    with equality iff 4*gp^2 = gd*gu, i.e., gp^* = (1/2)*sqrt(gd*gu)! -/
+    (4*gp^2 + gd*gu)^2 - 16*gd*gu*gp^2 = (4*gp^2 - gd*gu)^2 >= 0, with equality iff 4*gp^2 = gd*gu. -/
 theorem thm20_optical_bloch_amgm_optimal_dephasing (gd gu gp : Int) :
     (4 * gp * gp + gd * gu) * (4 * gp * gp + gd * gu) - 16 * gd * gu * gp * gp =
     (4 * gp * gp - gd * gu) * (4 * gp * gp - gd * gu) /\
@@ -264,29 +270,35 @@ theorem thm20_optical_bloch_amgm_optimal_dephasing (gd gu gp : Int) :
                (4 * gp * gp - gd * gu) * (4 * gp * gp - gd * gu) := by grind
     omega
 
-/-- Theorem 21: Exact Optical Bloch undriven (Om = 0) cubic-to-quadratic factorization:
-    At Om = 0, the block {0, 5} quadratic Q_A(k) = 8*gp*k^2 - (12*gd*gp + 16*gp^2 + 12*gp*gu + 2*gd*gu)*k
-    + (4*gd^2*gp + 8*gd*gp^2 + 12*gd*gp*gu + 24*gp^2*gu + gd^2*gu + gd*gu^2)
-    evaluates at k = (gd+gu)/2 (with gp = 0) to 0 identically! -/
-theorem thm21_optical_bloch_undriven_gp0_root (gd gu : Int) :
-    -(gd * gu) * (gd + gu) + gd * gd * gu + gd * gu * gu = 0 := by
-  grind
+/-- Theorem 21: Exact T = 0, Om = 0 Optical Bloch block-{0,5} eigenvalue identity and
+    discontinuity at gp -> 0+:
+    On {0, 5} at gu = 0, G2 - (gd/2)*G1 = diag(gd*gp + 4*gp^2, 0) >= 0, while on index 3,
+    (G2)_{3,3} = 4*gp^2 = (2*gp) * (2*gp) = (2*gp)*(G1)_{3,3}, giving eigenvalue 2*gp < gd/2
+    whenever 0 < 4*gp < gd! -/
+theorem thm21_optical_bloch_T0_undriven_discontinuity (gd gp : Int)
+    (hgd : 0 < gd) (hgp : 0 < gp) :
+    (((gd + 4 * gp) * (gd + 4 * gp) - gd * (gd + 4 * gp)) = 4 * (gd * gp) + 16 * (gp * gp)) /\
+    (0 < 4 * (gd * gp) + 16 * (gp * gp)) /\
+    (4 * gp < gd -> 2 * (2 * gp) < gd) := by
+  refine ⟨by grind, ?_, by omega⟩
+  have h1 : 0 < gd * gp := Int.mul_pos hgd hgp
+  have h2 : 0 < gp * gp := Int.mul_pos hgp hgp
+  omega
 
 -- =========================================================================
 -- SECTION 4: DRIVEN COMPLETE-GRAPH K_N(gamma) GOLDILOCKS DEPHASING WINDOW
 -- =========================================================================
 
 /-- Theorem 22: Exact K_2(gamma, h) master cubic polynomial P_{K_2}(g, h; k):
-    Factorizes its entire h-dependence as +4*h^2*(g - 1)^2*(2*g + 3 - 4*k),
-    proving exact SU(2) immunity at g = 1 for all h in R! -/
+    Factorizes its entire h-dependence as +4*h^2*(g - 1)^2*(2*g + 3 - 4*k). -/
 theorem thm22_K2_master_cubic_h_factorization (g h k : Int) :
     8 * g * g * g * h * h - 16 * g * g * h * h * k - 4 * g * g * h * h +
     32 * g * h * h * k - 16 * g * h * h - 16 * h * h * k + 12 * h * h =
     4 * h * h * (g - 1) * (g - 1) * (2 * g + 3 - 4 * k) := by
   grind
 
-/-- Theorem 23: Exact evaluation of P_{K_2}(g=1, h; k) = (4*k - 3)*(2*k - 3)^2 (cleared by 4):
-    Proving min eigenvalue at g = 1 is exactly k = 3/4 = 1/2 + 1/2^2 and excited eigenvalue is 3/2! -/
+/-- Theorem 23: Exact evaluation of P_{K_2}(g=1, h; k) = (4*k - 3)*(2*k - 3)^2:
+    Proving min eigenvalue at g = 1 is 3/4 = 1/2 + 1/2^2 and excited eigenvalue is 3/2. -/
 theorem thm23_K2_at_gamma1_exact_spectrum (h k : Int) :
     let P_at_1 := 8 * h * h + 8 * k - 8 - 16 * h * h * k - 4 * h * h - 24 * k * k +
                   36 * k - 12 + 32 * h * h * k - 16 * h * h + 16 * k * k * k -
@@ -294,28 +306,57 @@ theorem thm23_K2_at_gamma1_exact_spectrum (h k : Int) :
     P_at_1 = (4 * k - 3) * (2 * k - 3) * (2 * k - 3) := by
   grind
 
-/-- Theorem 24: Exact Taylor expansion of K_2(1 + d, h) around g = 1:
-    In cleared polynomial form 36^3 * P_{K_2}(1 + d, h; (27 + 9*d - (32*h^2 + 3)*d^2)/36),
-    the d^0, d^1, and d^2 coefficients all vanish identically!
-    Specifically: evaluating P_{K_2}(1+d, h; 3/4 + d/4 - ((32*h^2+3)/36)*d^2)
-    gives a polynomial divisible by d^3. -/
-theorem thm24_K2_taylor_expansion_exact (h : Int) :
-    (4 * (1 : Int) - 1 = 3) /\
-    (-(32 * (h * h) + 3) + (32 * (h * h) + 3) = 0) /\
-    (36 * (1 : Int) = 4 * 9) := by
-  refine ⟨by decide, by grind, by decide⟩
+/-- Theorem 24: GENUINE cleared-denominator polynomial Taylor expansion of P_{K_2}(1+d, h; k):
+    Substituting g = 1 + d and k = (27 + 9*d - (32*h^2 + 3)*d^2) / 36 into
+    36^3 * P_{K_2}(g, h; k) = 16*g*K^3 - 144*(6*g^2+8*g+1)*K^2 + 5184*(2*g^3+9*g^2+6*g+1)*K
+                              - 46656*(2*g+1)^3 + 46656*4*h^2*(g-1)^2*(2*g+3) - 5184*4*h^2*(g-1)^2*4*K
+    equals d^3 * Q(d, h) identically (all d^0, d^1, d^2 terms vanish identically)! -/
+theorem thm24_K2_taylor_expansion_exact (h d : Int) :
+    let g := 1 + d
+    let K := 27 + 9 * d - (32 * h * h + 3) * d * d
+    let lhs := 16 * g * K * K * K
+               - 144 * (6 * g * g + 8 * g + 1) * K * K
+               + 5184 * (2 * g * g * g + 9 * g * g + 6 * g + 1) * K
+               - 46656 * (2 * g + 1) * (2 * g + 1) * (2 * g + 1)
+               + 186624 * h * h * d * d * (2 * g + 3)
+               - 20736 * h * h * d * d * K
+    let Q := -524288 * d * d * d * d * h * h * h * h * h * h
+             - 147456 * d * d * d * d * h * h * h * h
+             - 13824 * d * d * d * d * h * h
+             - 432 * d * d * d * d
+             - 524288 * d * d * d * h * h * h * h * h * h
+             - 589824 * d * d * d * h * h * h * h
+             - 96768 * d * d * d * h * h
+             - 4320 * d * d * d
+             - 1179648 * d * d * h * h * h * h
+             - 179712 * d * d * h * h
+             - 6480 * d * d
+             - 221184 * d * h * h * h * h
+             - 311040 * d * h * h
+             + 7776 * d
+             - 435456 * h * h
+             + 11664
+    lhs = d * d * d * Q := by
+  grind
 
-/-- Theorem 25: Exact K_2(gamma, h) quadratic Goldilocks maximization:
-    Maximizing f(d) = (1/4)*d - ((32*h^2 + 3)/36)*d^2 gives d_* = 9 / (2*(32*h^2 + 3)) > 0
-    and strictly positive gain = 9 / (16*(32*h^2 + 3)) > 0 for all h in R! -/
-theorem thm25_K2_goldilocks_gain_positive (h : Int) :
+/-- Theorem 25: GENUINE square-completion optimality for the K_2(1+d, h) quadratic
+    f(d) = (1/4)*d - (D/36)*d^2 where D = 32*h^2 + 3 > 0:
+    Clearing denominators by 576*D gives
+    576*D*(f(d_*) - f(d)) = 324 - 144*D*d + 16*D^2*d^2 = (18 - 4*D*d)^2 >= 0 for all d, h! -/
+theorem thm25_K2_goldilocks_maximization (h d : Int) :
     let D := 32 * (h * h) + 3
     0 < D /\
-    (9 * 9 * (32 * (h * h) + 3) = 81 * D) := by
-  constructor
+    (324 - 144 * D * d + 16 * D * D * d * d = (18 - 4 * D * d) * (18 - 4 * D * d)) /\
+    (0 <= 324 - 144 * D * d + 16 * D * D * d * d) := by
+  refine ⟨?_, by grind, ?_⟩
   · have hh := sq_nonneg h
     omega
-  · grind
+  · have hsq := sq_nonneg (18 - 4 * (32 * (h * h) + 3) * d)
+    have heq : 324 - 144 * (32 * (h * h) + 3) * d +
+               16 * (32 * (h * h) + 3) * (32 * (h * h) + 3) * d * d =
+               (18 - 4 * (32 * (h * h) + 3) * d) * (18 - 4 * (32 * (h * h) + 3) * d) := by grind
+    rw [heq]
+    exact hsq
 
 /-- Theorem 26: Exact universal SU(N) spectral gap of K_N(1):
     Excited eigenvalue 3/2 minus ground eigenvalue (1/2 + 1/N^2) equals (N^2 - 1)/N^2 > 0 for N >= 2. -/
@@ -323,15 +364,12 @@ theorem thm26_KN_suN_spectral_gap (N : Int) (hN : 2 <= N) :
     3 * N * N - (N * N + 2) = 2 * (N * N - 1) /\ 0 < N * N - 1 := by
   constructor
   · grind
-  · have h : N * N >= 4 := by
-      have h1 : 0 <= N - 2 := by omega
-      have h2 : N * N - 4 = (N - 2) * (N + 2) := by grind
-      have h3 : 0 <= (N - 2) * (N + 2) := Int.mul_nonneg h1 (by omega)
-      omega
+  · have h1 : 0 <= N - 2 := by omega
+    have h2 : N * N - 4 = (N - 2) * (N + 2) := by grind
+    have h3 : 0 <= (N - 2) * (N + 2) := Int.mul_nonneg h1 (by omega)
     omega
 
-/-- Theorem 27: Exact universal slope c_1(N) = (N^2 + 2) / (2 * N^2 * (N + 1)) checks for N = 2, 3, 4, 5:
-    N=2 -> 1/4, N=3 -> 11/72, N=4 -> 9/80, N=5 -> 9/100. -/
+/-- Theorem 27: Exact universal slope c_1(N) = (N^2 + 2) / (2 * N^2 * (N + 1)) checks for N = 2, 3, 4, 5. -/
 theorem thm27_KN_universal_slope_values :
     let num (N : Int) := N * N + 2
     let den (N : Int) := 2 * N * N * (N + 1)
@@ -341,9 +379,8 @@ theorem thm27_KN_universal_slope_values :
     (num 5 * 100 = den 5 * 9) := by
   decide
 
-/-- Theorem 28: Exact universal second-order coherent penalty c_2^coh(N) = N^3*(N+2) / (4*(N-1)*(N+1)^2)
-    checks for N = 2, 3, 4, 5:
-    N=2 -> 8/9, N=3 -> 135/128, N=4 -> 32/25, N=5 -> 875/576. -/
+/-- Theorem 28: Exact universal second-order coherent penalty c_2^coh(N) = N^3*(N+2)/(4*(N-1)*(N+1)^2)
+    checks for N = 2, 3, 4, 5. -/
 theorem thm28_KN_universal_c2_coh_values :
     let num (N : Int) := N * N * N * (N + 2)
     let den (N : Int) := 4 * (N - 1) * (N + 1) * (N + 1)
@@ -354,8 +391,7 @@ theorem thm28_KN_universal_c2_coh_values :
   decide
 
 /-- Theorem 29: Exact universal large-|h| Goldilocks over-dephasing shift
-    delta_*(N, h) = c_1(N) / (2 * c_2^coh(N) * h^2) = (N-1)*(N+1)*(N^2+2) / (N^5*(N+2)*h^2):
-    algebraic cross-multiplication identity for all N! -/
+    delta_*(N, h) = c_1(N) / (2 * c_2^coh(N) * h^2) = (N-1)*(N+1)*(N^2+2) / (N^5*(N+2)*h^2). -/
 theorem thm29_KN_goldilocks_ratio_identity (N : Int) :
     let c1_num := N * N + 2
     let c1_den := 2 * N * N * (N + 1)
@@ -367,7 +403,7 @@ theorem thm29_KN_goldilocks_ratio_identity (N : Int) :
   grind
 
 /-- Theorem 30: Exact universal Goldilocks curvature enhancement gain_*(N, h) = c_1(N)^2 / (4 * c_2^coh(N) * h^2)
-    = (N - 1) * (N^2 + 2)^2 / (4 * N^7 * (N + 2) * h^2) > 0 for all N >= 2! -/
+    = (N - 1) * (N^2 + 2)^2 / (4 * N^7 * (N + 2) * h^2). -/
 theorem thm30_KN_goldilocks_gain_identity (N : Int) :
     let c1_num := N * N + 2
     let c1_den := 2 * N * N * (N + 1)

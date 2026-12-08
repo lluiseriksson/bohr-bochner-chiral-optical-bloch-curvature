@@ -34,68 +34,65 @@ os.makedirs(OUT_DIR, exist_ok=True)
 # FIGURE 1: BOHR-BOCHNER HIERARCHY & 24x24 QUTRIT CHIRAL CURVATURE DIODE
 # =========================================================================
 def build_qutrit_curves():
-    # Exact Cauchy-Bochner anharmonic qutrit h = [0, 1, 5], both pure R=6 and c=1/2 boosted!
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "verify"))
-    import verify_zero_float as v
-    from fractions import Fraction
-
-    H1 = [[v.ONE, v.ZERO, v.ZERO], [v.ZERO, -v.ONE, v.ZERO], [v.ZERO, v.ZERO, v.ZERO]]
-    H2 = [[v.ONE, v.ZERO, v.ZERO], [v.ZERO, v.ONE, v.ZERO], [v.ZERO, v.ZERO, v.Qi(-2)]]
-    X01 = v.mat_add(v.mat_E(3, 0, 1), v.mat_E(3, 1, 0))
-    Y01 = v.mat_scale(-v.IMAG, v.mat_sub(v.mat_E(3, 0, 1), v.mat_E(3, 1, 0)))
-    X12 = v.mat_add(v.mat_E(3, 1, 2), v.mat_E(3, 2, 1))
-    Y12 = v.mat_scale(-v.IMAG, v.mat_sub(v.mat_E(3, 1, 2), v.mat_E(3, 2, 1)))
-    X02 = v.mat_add(v.mat_E(3, 0, 2), v.mat_E(3, 2, 0))
-    Y02 = v.mat_scale(-v.IMAG, v.mat_sub(v.mat_E(3, 0, 2), v.mat_E(3, 2, 0)))
+    # Exact Cauchy-Bochner anharmonic qutrit h = [0, 1, 5], both pure R=6 and c=1/2 boosted (fast NumPy)!
+    H1 = np.diag([1.0, -1.0, 0.0]).astype(complex)
+    H2 = np.diag([1.0, 1.0, -2.0]).astype(complex)
+    def E(i, j):
+        M = np.zeros((3, 3), dtype=complex); M[i, j] = 1.0; return M
+    X01 = E(0, 1) + E(1, 0); Y01 = -1j * (E(0, 1) - E(1, 0))
+    X12 = E(1, 2) + E(2, 1); Y12 = -1j * (E(1, 2) - E(2, 1))
+    X02 = E(0, 2) + E(2, 0); Y02 = -1j * (E(0, 2) - E(2, 0))
     hb = [H1, X01, Y01, X12, Y12, X02, Y02]
-    mus = [Fraction(0), Fraction(-1), Fraction(1), Fraction(-4), Fraction(4), Fraction(-5), Fraction(5)]
-    A = [[v.ONE / v.Qi(1, Fraction(1, 2) * (mus[q] - mus[p])) for q in range(7)] for p in range(7)]
-    T = v.mat_zero(7, 7)
-    T[0][0] = v.Qi(2)
+    mus = [0.0, -1.0, 1.0, -4.0, 4.0, -5.0, 5.0]
+    A = np.array([[1.0 / (1.0 + 0.5j * (mus[q] - mus[p])) for q in range(7)] for p in range(7)], dtype=complex)
+    T = np.zeros((7, 7), dtype=complex)
+    T[0, 0] = 2.0
     for m in range(3):
         p = 1 + 2 * m
-        T[p][p] = v.ONE; T[p][p + 1] = v.ONE; T[p + 1][p] = -v.IMAG; T[p + 1][p + 1] = v.IMAG
-    Ar = v.mat_scale(v.HALF, v.mat_mul(v.mat_mul(T, A), v.mat_dag(T)))
-    M = [[Ar[i][j].re for j in range(7)] for i in range(7)]
-    Lt = v.mat_eye(7); dv = [Fraction(0)] * 7
+        T[p, p] = 1.0; T[p, p + 1] = 1.0; T[p + 1, p] = -1j; T[p + 1, p + 1] = 1j
+    Ar = (0.5 * (T @ A @ T.conj().T)).real
+    # LDL^T
+    M = Ar.copy(); Lt = np.eye(7); dv = np.zeros(7)
     for k in range(7):
-        dv[k] = M[k][k]
+        dv[k] = M[k, k]
         for i in range(k + 1, 7):
-            lik = M[i][k] / dv[k]
-            Lt[i][k] = v.Qi(lik)
-            for j in range(k + 1, 7):
-                M[i][j] -= lik * M[k][j]
-    jps = []
-    for r in range(7):
-        Jr = v.mat_zero(3, 3)
-        for a in range(7):
-            if not Lt[a][r].is_zero():
-                Jr = v.mat_add(Jr, v.mat_scale(Lt[a][r], hb[a]))
-        jps.append((dv[r], Jr))
-    jps.append((Fraction(1), H2))
+            lik = M[i, k] / dv[k]
+            Lt[i, k] = lik
+            M[i, k + 1:] -= lik * M[k, k + 1:]
+    jps = [(dv[r], sum(Lt[a, r] * hb[a] for a in range(7))) for r in range(7)] + [(1.0, H2)]
+    dep_jumps = [(0.5, op) for op in hb] + [(1.0 / 6.0, H2)]
+    H_q = np.diag([0.0, 1.0, 5.0]).astype(complex)
+    Ba = np.array([op / np.sqrt(np.trace(op.conj().T @ op).real) for op in hb + [H2]])
+    dm = Ba.shape[0]
 
-    def to_np(X):
-        return np.array([[float(c.re) + 1j * float(c.im) for c in row] for row in X])
+    def build_m0_mc(jumps_list):
+        def appL(Xb, H_op):
+            res = (1j * (np.einsum("ij,...jk->...ik", H_op, Xb) - np.einsum("...ij,jk->...ik", Xb, H_op))) if H_op is not None else np.zeros_like(Xb)
+            for rate, L in jumps_list:
+                Ld = L.conj().T; LdL = Ld @ L
+                res += rate * (np.einsum("ij,...jk,kl->...il", Ld, Xb, L) - 0.5 * (np.einsum("ij,...jk->...ik", LdL, Xb) + np.einsum("...ij,jk->...ik", Xb, LdL)))
+            return res
+        def gam(Xb, Yb):
+            res = np.zeros((dm, dm, 3, 3), dtype=complex)
+            for rate, L in jumps_list:
+                cX = np.einsum("ij,ajk->aik", L, Xb) - np.einsum("aij,jk->aik", Xb, L)
+                cY = np.einsum("ij,bjk->bik", L, Yb) - np.einsum("bij,jk->bik", Yb, L)
+                res += 0.5 * rate * np.einsum("aki,bkj->abij", cX.conj(), cY)
+            return res
+        G1_4 = gam(Ba, Ba)
+        LB0 = appL(Ba, None); G20_4 = 0.5 * (appL(G1_4, None) - gam(LB0, Ba) - gam(Ba, LB0))
+        LBp = appL(Ba, H_q); G2p_4 = 0.5 * (appL(G1_4, H_q) - gam(LBp, Ba) - gam(Ba, LBp))
+        g1 = G1_4.transpose(0, 2, 1, 3).reshape(24, 24)
+        g20 = G20_4.transpose(0, 2, 1, 3).reshape(24, 24)
+        g2c = G2p_4.transpose(0, 2, 1, 3).reshape(24, 24) - g20
+        ev, V = la.eigh(0.5 * (g1 + g1.conj().T))
+        isq = V @ np.diag(1.0 / np.sqrt(ev)) @ V.conj().T
+        m0 = 0.5 * (isq @ g20 @ isq + (isq @ g20 @ isq).conj().T)
+        mc = 0.5 * (isq @ g2c @ isq + (isq @ g2c @ isq).conj().T)
+        return m0, mc
 
-    H_q = [[v.ZERO, v.ZERO, v.ZERO], [v.ZERO, v.ONE, v.ZERO], [v.ZERO, v.ZERO, v.Qi(5)]]
-    G1, G20, _, _ = v.build_cb_G1_G2(None, jps, 3)
-    _, G2p, _, _ = v.build_cb_G1_G2(H_q, jps, 3)
-    g1 = to_np(G1); g20 = to_np(G20); g2c = to_np(G2p) - g20
-    ev, V = la.eigh(0.5 * (g1 + g1.conj().T))
-    isq = V @ np.diag(1 / np.sqrt(ev)) @ V.conj().T
-    m0_pure = 0.5 * (isq @ g20 @ isq + (isq @ g20 @ isq).conj().T)
-    mc_pure = 0.5 * (isq @ g2c @ isq + (isq @ g2c @ isq).conj().T)
-
-    dep_jumps = [(Fraction(1, 2), op) for op in hb] + [(Fraction(1, 6), H2)]
-    j_boost = jps + dep_jumps
-    G1b, G20b, _, _ = v.build_cb_G1_G2(None, j_boost, 3)
-    _, G2pb, _, _ = v.build_cb_G1_G2(H_q, j_boost, 3)
-    g1b = to_np(G1b); g20b = to_np(G20b); g2cb = to_np(G2pb) - g20b
-    evb, Vb = la.eigh(0.5 * (g1b + g1b.conj().T))
-    isqb = Vb @ np.diag(1 / np.sqrt(evb)) @ Vb.conj().T
-    m0_b = 0.5 * (isqb @ g20b @ isqb + (isqb @ g20b @ isqb).conj().T)
-    mc_b = 0.5 * (isqb @ g2cb @ isqb + (isqb @ g2cb @ isqb).conj().T)
-
+    m0_pure, mc_pure = build_m0_mc(jps)
+    m0_b, mc_b = build_m0_mc(jps + dep_jumps)
     ts = np.linspace(-8.0, 8.0, 241)
     k_pure = np.array([la.eigvalsh(m0_pure + t * mc_pure)[0] for t in ts])
     k_boost = np.array([la.eigvalsh(m0_b + t * mc_b)[0] for t in ts])
@@ -235,27 +232,25 @@ def build_KN_evaluator(N):
         for j in range(kk): E[j, j] = 1.0
         E[kk, kk] = -kk; E /= np.sqrt(kk * (kk + 1)); B.append(E)
     Ba = np.array(B); dm = Ba.shape[0]
-    H = np.ones((N, N), dtype=complex) - np.eye(N)
-    jumps_off = [(1.0 / N, np.eye(N)[i:i+1].T @ np.eye(N)[j:j+1]) for i in range(N) for j in range(N) if i != j]
-    jumps_diag = [(1.0 / N, np.eye(N)[i:i+1].T @ np.eye(N)[i:i+1]) for i in range(N)]
+    I_N = np.eye(N, dtype=complex)
+    H = np.ones((N, N), dtype=complex) - I_N
 
     def make_G(gv, hv):
-        jumps = jumps_off + ([(gv / N, E) for _, E in jumps_diag] if gv != 0 else [])
-        def appL(Xb):
-            res = (1j * hv * (np.einsum("ij,...jk->...ik", H, Xb) - np.einsum("...ij,jk->...ik", Xb, H))) if hv != 0 else np.zeros_like(Xb)
-            for rate, L in jumps:
-                Ld = L.conj().T; LdL = Ld @ L
-                res += rate * (np.einsum("ij,...jk,kl->...il", Ld, Xb, L) - 0.5 * (np.einsum("ij,...jk->...ik", LdL, Xb) + np.einsum("...ij,jk->...ik", Xb, LdL)))
+        def appL(M, h_cur):
+            trM = np.einsum("...ii->...", M)[..., None, None] * I_N
+            diagM = M * I_N
+            res = (trM + (gv - 1.0) * diagM - (N - 1.0 + gv) * M) / N
+            if h_cur != 0.0:
+                res = res + 1j * h_cur * (np.einsum("ij,...jk->...ik", H, M) - np.einsum("...ij,jk->...ik", M, H))
             return res
         def gam(Xb, Yb):
-            res = np.zeros((dm, dm, N, N), dtype=complex)
-            for rate, L in jumps:
-                cX = np.einsum("ij,ajk->aik", L, Xb) - np.einsum("aij,jk->aik", Xb, L)
-                cY = np.einsum("ij,bjk->bik", L, Yb) - np.einsum("bij,jk->bik", Yb, L)
-                res += 0.5 * rate * np.einsum("aki,bkj->abij", cX.conj(), cY)
-            return res
-        G1_4 = gam(Ba, Ba); LB = appL(Ba)
-        G2_4 = 0.5 * (appL(G1_4) - gam(LB, Ba) - gam(Ba, LB))
+            Xh = np.swapaxes(Xb.conj(), -1, -2)
+            XY = np.einsum("aik,bkj->abij", Xh, Yb)
+            LXh = np.swapaxes(appL(Xb, 0.0).conj(), -1, -2)
+            LY = appL(Yb, 0.0)
+            return 0.5 * (appL(XY, 0.0) - np.einsum("aik,bkj->abij", LXh, Yb) - np.einsum("aik,bkj->abij", Xh, LY))
+        G1_4 = gam(Ba, Ba); LB = appL(Ba, hv)
+        G2_4 = 0.5 * (appL(G1_4, hv) - gam(LB, Ba) - gam(Ba, LB))
         G1 = G1_4.transpose(0, 2, 1, 3).reshape(dm * N, dm * N)
         G2 = G2_4.transpose(0, 2, 1, 3).reshape(dm * N, dm * N)
         return 0.5 * (G1 + G1.conj().T), 0.5 * (G2 + G2.conj().T)
@@ -297,21 +292,21 @@ def make_fig2():
     ax1.loglog(gus, gus**(-0.25), color="#117864", linestyle=":", linewidth=1.3, alpha=0.8)
 
     ax1.set_xlim(1e-6, 1e-1)
-    ax1.set_ylim(0.03, 3e6)
+    ax1.set_ylim(1e-3, 3e6)
     ax1.set_xlabel("Thermal excitation rate $\\gamma_\\uparrow$  ($\\gamma_\\downarrow = 1, \\Omega = 1$)")
     ax1.set_ylabel("Curvature blowup magnitude $-\\kappa_{\\mathrm{cb}}$")
     ax1.set_title("(a) Optical Bloch $T \\to 0^+$ Three-Tier Critical Exponents")
     ax1.grid(True, which="major", alpha=0.25)
     ax1.legend(loc="upper right", frameon=True, framealpha=0.98, edgecolor="#d5d8dc", fontsize=7.5)
 
-    # Clean inset in lower-left EMPTY space (below all 3 curves!)
-    ins = ax1.inset_axes([0.09, 0.08, 0.43, 0.29], zorder=10)
+    # Clean inset in lower-left EMPTY space (below all 3 curves, clear of 10^-1 tick!)
+    ins = ax1.inset_axes([0.11, 0.08, 0.40, 0.27], zorder=10)
     gps_in = np.linspace(0.0, 5.5, 160)
     k_in = np.array([k_ob(1.0, 0.25, gp, 1.0) for gp in gps_in])
     ins.axhline(0.0, color="#2c3e50", lw=0.8, ls="--")
     ins.fill_between(gps_in, 0, np.maximum(k_in, 0), color="#d4efdf", alpha=0.8)
     ins.plot(gps_in, k_in, color="#148f77", lw=1.8)
-    ins.scatter([0.584], [0.529], color="#c0392b", s=28, zorder=5)
+    ins.scatter([0.5831], [0.5288], color="#c0392b", s=28, zorder=5)
     ins.set_xlim(0, 5.5)
     ins.set_ylim(-5.5, 1.3)
     ins.set_xlabel("$\\gamma_\\phi$", fontsize=7.5, labelpad=1)
@@ -333,10 +328,19 @@ def make_fig2():
         ev_k = build_KN_evaluator(N)
         ks = np.array([ev_k(g, h_val) for g in gs])
         k_plat = 0.5 + 1.0 / (N * N)
-        idx_max = int(np.argmax(ks))
-        g_star, k_star = gs[idx_max], ks[idx_max]
+        # Exact golden-section search on [1.0, 4.0] so legend matches Table 2 to 3 decimals!
+        lo, hi = 1.0, 4.0
+        for _ in range(40):
+            m1 = lo + 0.38196601125 * (hi - lo)
+            m2 = hi - 0.38196601125 * (hi - lo)
+            if ev_k(m1, h_val) > ev_k(m2, h_val):
+                hi = m2
+            else:
+                lo = m1
+        g_star = 0.5 * (lo + hi)
+        k_star = ev_k(g_star, h_val)
         ax2.plot(gs, ks, color=colors[N], linewidth=2.2,
-                 label=f"$K_{N}(\\gamma)$, plateau $\\frac{{1}}{{2}}+\\frac{{1}}{{{N*N}}}={k_plat:.3f}$, peak $\\gamma_*={g_star:.2f}$")
+                 label=f"$K_{N}(\\gamma)$, plateau $\\frac{{1}}{{2}}+\\frac{{1}}{{{N*N}}}={k_plat:.3f}$, peak $\\gamma_*={g_star:.3f}$")
         ax2.scatter([1.0], [k_plat], color=colors[N], marker="o", s=45, zorder=6)
         ax2.scatter([g_star], [k_star], color=colors[N], marker="*", s=110, zorder=7)
 

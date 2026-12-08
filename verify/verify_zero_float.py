@@ -428,12 +428,30 @@ def suite1_universal_factorization():
         inN2 = hermitian_inertia(I_shiftN2)
         assert inN2 == (N * (N * N - 2), N, 0), f"N={N}: unexpected inertia for N^2 I - Phi^*Phi: {inN2}"
 
-        # Also check exact matrix identity G2c_t = (1/2)*(D_H_dag * G1_t + G1_t * D_H) with trace(G1_t^{-1} G2c_t) = 0!
+        # Also verify exact matrix commutator identities in orthogonal basis B:
+        # Let D_H be the matrix of i ad_H in basis B (columns = expansion of i[H, B_q] in B):
+        #   i[H, B_q] = sum_p (D_H)_{pq} B_p  =>  dc_p = sum_q (D_H)_{pq} c_q  =>  dc = D_H c.
+        # For G1_hat = (1/2) sum g_a c_a c_a^* (matrix in B with metric W = diag(norms), D_H^* W = -W D_H):
+        #   G2c_hat = (1/2) * (D_H * G1_hat + G1_hat * D_H^*) and G2c_t = (G2c_hat)^T!
+        D_H = mat_zero(d, d)
+        for q in range(d):
+            Y = mat_scale(IMAG, mat_comm(H, B[q]))
+            for p in range(d):
+                D_H[p][q] = mat_trace(mat_mul(mat_dag(B[p]), Y)) / Qi(norms[p], 0)
+        G1_hat = [[G1_t[q][p] for q in range(d)] for p in range(d)]  # transpose of G1_t
+        G2c_hat = [[G2c_t[q][p] for q in range(d)] for p in range(d)]
+        # Verify G2c_hat == (1/2) * (D_H * G1_hat + G1_hat * D_H^*) identically!
+        # Wait: in unnormalized orthogonal basis B, (dc_p) = (D_H c)_p, so (1/4) sum g (dc c^* + c dc^*)
+        # = (1/2) * (D_H G1_hat + G1_hat D_H^*)! (Note in ONB, D_H^* = -D_H => (1/2)[D_H, G1_hat]!)
+        G2c_hat_comm = mat_scale(HALF, mat_add(mat_mul(D_H, G1_hat), mat_mul(G1_hat, mat_dag(D_H))))
+        assert mat_eq(G2c_hat, G2c_hat_comm), f"N={N}: G2c_hat != (1/2)(D_H G1_hat + G1_hat D_H^*)!"
+        # Also verify trace(G1_t^{-1} G2c_t) = 0!
         tr_S = mat_trace(mat_mul(mat_inv(G1_t), G2c_t))
         assert tr_S.is_zero(), f"N={N}: Tr(S_tilde) != 0: {tr_S}"
         results[f"N{N}"] = {
             "G1_exact_match": True,
             "G2coh_exact_match": True,
+            "G2c_hat_commutator_exact": True,
             "Phi_singular_values_exact": [1, N],
             "Phi_multiplicities": [N * (N * N - 2), N],
             "trace_S_zero": True,
@@ -442,7 +460,7 @@ def suite1_universal_factorization():
 
 
 # =========================================================================
-# SUITE 2: EXACT RATIONAL CAUCHY-BOCHNER WITNESSES (R = 2, 3, 4, 6, 12) + WH3 > 2
+# SUITE 2: EXACT RATIONAL CAUCHY-BOCHNER WITNESSES (R = 2, 3, 4, 6, 12)
 # =========================================================================
 def build_exact_bochner_witness(N, h_diag, include_zero=True):
     """
@@ -551,7 +569,7 @@ def build_exact_bochner_witness(N, h_diag, include_zero=True):
     }
 
 
-def suite2_bochner_and_wh3():
+def suite2_bochner_realization():
     witnesses = [
         build_exact_bochner_witness(2, [0, 1], include_zero=True),          # R = 2
         build_exact_bochner_witness(3, [0, 0, 1], include_zero=True),       # R = 2 (2-band N=3)
@@ -684,9 +702,21 @@ def suite3_optical_bloch():
     assert in_below == (6, 0, 0), f"Below Om_crit^2=9/68 should be PD: {in_below}"
     assert in_above == (5, 0, 1), f"Above Om_crit^2=9/68 should have 1 neg eig: {in_above}"
 
-    # 4) Zero-temperature T=0 (gu = 0) Rabi Curvature Catastrophe for gp = 0 AND gp = 1/2, Om = 1/10!
-    # At gu = 0, G2 - k*G1 MUST have a negative eigenvalue even for k = -10000!
-    t0_checks = {}
+    # 4) Zero-temperature T=0 (gu = 0):
+    #    (a) Undriven (Om = 0) discontinuity: kappa(1, 0, gp, 0) = min(1/2, 2*gp) for gp > 0 vs 1/2 at gp = 0!
+    #        Verify at gp = 1/10 -> kappa = 1/5 exact, and at gp = 1/2 -> kappa = 1/2 exact!
+    G1_u0, G2_u0 = build_ob_6x6(Fraction(1), Fraction(0), Fraction(1, 10), Fraction(0))
+    in_u0_exact = hermitian_inertia(mat_sub(G2_u0, mat_scale(Qi(Fraction(1, 5)), G1_u0)))
+    assert in_u0_exact == (3, 3, 0), f"T=0, Om=0, gp=1/10 should have kappa=1/5 exact: {in_u0_exact}"
+    G1_u1, G2_u1 = build_ob_6x6(Fraction(1), Fraction(0), Fraction(1, 2), Fraction(0))
+    in_u1_exact = hermitian_inertia(mat_sub(G2_u1, mat_scale(Qi(Fraction(1, 2)), G1_u1)))
+    assert in_u1_exact == (3, 3, 0), f"T=0, Om=0, gp=1/2 should have kappa=1/2 exact: {in_u1_exact}"
+    #    (b) Driven (Om = 1/10) Rabi Curvature Catastrophe for gp = 0 AND gp = 1/2:
+    #        G2 - k*G1 MUST have a negative eigenvalue even for k = -10000!
+    t0_checks = {
+        "undriven_gp_1_10_kappa_1_5_exact": list(in_u0_exact),
+        "undriven_gp_1_2_kappa_1_2_exact": list(in_u1_exact),
+    }
     for gp_t in (Fraction(0), Fraction(1, 2)):
         G1_t0, G2_t0 = build_ob_6x6(Fraction(1), Fraction(0), gp_t, Fraction(1, 10))
         in_t0_0 = hermitian_inertia(G1_t0)
@@ -855,9 +885,41 @@ def suite4_KN_goldilocks():
         expected_pos = dim_cb - expected_zero
         assert in_c2 == (expected_pos, expected_zero, 0), f"K_{N} exact c2_coh={c2_pred} inertia mismatch: {in_c2}"
 
+        # 6) Verify exact general-N mu-contraction formulas on P0 = im(mu^*) in exact Q(i)!
+        # Using our unnormalized orthogonal basis B with norms[a], the orthonormal contraction
+        # satisfies mu_onb(v) = sum_a (B_a / sqrt(norms[a])) |v_a>, so in our basis B coordinates,
+        # mu_mat has block a = B_a / norms[a] and mu_star has block a = B_a^*, with mu_mat * mu_star = (N^2-1)/N I_N!
+        B_n, norms_n = traceless_basis_Q(N)
+        d_n = len(B_n)
+        mu_left = mat_zero(N, d_n * N)
+        mu_right = mat_zero(d_n * N, N)
+        for a in range(d_n):
+            Ba_d = mat_dag(B_n[a])
+            inv_n = Qi(Fraction(1, 1) / norms_n[a], 0)
+            for i in range(N):
+                for j in range(N):
+                    mu_left[i][a * N + j] = B_n[a][i][j] * inv_n
+                    mu_right[a * N + i][j] = Ba_d[i][j] * inv_n
+        # Note: in unnormalized coordinates v_un = W^{-1/2} v_onb, G1_un = W^{1/2} G1_onb W^{1/2},
+        # so mu_onb G1_onb mu_onb^* = mu_left G1_un mu_left^*!
+        mu_left_dag = mat_dag(mu_left)
+        # Check exact A1(0) = (N*(N-1)/2) I_N, A1(1) = ((N^2-1)/2) I_N, A2(0) = ((N-1)*(N^2-N+3)/(4*N)) I_N!
+        A1_0_m = mat_mul(mat_mul(mu_left, G1_0), mu_left_dag)
+        A1_1_m = mat_mul(mat_mul(mu_left, G1_1), mu_left_dag)
+        A2_0_m = mat_mul(mat_mul(mu_left, G2_00), mu_left_dag)
+        R_coh_m = mat_mul(mat_mul(mu_left, mat_mul(C0, mat_mul(G1_inv, C0))), mu_left_dag)
+        assert mat_eq(A1_0_m, mat_scale(Qi(Fraction(N * (N - 1), 2)), mat_eye(N)))
+        assert mat_eq(A1_1_m, mat_scale(Qi(Fraction(N * N - 1, 2)), mat_eye(N)))
+        assert mat_eq(A2_0_m, mat_scale(Qi(Fraction((N - 1) * (N * N - N + 3), 4 * N)), mat_eye(N)))
+        JN = [[ONE for _ in range(N)] for _ in range(N)]
+        R_pred = mat_add(mat_scale(Qi(Fraction(N * (3 * N - 2), 8)), mat_eye(N)),
+                         mat_scale(Qi(Fraction(N * (N - 2), 8)), JN))
+        assert mat_eq(R_coh_m, R_pred), f"K_{N} mu C0 G1(1)^-1 C0 mu^* mismatch!"
+
         results[f"K_{N}"] = {
             "plateau_exact": str(k_plateau),
             "two_point_spectrum_exact": True,
+            "mu_contraction_formulas_exact": True,
             "c1_exact": str(c1_pred),
             "P0_W_P0_zero": True,
             "c2_coh_exact": str(c2_pred),
@@ -868,7 +930,7 @@ def suite4_KN_goldilocks():
 
 
 # =========================================================================
-# SUITE 5: EXACT WEYL-HEISENBERG N=3 ASYMMETRIC WITNESS BREAKING R = 2
+# SUITE 5: DIRECT 24x24 HERMITIAN-JUMP CAUCHY-BOCHNER QUTRIT (R = 6) & DIODE
 # =========================================================================
 def suite5_exact_qutrit_chiral_diode_sign_flip():
     """
@@ -1118,7 +1180,7 @@ def main():
         "arr_id": "ARR-2026-7DPYW2H7K49S9RB2",
         "record_id": "arr:record:edb7b828-9e64-4e53-858b-f6769ccff381",
         "suite1_universal_factorization": suite1_universal_factorization(),
-        "suite2_bochner_realization": suite2_bochner_and_wh3(),
+        "suite2_bochner_realization": suite2_bochner_realization(),
         "suite3_optical_bloch": suite3_optical_bloch(),
         "suite4_KN_goldilocks": suite4_KN_goldilocks(),
         "suite5_direct_24x24_qutrit_R6_diode": suite5_exact_qutrit_chiral_diode_sign_flip(),

@@ -57,17 +57,17 @@
 \begin{abstract}
 We establish four exact structural theorems governing the completely bounded Bakry--\'Emery Ricci curvature $\kcb(\LL_H)$ of driven, non-detailed-balance finite-dimensional Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) semigroups $\LL_H(X) = i[H,X] + \LL_0(X)$ on $\MM$, resolving both open problems raised in~\cite{Eriksson2026C26} and opening the non-unital thermal regime.
 
-First (\emph{Universal $N$-Fold Factorization}), for \emph{any} GKSL generator on $\MM$---unital or non-unital, with arbitrary Hermitian or non-Hermitian jump operators $\{L_\alpha\}$---the canonical commutator map $\Phi : \MMz \otimes \C^N \to \mathrm{Hom}_{\C}(\MMz,\C^N)$ satisfies the exact operator identity $\Phi^*\Phi = I_{N(N^2-1)} + N\mu^*\mu$, yielding exact singular values $\{1,N\}$ with multiplicities $(N(N^2-2), N)$ and simultaneous congruences $G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi$ and $G_2^{\mathrm{coh}} = \Phi^*(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi$, where $\widetilde{G}_2^{\mathrm{coh}} = \frac{1}{2}[\DD_H, \widetilde{G}_1]$ on $\MMz$. Consequently, the full $N(N^2-1)$-dimensional normalized coherent operator $S_{\mathrm{full}} = G_1^{-1/2}G_2^{\mathrm{coh}}G_1^{-1/2}$ has exact $N$-fold spectral multiplicity and reduces unconditionally to the $(N^2-1)$-dimensional hyperbolic commutator $\widetilde{S} = -\sinh(\frac{1}{2}\ad_{\log \widetilde{G}_1})(\DD_H)$.
+First (\emph{Universal $N$-Fold Factorization}), for \emph{any} GKSL generator on $\MM$---unital or non-unital, with arbitrary Hermitian or non-Hermitian jump operators $\{L_\alpha\}$---the canonical commutator operator $\Phi : \MMz \otimes \C^N \to \MMz \otimes \C^N$ (basis-independently identified with $\mathrm{Hom}_{\C}(\MMz,\C^N)$ via the Hilbert--Schmidt inner product) satisfies the exact identity $\Phi^*\Phi = I_{N(N^2-1)} + N\mu^*\mu$, yielding exact singular values $\{1,N\}$ with multiplicities $(N(N^2-2), N)$ and simultaneous congruences $G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi$ and $G_2^{\mathrm{coh}} = \Phi^*(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi$. Here $\widehat{G}_1 = \frac{1}{2}\sum_\alpha g_\alpha c_\alpha c_\alpha^*$ is the dissipator covariance matrix on $\MMz$, $\widetilde{G}_1 = \widehat{G}_1^T$, $\widehat{G}_2^{\mathrm{coh}} = \frac{1}{2}[D_H, \widehat{G}_1]$, and $\widetilde{G}_2^{\mathrm{coh}} = (\widehat{G}_2^{\mathrm{coh}})^T = \frac{1}{2}[\widetilde{G}_1, D_H^T]$. Consequently, the full $N(N^2-1)$-dimensional normalized coherent operator $S_{\mathrm{full}} = G_1^{-1/2}G_2^{\mathrm{coh}}G_1^{-1/2}$ has exact $N$-fold spectral multiplicity and reduces unconditionally to the $(N^2-1)$-dimensional hyperbolic commutator $\widetilde{S} = \widehat{G}_1^{-1/2}\widehat{G}_2^{\mathrm{coh}}\widehat{G}_1^{-1/2} = -\sinh(\frac{1}{2}\ad_{\log\widehat{G}_1})(D_H)$.
 
 Second (\emph{Dual Bohr--Bochner Chiral Rectification Law}), via dual invariant-subspace compression and Cauchy interlacing we prove the sharp universal bound
 \[
-\Rch(\LL_0, H) \;\le\; \min\bigl(2b(H),\, m(\widetilde{G}_1)-1\bigr) \;\le\; N(N-1),
+\Rch(\LL_0, H) \;\le\; \min\bigl(2b(H),\, m(\widehat{G}_1)-1\bigr) \;\le\; N(N-1),
 \]
-where $b(H) = \#\{|E_i - E_j| > 0\}$ counts the distinct positive Bohr transition frequencies of $H$ and $m(\widetilde{G}_1) = |\spec(\widetilde{G}_1)|$ counts the distinct dissipator covariance scales. This strictly improves the naive traceless dimension bound $N^2-2$ for every $N \ge 3$, forces universal two-band rigidity ($\Rch \le 2$ for every two-band $H$ in any dimension $N \ge 2$) and universal two-scale achirality ($m(\widetilde{G}_1) \le 2 \Rightarrow \Rch \le 1$), and is \emph{attained exactly at finite positive rates} by detailed-balance Hermitian jumps via the strictly positive-definite Cauchy--Bochner kernel $A_{pq} = \bigl(1 + \tfrac{i}{2}(\mu_q-\mu_p)\bigr)^{-1} = 2\int_0^\infty e^{-2t}e^{i(\mu_p-\mu_q)t}\,dt$. Explicit all-rational realizations achieve $R=2,3,4,6,12$, including a direct $24\times 24$ anharmonic qutrit ($H=\mathrm{diag}(0,1,5)$) with exact $R=6$ and a depolarizing-boosted positive-curvature qutrit diode ($R=2.674>2$) exhibiting a sign flip $\kcb(+5H) > +2$ vs.\ $\kcb(-5H) < -1$.
+where $b(H) = \#\{|E_i - E_j| > 0\}$ counts the distinct positive Bohr transition frequencies of $H$ and $m(\widehat{G}_1) = |\spec(\widehat{G}_1)|$ counts the distinct dissipator covariance scales. This strictly improves the naive traceless dimension bound $N^2-2$ for every $N \ge 3$, forces universal two-band rigidity ($\Rch \le 2$ for every two-band $H$ in any dimension $N \ge 2$) and universal two-scale achirality ($m(\widehat{G}_1) \le 2$, $\widetilde{S} \neq 0 \Rightarrow \Rch = 1$), and is \emph{attained exactly at finite positive rates} by detailed-balance Hermitian jumps via the strictly positive-definite Cauchy--Bochner kernel $A_{pq} = \bigl(1 + \tfrac{i}{2}(\mu_q-\mu_p)\bigr)^{-1} = 2\int_0^\infty e^{-2t}e^{i(\mu_p-\mu_q)t}\,dt$. Explicit all-rational $\Q(i)$ realizations achieve $R=2,3,4,6,12$, including a direct $24\times 24$ anharmonic qutrit ($H=\mathrm{diag}(0,1,5)$) with exact $R=6$ and a depolarizing-boosted positive-curvature qutrit diode ($R > 5/2$, numerically $2.674$) flipping sign from $\kcb(+5H) > +2$ to $\kcb(-5H) < -1$.
 
-Third (\emph{Driven Optical Bloch Equations}), we derive the exact $U(1)$-adapted $6\times 6$ block reduction of driven thermal amplitude damping plus dephasing, proving exact Bohr--Bloch detuning invariance ($\partial_\Delta G_2 \equiv 0$), the closed-form $\gamma_\phi=0$ Rabi positivity threshold $\Omega_{\mathrm{crit}}^2(\gamma_\downarrow,\gamma_\uparrow)$, the discontinuous $T=0$ Rabi curvature catastrophe ($\kcb \equiv -\infty$ for all $\Omega\neq 0$ and all $\gamma_\phi \ge 0$), and an exact three-tier $T \to 0^+$ critical-exponent hierarchy: $-\Omega^2/\gamma_\uparrow$ ($\gamma_\phi=0$, exponent $-1$), $-\Omega\sqrt{\gamma_\phi/\gamma_\uparrow}$ (fixed $\gamma_\phi>0$, exponent $-1/2$), and $-\Omega(\gamma_\downarrow/\gamma_\uparrow)^{1/4}$ (exponent $-1/4$) attained uniquely by the AM--GM thermal geometric-mean dephasing rate $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$.
+Third (\emph{Driven Optical Bloch Equations}), we derive the exact $U(1)$-adapted $6\times 6$ block reduction of driven thermal amplitude damping plus dephasing, proving exact Bohr--Bloch detuning invariance ($\partial_\Delta G_2 \equiv 0$), the closed-form $\gamma_\phi=0$ Rabi positivity threshold $\Omega_{\mathrm{crit}}^2(\gamma_\downarrow,\gamma_\uparrow)$, the exact zero-temperature phase structure---including both an undriven dephasing discontinuity $\kcb(\gamma_\downarrow,0,\gamma_\phi,0) = \min(\frac{\gamma_\downarrow}{2}, 2\gamma_\phi)$ ($\gamma_\phi>0$) vs.\ $\frac{\gamma_\downarrow}{2}$ ($\gamma_\phi=0$) and the discontinuous Rabi catastrophe $\kcb \equiv -\infty$ for all $\Omega\neq 0, \gamma_\phi \ge 0$---and an exact three-tier $T \to 0^+$ critical-exponent hierarchy: $-\Omega^2/\gamma_\uparrow$ ($\gamma_\phi=0$, exponent $-1$), $-|\Omega|\sqrt{\gamma_\phi/\gamma_\uparrow}$ (fixed $\gamma_\phi>0$, exponent $-1/2$), and $-|\Omega|(\gamma_\downarrow/\gamma_\uparrow)^{1/4}$ (exponent $-1/4$) attained uniquely by the AM--GM thermal geometric-mean dephasing rate $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$.
 
-Fourth (\emph{Goldilocks Over-Dephasing Windows on $K_N(\gamma)$}), for driven complete-graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ we prove the exact $SU(N)$ immunity plateau $\kcb(K_N(1),h) = \frac{1}{2}+\frac{1}{N^2}$, the exact two-point spectrum $\{\frac{1}{2}+\frac{1}{N^2}, \frac{3}{2}\}$, the exact $h$-independent positive slope $c_1(N) = \frac{N^2+2}{2N^2(N+1)}$, and the second-order coherent penalty $c_2^{\mathrm{coh}}(N) = \frac{N^3(N+2)}{4(N-1)(N+1)^2}$, proving that for every $N \ge 2$ and every $h \neq 0$ a strictly over-dephased optimum $\gamma_*(N,h) = 1 + \frac{(N-1)(N+1)(N^2+2)}{N^5(N+2)h^2} + O(h^{-4}) > 1$ beats the $SU(N)$ plateau before large-$\gamma$ coherent Zeno collapse. All algebraic identities and finite-dimensional witnesses are dual-verified by 30 standalone zero-Mathlib Lean~4.36.0 theorems and 6 AST-audited zero-float exact $\Q(i)$ verification suites.
+Fourth (\emph{Goldilocks Over-Dephasing Windows on $K_N(\gamma)$}), for driven complete-graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ we prove analytically for \emph{all} $N \ge 2$ the exact $SU(N)$ immunity plateau $\kcb(K_N(1),h) = \frac{1}{2}+\frac{1}{N^2}$, the exact operator identities $G_1(1) = \frac{1}{2N}(I_{dN}+N\mu^*\mu)$ and $G_2(1) = \frac{3}{4N}I_{dN} + \frac{1}{4}\mu^*\mu$ (exact two-point spectrum $\{\frac{1}{2}+\frac{1}{N^2}, \frac{3}{2}\}$), exact vanishing $P_0 W P_0 = 0$, the exact $h$-independent positive slope $c_1(N) = \frac{N^2+2}{2N^2(N+1)}$, the exact second-order coherent penalty $c_2^{\mathrm{coh}}(N) = \frac{N^3(N+2)}{4(N-1)(N+1)^2}$, and the unconditional global bound $\kcb(K_N(\gamma),h) \le \kcb(K_N(\gamma),0) < \frac{1}{2}+\frac{1}{N^2}$ on $\gamma \in [0,1)$, proving that for every $N \ge 2$ and every finite $h \neq 0$ the global optimum satisfies $\gamma_*(N,h) > 1$ strictly before large-$\gamma$ coherent Zeno collapse. Scalar/polynomial identities are machine-checked by 30 standalone zero-Mathlib Lean~4.36.0 theorems, full-matrix factorizations and finite-dimensional witnesses are certified by 6 AST-audited zero-float $\Q(i)$ suites, and all floating-point benchmarks are reproduced by a companion script.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Bakry--\'Emery curvature, Lindblad semigroups, chiral curvature rectification, Cauchy--Bochner kernel, Bohr spectrum, Optical Bloch equations, quantum Zeno deficit, formal verification.\\
@@ -80,11 +80,11 @@ Fourth (\emph{Goldilocks Over-Dephasing Windows on $K_N(\gamma)$}), for driven c
 
 The noncommutative Bakry--\'Emery curvature-dimension criterion $\mathrm{CD}_{\mathrm{cb}}(\kappa,\infty)$~\cite{BakryEmery1985,CarlenMaas2017,RouzeDatta2019,JungeZeng2015,BrannanGaoJunge2022,Li2024} provides a sharp algebraic certificate for exponential gradient decay, spectral gaps, and (under detailed balance) modified logarithmic Sobolev inequalities (MLSI) for finite-dimensional quantum Markov semigroups $P_t = e^{t\LL}$ on $\MM$. In a recent study of driven, non-detailed-balance GKSL semigroups $\LL_H = \DD_H + \LL_0$ with coherent drift $\DD_H(X) = i[H,X]$~\cite{Eriksson2026C26}, we established the Lie-derivative decomposition $\Gamma_2(\LL_H) = \Gamma_2(\LL_0) + \Gamma_2^{\mathrm{coh}}$, the four-regime H\"ormander escape trichotomy, a quaternionic $\Herm_3(\mathbb{H})$ reduction forcing a universal chiral rectification ceiling $\Rch \le 2$ for driven Pauli qubit semigroups, and the Coherent Quantum Zeno Curvature Deficit at large dephasing $\gamma \to \infty$.
 
-That work left three fundamental questions open:
+Two open problems raised explicitly in~\cite{Eriksson2026C26}---together with the natural extension to non-unital thermal open quantum systems---motivate three central questions:
 \begin{enumerate}[label=(Q\arabic*),leftmargin=2.2em]
-\item \textbf{Higher-dimensional chiral rectification ($N \ge 3$):} Does the qubit quaternionic ceiling $\Rch \le 2$ persist in higher dimensions, or can qutrit/qudit GKSL generators strictly surpass $2$, and what is the exact sharp ceiling $R_*(N)$?
+\item \textbf{Higher-dimensional chiral rectification ($N \ge 3$, Open Problem~1 of~\cite{Eriksson2026C26}):} Does the qubit quaternionic ceiling $\Rch \le 2$ persist in higher dimensions, or can qutrit/qudit GKSL generators strictly surpass $2$, and what is the exact sharp ceiling $R_*(N)$?
 \item \textbf{Non-unital driven thermal semigroups:} How does $\kcb(\LL_H)$ behave for the canonical non-unital physical model of open quantum dynamics---the driven Optical Bloch Equations combining thermal amplitude damping ($\gamma_\downarrow \sigma_-$, $\gamma_\uparrow \sigma_+$), pure dephasing ($\gamma_\phi \sigma_z$), Rabi drive ($\Omega\sigma_x$), and detuning ($\Delta\sigma_z$)---especially in the zero-temperature limit $\gamma_\uparrow \to 0^+$?
-\item \textbf{Finite-$\gamma$ optimal dephasing windows:} For driven dephased graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ interpolating between $\gamma=0$ (unprotected coherences), $\gamma=1$ (the $SU(N)$-invariant depolarizing point), and $\gamma \to \infty$ (coherent Zeno collapse), where does the finite-$\gamma$ curvature maximum $\gamma_*(N,h)$ lie and does it pin to $\gamma=1$ at large drive $|h|$?
+\item \textbf{Finite-$\gamma$ optimal dephasing windows (Open Problem~2 of~\cite{Eriksson2026C26}):} For driven dephased graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ interpolating between $\gamma=0$ (unprotected coherences), $\gamma=1$ (the $SU(N)$-invariant depolarizing point), and $\gamma \to \infty$ (coherent Zeno collapse), where does the finite-$\gamma$ global curvature maximum $\gamma_*(N,h)$ lie and does it pin to $\gamma=1$ at large drive $|h|$?
 \end{enumerate}
 
 In this paper we answer all three questions completely and in closed form. Remarkably, (Q1) is unlocked by a universal structural theorem valid for \emph{every} GKSL generator on $\MM$ (unital or non-unital, Hermitian or non-Hermitian jumps), which collapses the full $N(N^2-1)$-dimensional completely bounded coherent curvature problem to an $(N^2-1)$-dimensional hyperbolic commutator and exposes an exact duality between the Bohr transition spectrum of $H$ and the covariance spectrum of the dissipator.
@@ -111,36 +111,37 @@ Because $\DD_H = i\ad_H$ is a $*$-derivation of $\MM$, the Leibniz rule applied 
 \label{eq:gamma2coh}
 \Gamma_2^{\mathrm{coh}}(X, Y) = \frac{1}{4}\sum_{\alpha=1}^M g_\alpha \Bigl( [L_\alpha, X]^* [i[H, L_\alpha], Y] + [i[H, L_\alpha], X]^* [L_\alpha, Y] \Bigr).
 \end{equation}
-Fix a basis $\{B_a\}_{a=1}^d$ ($d = N^2 - 1$) of $\MMz$. The completely bounded curvature condition $\mathrm{CD}_{\mathrm{cb}}(\kappa, \infty)$ is equivalent to the $dN \times dN$ block-matrix inequality $G_2(\LL_H) \ge \kappa\, G_1$, where $G_1 = [\Gamma(B_a, B_b)]_{a,b=1}^d$ and $G_2(\LL_H) = [\Gamma_2(\LL_H)(B_a, B_b)]_{a,b=1}^d$ are Hermitian matrices on $\MMz \otimes \C^N \cong \C^{dN}$. We set
+Fix a Hilbert--Schmidt orthonormal basis $\{B_a\}_{a=1}^d$ ($d = N^2 - 1$) of $\MMz$. The completely bounded curvature condition $\mathrm{CD}_{\mathrm{cb}}(\kappa, \infty)$ is equivalent to the $dN \times dN$ block-matrix inequality $G_2(\LL_H) \ge \kappa\, G_1$, where $G_1 = [\Gamma(B_a, B_b)]_{a,b=1}^d$ and $G_2(\LL_H) = [\Gamma_2(\LL_H)(B_a, B_b)]_{a,b=1}^d$ are Hermitian matrices on $\MMz \otimes \C^N \cong \C^{dN}$. We set
 \begin{equation}
 \kcb(\LL_H) := \sup\bigl\{\kappa \in \R : G_2(\LL_H) \ge \kappa\, G_1\bigr\} \in [-\infty, +\infty).
 \end{equation}
 As established in~\cite{Eriksson2026C26}, $\mathrm{CD}_{\mathrm{cb}}(\kappa,\infty)$ implies the unconditional gradient decay $\Gamma(P_t^{(k)} X) \le e^{-2\kappa t} P_t^{(k)}(\Gamma(X))$ for all $k \ge 1$ via the monotonicity of $F(s) = e^{-2\kappa s} P_s^{(k)}(\Gamma(P_{t-s}^{(k)} X))$ ($F'(s) = 2e^{-2\kappa s} P_s^{(k)}((\Gamma_2 - \kappa\Gamma)(P_{t-s}^{(k)} X)) \ge 0$), and hence the spectral gap bound $\operatorname{Re}\lambda \ge \kappa$ for every nonzero eigenvalue $\lambda$ of $-\LL_H$ whenever $\{L_\alpha\}' = \C I_N$.
 
 \subsection{Summary of Main Theorems}
-We denote by $L_\alpha^\circ := L_\alpha - \frac{\Tr(L_\alpha)}{N} I_N \in \MMz$ the traceless part of each jump operator, and define the $(N^2-1) \times (N^2-1)$ \emph{dissipator covariance matrix} $\widetilde{G}_1 \in \Herm_+(\MMz)$ by
+We denote by $L_\alpha^\circ := L_\alpha - \frac{\Tr(L_\alpha)}{N} I_N \in \MMz$ the traceless part of each jump operator, with coordinate column vector $c_\alpha \in \C^d$ defined by $c_{\alpha,p} := \langle B_p, L_\alpha^\circ\rangle_{\mathrm{HS}}$ so that $L_\alpha^\circ = \sum_{p=1}^d c_{\alpha,p} B_p$. Define the $(N^2-1)\times(N^2-1)$ \emph{dissipator covariance matrix} $\widehat{G}_1 \in \Herm_+(\C^d)$ and its transpose $\widetilde{G}_1 := \widehat{G}_1^T \in \Herm_+(\C^d)$ by
 \begin{equation}
-\label{eq:G1tilde}
-\widetilde{G}_1 := \frac{1}{2}\sum_{\alpha=1}^M g_\alpha\, |L_\alpha^\circ\rangle\langle L_\alpha^\circ| \quad \Longleftrightarrow \quad (\widetilde{G}_1)_{pq} = \frac{1}{2}\sum_{\alpha=1}^M g_\alpha\, \overline{\langle B_p, L_\alpha^\circ \rangle_{\mathrm{HS}}} \langle B_q, L_\alpha^\circ \rangle_{\mathrm{HS}}
+\label{eq:G1hat}
+\widehat{G}_1 := \frac{1}{2}\sum_{\alpha=1}^M g_\alpha\, c_\alpha c_\alpha^*, \qquad
+\widetilde{G}_1 := \widehat{G}_1^T = \frac{1}{2}\sum_{\alpha=1}^M g_\alpha\, \overline{c_\alpha} c_\alpha^T,
 \end{equation}
-in an orthonormal basis $\{B_p\}_{p=1}^d$ of $\MMz$.
+so that $(\widehat{G}_1)_{pq} = \frac{1}{2}\sum_\alpha g_\alpha c_{\alpha,p}\overline{c_{\alpha,q}}$ and $(\widetilde{G}_1)_{pq} = \frac{1}{2}\sum_\alpha g_\alpha \overline{c_{\alpha,p}} c_{\alpha,q}$. Note that $\widehat{G}_1$ and $\widetilde{G}_1$ are Hermitian matrices with identical spectra and identical distinct-eigenvalue count $m(\widehat{G}_1) = m(\widetilde{G}_1)$.
 
 \begin{itemize}[leftmargin=1.6em]
-\item \textbf{Theorem~\ref{thm:factorization} (Universal $N$-Fold Factorization):} For \emph{every} GKSL generator~\eqref{eq:gksl} on $\MM$, the commutator map $\Phi : \MMz \otimes \C^N \to \MMz \otimes \C^N$ with block entries $\Phi_{b,a} = [B_b, B_a]$ satisfies $\Phi^*\Phi = I_{dN} + N\mu^*\mu$ (exact singular values $\{1,N\}$ with multiplicities $(N(N^2-2), N)$) and simultaneously factors
+\item \textbf{Theorem~\ref{thm:factorization} (Universal $N$-Fold Factorization):} For \emph{every} GKSL generator~\eqref{eq:gksl} on $\MM$, the commutator operator $\Phi : \MMz \otimes \C^N \to \MMz \otimes \C^N$ with block entries $\Phi_{b,a} = [B_b, B_a]$ satisfies $\Phi^*\Phi = I_{dN} + N\mu^*\mu$ (exact singular values $\{1,N\}$ with multiplicities $(N(N^2-2), N)$) and simultaneously factors
 \[
-G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi, \qquad G_2^{\mathrm{coh}} = \Phi^*(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi, \qquad \widetilde{G}_2^{\mathrm{coh}} = \frac{1}{2}[\DD_H, \widetilde{G}_1].
+G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi, \qquad G_2^{\mathrm{coh}} = \Phi^*(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi, \qquad \widetilde{G}_2^{\mathrm{coh}} = (\widehat{G}_2^{\mathrm{coh}})^T = \frac{1}{2}[\widetilde{G}_1, D_H^T],
 \]
-Hence, whenever $\widetilde{G}_1 > 0$, the full $N(N^2-1)$-dimensional normalized coherent operator $S_{\mathrm{full}} = G_1^{-1/2} G_2^{\mathrm{coh}} G_1^{-1/2}$ has exact $N$-fold spectral multiplicity and satisfies $\spec(S_{\mathrm{full}}) = \spec(\widetilde{S})^{\oplus N}$, where
+where $\widehat{G}_2^{\mathrm{coh}} = \frac{1}{2}[D_H, \widehat{G}_1]$ and $(D_H)_{pq} = \langle B_p, i[H, B_q]\rangle_{\mathrm{HS}}$. Hence, whenever $\widehat{G}_1 > 0$, the full $N(N^2-1)$-dimensional normalized coherent operator $S_{\mathrm{full}} = G_1^{-1/2} G_2^{\mathrm{coh}} G_1^{-1/2}$ has exact $N$-fold spectral multiplicity $\spec(S_{\mathrm{full}}) = \spec(\widetilde{S})^{\oplus N}$, where
 \[
-\widetilde{S} = \frac{1}{2}\bigl(\widetilde{G}_1^{-1/2}\DD_H\widetilde{G}_1^{1/2} - \widetilde{G}_1^{1/2}\DD_H\widetilde{G}_1^{-1/2}\bigr) = -\sinh\bigl(\tfrac{1}{2}\ad_{\log\widetilde{G}_1}\bigr)(\DD_H).
+\widetilde{S} := \widehat{G}_1^{-1/2}\widehat{G}_2^{\mathrm{coh}}\widehat{G}_1^{-1/2} = \frac{1}{2}\bigl(\widehat{G}_1^{-1/2} D_H \widehat{G}_1^{1/2} - \widehat{G}_1^{1/2} D_H \widehat{G}_1^{-1/2}\bigr) = -\sinh\bigl(\tfrac{1}{2}\ad_{\log\widehat{G}_1}\bigr)(D_H).
 \]
-\item \textbf{Theorem~\ref{thm:bohr-bochner} (Dual Bohr--Bochner Chiral Rectification Law):} Whenever $\widetilde{G}_1 > 0$ and $\widetilde{S} \neq 0$, the chiral rectification ratio $\Rch := \max\bigl(\lambda_{\max}/(-\lambda_{\min}),\, (-\lambda_{\min})/\lambda_{\max}\bigr)$ of $S_{\mathrm{full}}$ satisfies the universal sharp dual bound
+\item \textbf{Theorem~\ref{thm:bohr-bochner} (Dual Bohr--Bochner Chiral Rectification Law):} Whenever $\widehat{G}_1 > 0$ and $\widetilde{S} \neq 0$, the chiral rectification ratio $\Rch := \max\bigl(\lambda_{\max}/(-\lambda_{\min}),\, (-\lambda_{\min})/\lambda_{\max}\bigr)$ of $S_{\mathrm{full}}$ satisfies the universal sharp dual bound
 \[
-\Rch(\LL_0, H) \;\le\; \min\bigl(2b(H),\, m(\widetilde{G}_1) - 1\bigr) \;\le\; N(N-1),
+\Rch(\LL_0, H) \;\le\; \min\bigl(2b(H),\, m(\widehat{G}_1) - 1\bigr) \;\le\; N(N-1),
 \]
-strictly beating $N^2-2$ by $N-2$ for all $N \ge 3$. Moreover, every integer $r \in \{1, \dots, 2b(H)\}$ is attained \emph{exactly at finite positive rates} by detailed-balance Hermitian jumps via the Cauchy--Bochner kernel $A_{pq} = \bigl(1 + \tfrac{i}{2}(\mu_q-\mu_p)\bigr)^{-1} > 0$, yielding explicit all-rational witnesses for $R = 2, 3, 4, 6, 12$ and a positive-curvature $24\times 24$ qutrit diode ($R = 2.674 > 2$) flipping sign from $\kcb(+5H) > +2$ to $\kcb(-5H) < -1$.
-\item \textbf{Theorem~\ref{thm:optical-bloch} (Driven Optical Bloch Curvature \& Three-Tier $T\to 0^+$ Crossover):} For the 5-parameter Optical Bloch generator $\LL_{\mathrm{OB}}$, $G_1$ and $G_2$ reduce explicitly to a $U(1)$-adapted $6\times 6$ system with exact detuning invariance ($\partial_\Delta G_2 \equiv 0$), closed-form $\gamma_\phi=0$ Rabi threshold $\Omega_{\mathrm{crit}}^2(\gamma_\downarrow,\gamma_\uparrow)$, discontinuous $T=0$ Rabi collapse ($\kcb \equiv -\infty$ for all $\Omega\neq 0, \gamma_\phi \ge 0$), and the three-tier $T \to 0^+$ critical-exponent hierarchy $\gamma_\uparrow^{-1}$ ($\gamma_\phi=0$) vs.\ $\gamma_\uparrow^{-1/2}$ (fixed $\gamma_\phi>0$) vs.\ $\gamma_\uparrow^{-1/4}$ (unique AM--GM optimal dephasing $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$).
-\item \textbf{Theorem~\ref{thm:KN-goldilocks} (Goldilocks Over-Dephasing Window on $K_N(\gamma)$):} For $K_N(\gamma) + i[h(J_N-I_N),\cdot]$, $\gamma = 1$ is an exact $SU(N)$ immunity plateau with $\kcb = \frac{1}{2}+\frac{1}{N^2}$, exact two-point spectrum $\{\frac{1}{2}+\frac{1}{N^2}, \frac{3}{2}\}$, $h$-independent positive slope $c_1(N) = \frac{N^2+2}{2N^2(N+1)}$, vanishing first-order coherent projection $P_0 W P_0 = 0$, and second-order coherent penalty $c_2^{\mathrm{coh}}(N) = \frac{N^3(N+2)}{4(N-1)(N+1)^2}$, proving that $\gamma_*(N,h) > 1$ strictly outperforms the $SU(N)$ plateau for every $N \ge 2$ and every $h \neq 0$.
+strictly beating $N^2-2$ by $N-2$ for all $N \ge 3$. Every integer $r \in \{1, \dots, 2b(H)\}$ is attained \emph{exactly at finite positive rates} by detailed-balance Hermitian jumps via the Cauchy--Bochner kernel $A_{pq} = \bigl(1 + \tfrac{i}{2}(\mu_q-\mu_p)\bigr)^{-1} > 0$, yielding explicit all-rational $\Q(i)$ witnesses for $R = 2, 3, 4, 6, 12$ and a positive-curvature $24\times 24$ qutrit diode ($R > 5/2$, numerically $2.674$) flipping sign from $\kcb(+5H) > +2$ to $\kcb(-5H) < -1$.
+\item \textbf{Theorem~\ref{thm:optical-bloch} (Driven Optical Bloch Curvature \& Three-Tier $T\to 0^+$ Crossover):} For the 5-parameter Optical Bloch generator $\LL_{\mathrm{OB}}$, $G_1$ and $G_2$ reduce explicitly to a $U(1)$-adapted $6\times 6$ system with exact detuning invariance ($\partial_\Delta G_2 \equiv 0$), closed-form $\gamma_\phi=0$ Rabi threshold $\Omega_{\mathrm{crit}}^2(\gamma_\downarrow,\gamma_\uparrow)$, exact zero-temperature phase structure ($\kcb(\gamma_\downarrow,0,\gamma_\phi,0) = \min(\frac{\gamma_\downarrow}{2}, 2\gamma_\phi)$ for $\gamma_\phi>0$ vs.\ $\frac{\gamma_\downarrow}{2}$ for $\gamma_\phi=0$, and $\kcb \equiv -\infty$ for all $\Omega\neq 0, \gamma_\phi\ge 0$), and the three-tier $T \to 0^+$ critical-exponent hierarchy $\gamma_\uparrow^{-1}$ ($\gamma_\phi=0$) vs.\ $\gamma_\uparrow^{-1/2}$ (fixed $\gamma_\phi>0$) vs.\ $\gamma_\uparrow^{-1/4}$ (unique AM--GM optimal dephasing $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$).
+\item \textbf{Theorem~\ref{thm:KN-goldilocks} (Goldilocks Over-Dephasing Window on $K_N(\gamma)$):} For $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ we prove for \emph{all} $N \ge 2$ the exact operator identities $G_1(1) = \frac{1}{2N}(I_{dN}+N\mu^*\mu)$ and $G_2(1) = \frac{3}{4N}I_{dN} + \frac{1}{4}\mu^*\mu$ (exact two-point spectrum $\{\frac{1}{2}+\frac{1}{N^2}, \frac{3}{2}\}$), $P_0 W P_0 = 0$, the exact $h$-independent positive slope $c_1(N) = \frac{N^2+2}{2N^2(N+1)}$, the exact second-order coherent penalty $c_2^{\mathrm{coh}}(N) = \frac{N^3(N+2)}{4(N-1)(N+1)^2}$, and the global bound $\kcb(K_N(\gamma),h) \le \kcb(K_N(\gamma),0) < \frac{1}{2}+\frac{1}{N^2}$ on $\gamma\in[0,1)$, establishing unconditionally that the global peak satisfies $\gamma_*(N,h) > 1$ for every $N \ge 2$ and every finite $h \neq 0$.
 \end{itemize}
 
 % =========================================================================
@@ -148,14 +149,14 @@ strictly beating $N^2-2$ by $N-2$ for all $N \ge 3$. Moreover, every integer $r 
 \label{sec:factorization}
 % =========================================================================
 
-Let $\{B_a\}_{a=1}^d$ ($d = N^2 - 1$) be an orthonormal basis of $\MMz$ under the Hilbert--Schmidt inner product $\langle A, B\rangle_{\mathrm{HS}} = \Tr(A^* B)$. Define the linear commutator operator $\Phi : \MMz \otimes \C^N \to \MMz \otimes \C^N$ and the contraction map $\mu : \MMz \otimes \C^N \to \C^N$ by
+Let $\{B_a\}_{a=1}^d$ ($d = N^2 - 1$) be an orthonormal basis of $\MMz$ under $\langle A, B\rangle_{\mathrm{HS}} = \Tr(A^* B)$. Define the linear commutator operator $\Phi : \MMz \otimes \C^N \to \MMz \otimes \C^N$ and the contraction map $\mu : \MMz \otimes \C^N \to \C^N$ by
 \begin{equation}
 \label{eq:phi-mu}
 \bigl(\Phi v\bigr)_b := \sum_{a=1}^d [B_b, B_a]\, |v_a\rangle \in \C^N \quad (1 \le b \le d),
 \qquad
 \mu(v) := \sum_{a=1}^d B_a\, |v_a\rangle \in \C^N,
 \end{equation}
-for every vector $v = (|v_1\rangle, \dots, |v_d\rangle)^T \in (\C^N)^d \cong \MMz \otimes \C^N$.
+for every vector $v = (|v_1\rangle, \dots, |v_d\rangle)^T \in (\C^N)^d \cong \MMz \otimes \C^N$. Basis-independently, $\Phi$ is simply the canonical evaluation map $\MMz \otimes \C^N \to \mathrm{Hom}_{\C}(\MMz, \C^N)$ sending $\sum_a B_a \otimes |v_a\rangle$ to the linear map $L \mapsto \sum_a [L, B_a]|v_a\rangle$, expressed in the orthonormal basis $\{B_b\}$ of $\MMz$; changing orthonormal bases conjugates $\Phi$ by $U \otimes I_N$ for a unitary $U \in U(d)$ and leaves $\Phi^*\Phi$ and $\mu^*\mu$ invariant.
 
 \begin{lemma}[Exact Singular Value Spectrum of $\Phi$]
 \label{lem:phi-sv}
@@ -164,31 +165,27 @@ For every $N \ge 2$ and every Hilbert--Schmidt orthonormal basis $\{B_a\}_{a=1}^
 \label{eq:phi-star-phi}
 \Phi^*\Phi \;=\; I_{N(N^2-1)} + N\,\mu^*\mu \;\ge\; I_{N(N^2-1)}.
 \end{equation}
-In particular, $\Phi$ is bijective on $\C^{N(N^2-1)}$ and its singular values are precisely $1$ (with multiplicity $N(N^2-2)$ on $\ker\mu$) and $N$ (with multiplicity $N$ on $(\ker\mu)^\perp$).
+In particular, $\Phi$ is bijective on $\C^{N(N^2-1)}$ and its singular values are precisely $1$ (with multiplicity $N(N^2-2)$ on $\ker\mu$) and $N$ (with multiplicity $N$ on $(\ker\mu)^\perp = \im(\mu^*)$).
 \end{lemma}
 
 \begin{proof}
-Let $\{E_{ij}\}_{i,j=1}^N$ be the standard matrix-unit orthonormal basis of $\MM$, and adjoin $B_0 := N^{-1/2} I_N$ to $\{B_a\}_{a=1}^d$ to form an orthonormal basis of $\MM$. Because $[B_0, B_a] = 0$, unitary invariance of the sum over orthonormal bases of $\MM$ yields, for every $1 \le a, b \le d$,
+Adjoin $B_0 := N^{-1/2} I_N$ to $\{B_a\}_{a=1}^d$ to form an orthonormal basis of $\MM$, and let $\{E_{ij}\}_{i,j=1}^N$ be the standard matrix-unit orthonormal basis of $\MM$. Because $[B_0, B_a] = 0$, unitary invariance of the sum over orthonormal bases of $\MM$ yields, for every $1 \le a, b \le d$,
 \begin{align*}
 (\Phi^*\Phi)_{a,b}
 &= \sum_{c=1}^d [B_c, B_a]^* [B_c, B_b] = \sum_{c=0}^d [B_c, B_a]^* [B_c, B_b] = \sum_{i,j=1}^N [E_{ij}, B_a]^* [E_{ij}, B_b] \\
 &= \sum_{i,j=1}^N (B_a^* E_{ji} - E_{ji} B_a^*)(E_{ij} B_b - B_b E_{ij}) \\
 &= B_a^*\Bigl(\sum_{i,j} E_{ji}E_{ij}\Bigr)B_b - B_a^*\Bigl(\sum_{i,j} E_{ji} B_b E_{ij}\Bigr) - \Bigl(\sum_{i,j} E_{ji} B_a^* E_{ij}\Bigr) B_b + \sum_{i,j} E_{ji}(B_a^* B_b)E_{ij}.
 \end{align*}
-Using the two elementary matrix-unit completeness identities $\sum_{i,j} E_{ji} E_{ij} = \sum_{i,j} E_{jj} = N I_N$ and $\sum_{i,j} E_{ji} X E_{ij} = \Tr(X) I_N$, together with $\Tr(B_a^*) = \Tr(B_b) = 0$ and $\Tr(B_a^* B_b) = \delta_{ab}$, the middle two terms vanish and we obtain
+Using the two elementary completeness identities $\sum_{i,j} E_{ji} E_{ij} = N I_N$ and $\sum_{i,j} E_{ji} X E_{ij} = \Tr(X) I_N$, together with $\Tr(B_a^*) = \Tr(B_b) = 0$ and $\Tr(B_a^* B_b) = \delta_{ab}$, the middle two terms vanish and we obtain
 \[
 (\Phi^*\Phi)_{a,b} = N B_a^* B_b + \delta_{ab} I_N = \bigl(I_{dN} + N\mu^*\mu\bigr)_{a,b}.
 \]
-To determine the eigenvalues of $N\mu^*\mu$, compute $\mu\mu^* \in \MM$:
-\[
-\mu\mu^* = \sum_{a=1}^d B_a B_a^* = \sum_{i,j=1}^N E_{ij} E_{ji} - B_0 B_0^* = N I_N - \frac{1}{N} I_N = \Bigl(N - \frac{1}{N}\Bigr) I_N.
-\]
-Hence $\mu$ is surjective onto $\C^N$, $\ker\mu$ has dimension $N(N^2-1) - N = N(N^2-2)$, and on $(\ker\mu)^\perp$ (dimension $N$) the operator $I_{dN} + N\mu^*\mu$ acts as multiplication by $1 + N(N - N^{-1}) = N^2$. Taking square roots gives singular values $\{1, N\}$ with exact multiplicities $(N(N^2-2), N)$ (verified algebraically in Lean~4, Theorems~\texttt{thm01}--\texttt{thm02}).
+Next, $\mu\mu^* = \sum_{a=1}^d B_a B_a^* = \sum_{i,j=1}^N E_{ij} E_{ji} - B_0 B_0^* = (N - N^{-1}) I_N$. Hence $\mu$ is surjective onto $\C^N$, $\ker\mu$ has dimension $N(N^2-1) - N = N(N^2-2)$, and on $(\ker\mu)^\perp = \im(\mu^*)$ (dimension $N$) the operator $I_{dN} + N\mu^*\mu$ acts as multiplication by $1 + N(N - N^{-1}) = N^2$. Taking square roots gives singular values $\{1, N\}$ with exact multiplicities $(N(N^2-2), N)$ (scalar identities verified in Lean~4, \texttt{thm01}--\texttt{thm02}; full matrices certified in $\Q(i)$ for $N=2,3$ in Suite~1 of \texttt{verify\_zero\_float.py}).
 \end{proof}
 
 \begin{theorem}[Universal $N$-Fold Tensor Factorization]
 \label{thm:factorization}
-Let $\LL_H = \DD_H + \LL_0$ be \emph{any} finite-dimensional GKSL generator~\eqref{eq:gksl} on $\MM$ ($N \ge 2$). Let $\widetilde{G}_1 \in \Herm_+(\MMz)$ be the $(N^2-1)\times(N^2-1)$ dissipator covariance matrix~\eqref{eq:G1tilde}, and let $D_H \in \C^{d\times d}$ be the skew-Hermitian matrix representing $\DD_H = i\ad_H$ in the orthonormal basis $\{B_p\}_{p=1}^d$, namely $(D_H)_{pq} = \langle B_p, i[H, B_q]\rangle_{\mathrm{HS}}$. Then:
+Let $\LL_H = \DD_H + \LL_0$ be \emph{any} finite-dimensional GKSL generator~\eqref{eq:gksl} on $\MM$ ($N \ge 2$). Let $\widehat{G}_1 = \frac{1}{2}\sum_\alpha g_\alpha c_\alpha c_\alpha^*$ and $\widetilde{G}_1 = \widehat{G}_1^T$ be as in~\eqref{eq:G1hat}, and let $D_H \in \C^{d\times d}$ be the skew-Hermitian matrix representing $\DD_H = i\ad_H$ in $\{B_p\}_{p=1}^d$, namely $(D_H)_{pq} = \langle B_p, i[H, B_q]\rangle_{\mathrm{HS}}$ ($D_H^* = -D_H$). Then:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
 \item The $dN \times dN$ completely bounded Gram and coherent Bakry--\'Emery matrices factor simultaneously as
 \begin{equation}
@@ -197,20 +194,17 @@ G_1 \;=\; \Phi^*\bigl(\widetilde{G}_1 \otimes I_N\bigr)\Phi,
 \qquad
 G_2^{\mathrm{coh}} \;=\; \Phi^*\bigl(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N\bigr)\Phi,
 \end{equation}
-where $\widetilde{G}_2^{\mathrm{coh}} \in \Herm(\MMz)$ is the commutator
-\begin{equation}
-\label{eq:G2c-tilde}
-\widetilde{G}_2^{\mathrm{coh}} \;=\; \frac{1}{4}\sum_{\alpha=1}^M g_\alpha \bigl(|L_\alpha^\circ\rangle\langle \DD_H(L_\alpha^\circ)| + |\DD_H(L_\alpha^\circ)\rangle\langle L_\alpha^\circ|\bigr) \;=\; \frac{1}{2}[\widetilde{G}_1, D_H^T],
-\end{equation}
-or equivalently, passing to the transpose $\widehat{G}_1 := \widetilde{G}_1^T = \frac{1}{2}\sum_\alpha g_\alpha |c_\alpha\rangle\langle c_\alpha|$,
+where $\widehat{G}_2^{\mathrm{coh}} \in \Herm(\C^d)$ and its transpose $\widetilde{G}_2^{\mathrm{coh}} := (\widehat{G}_2^{\mathrm{coh}})^T \in \Herm(\C^d)$ satisfy
 \begin{equation}
 \label{eq:G2c-hat}
-\widehat{G}_2^{\mathrm{coh}} \;=\; \frac{1}{2}\bigl(D_H \widehat{G}_1 - \widehat{G}_1 D_H\bigr) \;=\; \frac{1}{2}[D_H, \widehat{G}_1].
+\widehat{G}_2^{\mathrm{coh}} \;=\; \frac{1}{4}\sum_{\alpha=1}^M g_\alpha \bigl((D_H c_\alpha)c_\alpha^* + c_\alpha(D_H c_\alpha)^*\bigr) \;=\; \frac{1}{2}[D_H, \widehat{G}_1],
+\qquad
+\widetilde{G}_2^{\mathrm{coh}} \;=\; \frac{1}{2}[\widetilde{G}_1, D_H^T].
 \end{equation}
-\item Whenever $\widetilde{G}_1 > 0$ (equivalently $\operatorname{span}_{\C}\{L_\alpha^\circ\} = \MMz$), $G_1$ is strictly positive definite, and the normalized coherent curvature operator $S_{\mathrm{full}} = G_1^{-1/2} G_2^{\mathrm{coh}} G_1^{-1/2}$ is unitarily equivalent to $\widetilde{S} \otimes I_N$, with exact $N$-fold spectral multiplicity $\spec(S_{\mathrm{full}}) = \spec(\widetilde{S})^{\oplus N}$, where
+\item Whenever $\widehat{G}_1 > 0$ (equivalently $\operatorname{span}_{\C}\{L_\alpha^\circ\} = \MMz$), $G_1$ is strictly positive definite, and the normalized coherent curvature operator $S_{\mathrm{full}} = G_1^{-1/2} G_2^{\mathrm{coh}} G_1^{-1/2}$ has exact $N$-fold spectral multiplicity $\spec(S_{\mathrm{full}}) = \spec(\widetilde{S})^{\oplus N}$, where
 \begin{equation}
 \label{eq:S-tilde}
-\widetilde{S} \;=\; \frac{1}{2}\bigl(\widehat{G}_1^{-1/2} D_H \widehat{G}_1^{1/2} - \widehat{G}_1^{1/2} D_H \widehat{G}_1^{-1/2}\bigr) \;=\; -\sinh\bigl(\tfrac{1}{2}\ad_{\log\widehat{G}_1}\bigr)(D_H).
+\widetilde{S} \;:=\; \widehat{G}_1^{-1/2}\widehat{G}_2^{\mathrm{coh}}\widehat{G}_1^{-1/2} \;=\; \frac{1}{2}\bigl(\widehat{G}_1^{-1/2} D_H \widehat{G}_1^{1/2} - \widehat{G}_1^{1/2} D_H \widehat{G}_1^{-1/2}\bigr) \;=\; -\sinh\bigl(\tfrac{1}{2}\ad_{\log\widehat{G}_1}\bigr)(D_H).
 \end{equation}
 In the eigenbasis $\widehat{G}_1 = Q\,\mathrm{diag}(e^{2\alpha_1},\dots,e^{2\alpha_d})\,Q^*$, $\widetilde{S}$ has exact matrix entries
 \begin{equation}
@@ -221,9 +215,9 @@ In the eigenbasis $\widehat{G}_1 = Q\,\mathrm{diag}(e^{2\alpha_1},\dots,e^{2\alp
 \end{theorem}
 
 \begin{proof}
-Expand each traceless jump operator as $L_\alpha^\circ = \sum_{p=1}^d c_{\alpha,p} B_p$, where $c_{\alpha,p} = \langle B_p, L_\alpha^\circ\rangle_{\mathrm{HS}}$. Since scalar multiples of $I_N$ commute with every $B_a$, we have for any vector $v = (|v_a\rangle)_{a=1}^d \in \C^{dN}$:
+Expand $L_\alpha^\circ = \sum_{p=1}^d c_{\alpha,p} B_p$ with $c_{\alpha,p} = \langle B_p, L_\alpha^\circ\rangle_{\mathrm{HS}}$. Since scalar multiples of $I_N$ commute with every $B_a$, any vector $v = (|v_a\rangle)_{a=1}^d \in \C^{dN}$ satisfies
 \[
-\sum_{a=1}^d [L_\alpha, B_a]\, |v_a\rangle = \sum_{a=1}^d [L_\alpha^\circ, B_a]\, |v_a\rangle = \sum_{p=1}^d c_{\alpha,p} \sum_{a=1}^d [B_p, B_a]\, |v_a\rangle = \sum_{p=1}^d c_{\alpha,p} (\Phi v)_p.
+\sum_{a=1}^d [L_\alpha, B_a]\, |v_a\rangle = \sum_{p=1}^d c_{\alpha,p} \sum_{a=1}^d [B_p, B_a]\, |v_a\rangle = \sum_{p=1}^d c_{\alpha,p} (\Phi v)_p.
 \]
 Taking the squared $\C^N$-norm and summing with weights $\frac{1}{2}g_\alpha$ yields
 \begin{align*}
@@ -233,25 +227,15 @@ Taking the squared $\C^N$-norm and summing with weights $\frac{1}{2}g_\alpha$ yi
 proving $G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi$. Similarly, $\DD_H(L_\alpha) = i[H, L_\alpha^\circ] = \sum_{p=1}^d (D_H c_\alpha)_p B_p$ has expansion vector $D_H c_\alpha$, so substituting into~\eqref{eq:gamma2coh} gives
 \begin{align*}
 \langle v, G_2^{\mathrm{coh}} v\rangle &= \sum_{p,q=1}^d \Bigl(\frac{1}{4}\sum_{\alpha=1}^M g_\alpha \bigl(\overline{c_{\alpha,p}} (D_H c_\alpha)_q + \overline{(D_H c_\alpha)_p} c_{\alpha,q}\bigr)\Bigr) \langle (\Phi v)_p, (\Phi v)_q\rangle_{\C^N} \\
-&= \langle \Phi v, (\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi v\rangle.
+&= \langle \Phi v, (\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi v\rangle,
 \end{align*}
-For the transpose $\widehat{G}_1 = \widetilde{G}_1^T = \frac{1}{2}\sum_\alpha g_\alpha c_\alpha c_\alpha^*$, using $D_H^* = -D_H$ we immediately obtain
-\[
-\widehat{G}_2^{\mathrm{coh}} = (\widetilde{G}_2^{\mathrm{coh}})^T = \frac{1}{4}\sum_{\alpha=1}^M g_\alpha \bigl((D_H c_\alpha)c_\alpha^* + c_\alpha (D_H c_\alpha)^*\bigr) = \frac{1}{2}(D_H \widehat{G}_1 + \widehat{G}_1 D_H^*) = \frac{1}{2}[D_H, \widehat{G}_1].
-\]
-For (ii), since $\Phi$ is invertible by Lemma~\ref{lem:phi-sv}, $G_1 > 0 \iff \widetilde{G}_1 > 0$, and $S_{\mathrm{full}}$ is similar to
-\[
-G_1^{-1} G_2^{\mathrm{coh}} = \Phi^{-1}\bigl(\widetilde{G}_1^{-1}\widetilde{G}_2^{\mathrm{coh}} \otimes I_N\bigr)\Phi.
-\]
-Because transposition preserves the spectrum of a Hermitian matrix (and maps $\widetilde{G}_1^{-1/2}\widetilde{G}_2^{\mathrm{coh}}\widetilde{G}_1^{-1/2}$ to $\widetilde{S} = \widehat{G}_1^{-1/2}\widehat{G}_2^{\mathrm{coh}}\widehat{G}_1^{-1/2}$), $S_{\mathrm{full}}$ and $\widetilde{S} \otimes I_N$ are Hermitian matrices with identical spectra. Finally,
-\[
-\widetilde{S} = \frac{1}{2}\widehat{G}_1^{-1/2}(D_H\widehat{G}_1 - \widehat{G}_1 D_H)\widehat{G}_1^{-1/2} = \frac{1}{2}\bigl(\widehat{G}_1^{-1/2} D_H \widehat{G}_1^{1/2} - \widehat{G}_1^{1/2} D_H \widehat{G}_1^{-1/2}\bigr).
-\]
-In the eigenbasis $\widehat{G}_1 = Q\,\mathrm{diag}(e^{2\alpha_p})\,Q^*$, the $(p,q)$ entry of $Q^*\widetilde{S}Q$ is $\frac{1}{2}(e^{-\alpha_p+\alpha_q} - e^{\alpha_p-\alpha_q})(Q^* D_H Q)_{pq} = -\sinh(\alpha_p-\alpha_q)(Q^* D_H Q)_{pq}$, whose diagonal vanishes identically, whence $\Tr(\widetilde{S}) = 0$.
+where $(\widetilde{G}_2^{\mathrm{coh}})_{pq} = \frac{1}{4}\sum_\alpha g_\alpha(\overline{c_{\alpha,p}}(D_H c_\alpha)_q + \overline{(D_H c_\alpha)_p} c_{\alpha,q})$. Transposing $(p,q) \mapsto (q,p)$ yields $\widehat{G}_2^{\mathrm{coh}} = (\widetilde{G}_2^{\mathrm{coh}})^T = \frac{1}{4}\sum_\alpha g_\alpha((D_H c_\alpha)c_\alpha^* + c_\alpha(D_H c_\alpha)^*) = \frac{1}{2}(D_H\widehat{G}_1 + \widehat{G}_1 D_H^*) = \frac{1}{2}[D_H, \widehat{G}_1]$ since $D_H^* = -D_H$, and taking the transpose back gives $\widetilde{G}_2^{\mathrm{coh}} = \frac{1}{2}(\widehat{G}_1^T D_H^T - D_H^T \widehat{G}_1^T) = \frac{1}{2}[\widetilde{G}_1, D_H^T]$.
+
+For (ii), since $\Phi$ is invertible by Lemma~\ref{lem:phi-sv}, $G_1 > 0 \iff \widetilde{G}_1 > 0 \iff \widehat{G}_1 > 0$, and $S_{\mathrm{full}}$ is similar to $G_1^{-1} G_2^{\mathrm{coh}} = \Phi^{-1}(\widetilde{G}_1^{-1}\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi$. Because transposition preserves the spectrum of any Hermitian matrix and sends $\widetilde{G}_1^{-1/2}\widetilde{G}_2^{\mathrm{coh}}\widetilde{G}_1^{-1/2}$ to $\widetilde{S} = \widehat{G}_1^{-1/2}\widehat{G}_2^{\mathrm{coh}}\widehat{G}_1^{-1/2}$, $S_{\mathrm{full}}$ and $\widetilde{S} \otimes I_N$ have identical spectra. Finally, $\widetilde{S} = \frac{1}{2}\widehat{G}_1^{-1/2}(D_H\widehat{G}_1 - \widehat{G}_1 D_H)\widehat{G}_1^{-1/2}$, whose $(p,q)$ entry in the eigenbasis $\widehat{G}_1 = Q\,\mathrm{diag}(e^{2\alpha_p})\,Q^*$ is $\frac{1}{2}(e^{-\alpha_p+\alpha_q} - e^{\alpha_p-\alpha_q})(Q^* D_H Q)_{pq} = -\sinh(\alpha_p-\alpha_q)(Q^* D_H Q)_{pq}$, with vanishing diagonal and hence $\Tr(\widetilde{S}) = 0$.
 \end{proof}
 
 \begin{remark}[Unifying Qubit Quaternionic Reduction and Higher Dimensions]
-At $N=2$, Theorem~\ref{thm:factorization} generalizes the quaternionic $\Herm_3(\mathbb{H})$ Kramers multiplicity-2 reduction of~\cite{Eriksson2026C26} from Pauli semigroups to \emph{arbitrary} (including non-unital, non-Hermitian) qubit GKSL generators, and extends it to exact multiplicity $N$ in every dimension $N \ge 2$. Notice that only the coherent part $G_2^{\mathrm{coh}}$ and $G_1$ factor as $\Phi^*(\cdot \otimes I_N)\Phi$; the dissipative curvature matrix $G_2(\LL_0)$ mixes the two tensor factors via double commutators $[L_\alpha, [L_\beta, X]]$, which is why non-unital phenomena such as the Optical Bloch $T\to 0^+$ catastrophe occur when $\widetilde{G}_1$ degenerates.
+At $N=2$, Theorem~\ref{thm:factorization} generalizes the quaternionic $\Herm_3(\mathbb{H})$ Kramers multiplicity-2 reduction of~\cite{Eriksson2026C26} from Pauli semigroups to \emph{arbitrary} (including non-unital, non-Hermitian) qubit GKSL generators, and extends it to exact multiplicity $N$ in every dimension $N \ge 2$. Only $G_1$ and $G_2^{\mathrm{coh}}$ factor as $\Phi^*(\cdot \otimes I_N)\Phi$; the dissipative curvature $G_2(\LL_0)$ mixes the two tensor factors via double commutators $[L_\alpha, [L_\beta, X]]$.
 \end{remark}
 
 % =========================================================================
@@ -259,69 +243,69 @@ At $N=2$, Theorem~\ref{thm:factorization} generalizes the quaternionic $\Herm_3(
 \label{sec:bohr-bochner}
 % =========================================================================
 
-Theorem~\ref{thm:factorization} reduces the chiral rectification ratio $\Rch(\LL_0, H)$ of any full-rank GKSL semigroup on $\MM$ to a pure spectral problem on the $(N^2-1)$-dimensional Hermitian matrix $\widetilde{S}$. Write $\Lambda := -i D_H = \ad_H$ (a Hermitian operator on $\MMz$ whose eigenvalues are the pairwise energy differences $E_j - E_k$ of $H = \sum_j E_j |j\rangle\langle j|$), so that
+Theorem~\ref{thm:factorization} reduces the chiral rectification ratio $\Rch(\LL_0, H)$ of any full-rank GKSL semigroup on $\MM$ to a pure spectral problem on the $(N^2-1)$-dimensional Hermitian matrix $\widetilde{S}$. Write $\Lambda := -i D_H = \ad_H$ (a Hermitian operator on $\MMz$ whose eigenvalues are the pairwise Bohr differences $E_j - E_k$ of $H = \sum_j E_j |j\rangle\langle j|$) and $G := \widehat{G}_1 > 0$, so that $D_H = i\Lambda$ and
 \begin{equation}
 \label{eq:S-Lambda}
-\widetilde{S} \;=\; \frac{i}{2}\bigl(G^{-1/2}\Lambda G^{1/2} - G^{1/2}\Lambda G^{-1/2}\bigr) \;=\; \frac{i}{2}\, G^{-1/2}[\Lambda, G]\, G^{-1/2}, \qquad G := \widehat{G}_1 > 0.
+\widetilde{S} \;=\; \frac{i}{2}\bigl(G^{-1/2}\Lambda G^{1/2} - G^{1/2}\Lambda G^{-1/2}\bigr) \;=\; \frac{i}{2}\, G^{-1/2}[\Lambda, G]\, G^{-1/2}.
 \end{equation}
-Let $b(H) := \#\{|E_j - E_k| > 0 : E_j, E_k \in \spec(H)\}$ be the number of distinct positive Bohr transition frequencies of $H$, so that $\Lambda$ has precisely $2b(H)+1$ distinct eigenvalues $\{-\omega_{b(H)}, \dots, -\omega_1, 0, \omega_1, \dots, \omega_{b(H)}\}$ (assuming $H$ is non-scalar, so $b(H) \ge 1$). Let $m(\widetilde{G}_1) := |\spec(\widetilde{G}_1)|$ be the number of distinct positive eigenvalues of $\widetilde{G}_1$.
+Let $b(H) := \#\{|E_j - E_k| > 0 : E_j, E_k \in \spec(H)\}$ be the number of distinct positive Bohr transition frequencies of $H$, so that $\Lambda$ has precisely $2b(H)+1$ distinct eigenvalues $\{-\omega_{b(H)}, \dots, -\omega_1, 0, \omega_1, \dots, \omega_{b(H)}\}$ (for non-scalar $H$, $b(H) \ge 1$). Let $m(\widehat{G}_1) := |\spec(\widehat{G}_1)|$ be the number of distinct positive eigenvalues of $\widehat{G}_1$.
 
 \begin{theorem}[Dual Spectral-Multiplicity Chiral Rectification Bound and Exact Cauchy--Bochner Realization]
 \label{thm:bohr-bochner}
-Let $\LL_H = \DD_H + \LL_0$ be a full-rank GKSL generator on $\MM$ ($N \ge 2$) with $\widetilde{G}_1 > 0$ and $\widetilde{S} \neq 0$.
+Let $\LL_H = \DD_H + \LL_0$ be a full-rank GKSL generator on $\MM$ ($N \ge 2$) with $\widehat{G}_1 > 0$ and $\widetilde{S} \neq 0$.
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
 \item \textbf{Universal Dual Upper Bound:} The chiral rectification ratio satisfies
 \begin{equation}
 \label{eq:dual-bound}
-\Rch(\LL_0, H) \;\le\; \min\bigl(2b(H),\; m(\widetilde{G}_1) - 1\bigr) \;\le\; N(N-1).
+\Rch(\LL_0, H) \;\le\; \min\bigl(2b(H),\; m(\widehat{G}_1) - 1\bigr) \;\le\; N(N-1).
 \end{equation}
 For every $N \ge 3$, the global ceiling $N(N-1)$ is strictly sharper than the naive traceless dimension bound $N^2-2$ by $N - 2 \ge 1$.
 \item \textbf{Universal Corollaries:}
 \begin{itemize}[leftmargin=1.4em]
 \item \emph{Two-Band Rigidity:} For any two-band Hamiltonian ($b(H) = 1$, i.e., $H$ has two distinct eigenvalues) in \emph{any} dimension $N \ge 2$, $\Rch(\LL_0, H) \le 2$ unconditionally.
-\item \emph{Two-Scale Achirality:} If $\widetilde{G}_1$ has at most two distinct eigenvalues ($m(\widetilde{G}_1) \le 2$), then $\Rch(\LL_0, H) = 1$ (strictly achiral spectrum $\lambda_{\max} = -\lambda_{\min}$) for every Hamiltonian $H \in \Herm(\MM)$.
+\item \emph{Two-Scale Achirality:} If $\widehat{G}_1$ has at most two distinct eigenvalues ($m(\widehat{G}_1) \le 2$) and $\widetilde{S} \neq 0$ (which requires $m(\widehat{G}_1) = 2$), then $\Rch(\LL_0, H) = 1$ (strictly achiral spectrum $\lambda_{\max} = -\lambda_{\min}$) for every Hamiltonian $H \in \Herm(\MM)$ with $[\ad_H, \widehat{G}_1] \neq 0$.
 \end{itemize}
 \item \textbf{Exact Finite-Rate Sharpness via the Cauchy--Bochner Kernel:} For every $N \ge 2$, every non-scalar $H \in \Herm(\MM)$, and every integer $r \in \{1, \dots, 2b(H)\}$, there exists an explicit finite-rate, detailed-balance (Hermitian-jump) full-rank GKSL generator $\LL_0$ on $\MM$ attaining $\Rch(\LL_0, H) = r$ \emph{exactly}. Specifically, let $\mathcal{S} = \{\mu_1, \dots, \mu_k\} \subseteq \spec(\Lambda)$ be any conjugation-symmetric ($\mathcal{S} = -\mathcal{S}$) subset of size $k = r + 1$ (taking $0 \in \mathcal{S}$ when $r$ is even and $0 \notin \mathcal{S}$ when $r$ is odd), with orthonormal eigenvectors $\{e_1, \dots, e_k\} \subset \MMz$ paired by adjoints ($e_{\bar{p}} = e_p^*$ for $\mu_{\bar{p}} = -\mu_p$). Then the $k \times k$ Cauchy--Bochner matrix
 \begin{equation}
 \label{eq:cauchy-bochner}
 A_{pq} \;:=\; \frac{1}{1 + \frac{i}{2}(\mu_q - \mu_p)} \;=\; 2\int_0^\infty e^{-2t}\, e^{i(\mu_p - \mu_q)t}\, dt \qquad (1 \le p, q \le k)
 \end{equation}
-is strictly positive definite, transforms to a purely real symmetric positive-definite matrix $A_{\mathrm{real}}$ in the Hermitian basis of $\mathfrak{su}(N)$ (with all-rational entries in $\Q$ whenever $\spec(H) \subset \Q$), and defines Hermitian jump operators via $A_{\mathrm{real}} = L \operatorname{diag}(d) L^T$ (supplemented by identity rates on the $\Lambda$-eigenvector orthogonal complement) whose full $N(N^2-1)$-dimensional coherent operator $S_{\mathrm{full}}$ has exact spectrum $\{-1 \text{ (mult } rN),\; 0 \text{ (mult } (d-r-1)N),\; +r \text{ (mult } N)\}$ (up to $H \mapsto -H$), achieving $\Rch = r$ exactly.
+is strictly positive definite, transforms to a purely real symmetric positive-definite matrix $A_{\mathrm{real}}$ in the Hermitian basis of $\mathfrak{su}(N)$ (with all-rational entries in $\Q$ whenever $\spec(H) \subset \Q$), and defines Hermitian jump operators via $A_{\mathrm{real}} = L \operatorname{diag}(d) L^T$ (with $\widehat{G}_1|_{\mathcal{S}} = A$ and identity rates on the $\Lambda$-eigenvector orthogonal complement) whose full $N(N^2-1)$-dimensional coherent operator $S_{\mathrm{full}}$ has exact spectrum $\{-r \text{ (mult } N),\; 0 \text{ (mult } (d-r-1)N),\; +1 \text{ (mult } rN)\}$, achieving $\Rch = r$ exactly.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Proof of (i):} By replacing $H$ with $-H$ if necessary (which sends $\widetilde{S} \mapsto -\widetilde{S}$), we may assume $\lambda_{\max}(\widetilde{S}) \ge -\lambda_{\min}(\widetilde{S}) > 0$ so that $\Rch = \lambda_{\max}(\widetilde{S}) / (-\lambda_{\min}(\widetilde{S}))$. Let $v \in \C^d$ be a unit eigenvector of $\widetilde{S}$ with eigenvalue $\lambda_{\max} > 0$.
+\emph{Proof of (i):} By replacing $H$ with $-H$ if necessary (sending $\widetilde{S} \mapsto -\widetilde{S}$), assume $\lambda_{\max}(\widetilde{S}) \ge -\lambda_{\min}(\widetilde{S}) > 0$ so $\Rch = \lambda_{\max}(\widetilde{S}) / (-\lambda_{\min}(\widetilde{S}))$. Let $v \in \C^d$ be a unit eigenvector of $\widetilde{S}$ with eigenvalue $\lambda_{\max} > 0$.
 
 \emph{First bound ($\Rch \le 2b(H)$):} Set $x := G^{-1/2} v \in \C^d$. Let $\{P_\mu\}_{\mu \in \spec(\Lambda)}$ be the $2b(H)+1$ orthogonal spectral projections of $\Lambda$, and form the $\Lambda$-invariant subspace
 \[
 V_x := \operatorname{span}_{\C}\{P_\mu x : \mu \in \spec(\Lambda)\}, \qquad k := \dim V_x \le 2b(H) + 1.
 \]
-Note $k \ge 2$ since $\lambda_{\max} > 0$ excludes $x$ from being an eigenvector of $\Lambda$. Pick a basis $U \in \C^{d\times k}$ of $V_x$ consisting of nonzero projections $P_\mu x$; then $\Lambda U = U L$ for a real diagonal matrix $L \in \R^{k\times k}$, and the $k\times k$ Gram matrix $C := U^* G U$ is strictly positive definite. Define the $k$-dimensional subspace $W := G^{1/2}(V_x) \subset \C^d$, which contains $v = G^{1/2} x$ and has orthonormal basis matrix $Q := G^{1/2} U C^{-1/2} \in \C^{d\times k}$ ($Q^* Q = I_k$). The compression $B := Q^* \widetilde{S} Q \in \Herm(\C^k)$ satisfies
+Here $k \ge 2$, since if $k = 1$ then $x$ is an eigenvector of $\Lambda$ and $\langle v, \widetilde{S}v\rangle = \frac{i}{2}\langle x, (\Lambda G - G\Lambda)x\rangle = 0$, contradicting $\lambda_{\max} > 0$. Choose a basis $U \in \C^{d\times k}$ of $V_x$ consisting of nonzero projections $P_\mu x$; then $\Lambda U = U L$ for a real diagonal matrix $L \in \R^{k\times k}$, and $C := U^* G U \in \Herm_+(\C^k)$ is strictly positive definite. Define the $k$-dimensional subspace $W := G^{1/2}(V_x) \subset \C^d$, which contains $v = G^{1/2} x$ and has orthonormal basis matrix $Q := G^{1/2} U C^{-1/2} \in \C^{d\times k}$ ($Q^* Q = I_k$). The compression $B := Q^* \widetilde{S} Q \in \Herm(\C^k)$ satisfies
 \begin{align*}
 B &= C^{-1/2} U^* G^{1/2} \Bigl(\frac{i}{2} G^{-1/2}(\Lambda G - G\Lambda) G^{-1/2}\Bigr) G^{1/2} U C^{-1/2} \\
   &= \frac{i}{2} C^{-1/2}(L C - C L) C^{-1/2} = \frac{i}{2}\bigl(C^{-1/2} L C^{1/2} - C^{1/2} L C^{-1/2}\bigr).
 \end{align*}
-Therefore $\Tr(B) = \frac{i}{2}(\Tr(L) - \Tr(L)) = 0$. Since $v \in W$ is a unit vector, $\lambda_{\max}(B) \ge \langle v, \widetilde{S} v\rangle = \lambda_{\max}(\widetilde{S})$. By the trace-zero pigeonhole inequality (Lemma/Lean~\texttt{thm04}), the remaining $k-1$ eigenvalues of $B$ sum to $-\lambda_{\max}(B)$, so $\lambda_{\min}(B) \le -\lambda_{\max}(B)/(k-1)$. By Cauchy's interlacing theorem for Hermitian compressions,
+Therefore $\Tr(B) = \frac{i}{2}(\Tr(L) - \Tr(L)) = 0$. Since $v \in W$ is a unit vector, $\lambda_{\max}(B) \ge \langle v, \widetilde{S} v\rangle = \lambda_{\max}(\widetilde{S})$. By the trace-zero pigeonhole inequality (Lean~\texttt{thm04}), the remaining $k-1$ eigenvalues of $B$ sum to $-\lambda_{\max}(B)$, so $\lambda_{\min}(B) \le -\lambda_{\max}(B)/(k-1)$. By Cauchy's interlacing theorem for Hermitian compressions,
 \[
 \lambda_{\min}(\widetilde{S}) \;\le\; \lambda_{\min}(B) \;\le\; -\frac{\lambda_{\max}(B)}{k - 1} \;\le\; -\frac{\lambda_{\max}(\widetilde{S})}{2b(H)}
 \quad\Longrightarrow\quad
 \frac{\lambda_{\max}(\widetilde{S})}{-\lambda_{\min}(\widetilde{S})} \;\le\; 2b(H).
 \]
 
-\emph{Second bound ($\Rch \le m(\widetilde{G}_1) - 1$):} Dually, let $\{R_\gamma\}_{\gamma \in \spec(G)}$ be the $m := m(\widetilde{G}_1)$ orthogonal spectral projections of $G$, and form the $G$-invariant subspace
+\emph{Second bound ($\Rch \le m(\widehat{G}_1) - 1$):} Dually, let $\{R_\gamma\}_{\gamma \in \spec(G)}$ be the $m := m(\widehat{G}_1)$ orthogonal spectral projections of $G$, and form the $G$-invariant subspace
 \[
-U_v := \operatorname{span}_{\C}\{R_\gamma v : \gamma \in \spec(G)\}, \qquad \ell := \dim U_v \le m(\widetilde{G}_1).
+U_v := \operatorname{span}_{\C}\{R_\gamma v : \gamma \in \spec(G)\}, \qquad \ell := \dim U_v \le m(\widehat{G}_1).
 \]
-Because $U_v$ is $G$-invariant, it is also $G^{\pm 1/2}$-invariant. Let $Q' \in \C^{d\times \ell}$ be an orthonormal basis of $U_v$, so $G^{\pm 1/2} Q' = Q' D^{\pm 1/2}$ for a positive diagonal matrix $D \in \R^{\ell\times\ell}$, and let $\Lambda' := (Q')^*\Lambda Q' \in \Herm(\C^\ell)$. Then the compression $B' := (Q')^*\widetilde{S} Q'$ is
+Here $\ell \ge 2$, because if $\ell = 1$ then $v$ is a $G$-eigenvector, which implies $\langle v, \widetilde{S}v\rangle = \frac{i}{2}(\gamma^{-1/2}\gamma^{1/2} - \gamma^{1/2}\gamma^{-1/2})\langle v, \Lambda v\rangle = 0$, contradicting $\lambda_{\max} > 0$. Because $U_v$ is $G$-invariant, we may choose $Q' \in \C^{d\times \ell}$ to be an orthonormal \emph{eigenbasis} of $G|_{U_v}$ (formed by normalizing the nonzero projections $R_\gamma v$), so $G^{\pm 1/2} Q' = Q' D^{\pm 1/2}$ for a positive diagonal matrix $D \in \R^{\ell\times\ell}$. Setting $\Lambda' := (Q')^*\Lambda Q' \in \Herm(\C^\ell)$, the compression $B' := (Q')^*\widetilde{S} Q'$ is
 \[
 B' = \frac{i}{2}\bigl(D^{-1/2}\Lambda' D^{1/2} - D^{1/2}\Lambda' D^{-1/2}\bigr), \qquad \Tr(B') = \frac{i}{2}(\Tr(\Lambda') - \Tr(\Lambda')) = 0.
 \]
-Since $v \in U_v$, the identical Cauchy-interlacing and pigeonhole argument yields
+Since $v \in U_v$, the identical Cauchy-interlacing and pigeonhole argument gives
 \[
-\frac{\lambda_{\max}(\widetilde{S})}{-\lambda_{\min}(\widetilde{S})} \;\le\; \ell - 1 \;\le\; m(\widetilde{G}_1) - 1.
+\frac{\lambda_{\max}(\widetilde{S})}{-\lambda_{\min}(\widetilde{S})} \;\le\; \ell - 1 \;\le\; m(\widehat{G}_1) - 1.
 \]
-Finally, an $N\times N$ Hermitian matrix $H$ has at most $\binom{N}{2} = N(N-1)/2$ distinct positive differences $|E_j - E_k|$, so $2b(H) \le N(N-1)$, and $(N^2-2) - N(N-1) = N - 2 \ge 1$ for all $N \ge 3$ (Lean~\texttt{thm05}). Part (ii) is immediate from~\eqref{eq:dual-bound}.
+Finally, an $N\times N$ Hermitian matrix $H$ has at most $\binom{N}{2} = N(N-1)/2$ distinct positive differences $|E_j - E_k|$, so $2b(H) \le N(N-1)$, and $(N^2-2) - N(N-1) = N - 2 \ge 1$ for all $N \ge 3$ (Lean~\texttt{thm05}, \texttt{thm12}). Part~(ii) is immediate from~\eqref{eq:dual-bound}.
 
 \emph{Proof of (iii):} Let $\mathcal{S} = \{\mu_1,\dots,\mu_k\}$ be distinct real numbers with $\mathcal{S} = -\mathcal{S}$, and define $A_{pq}$ by~\eqref{eq:cauchy-bochner}. Clearly $\overline{A_{qp}} = (1 - \frac{i}{2}(\mu_p - \mu_q))^{-1} = A_{pq}$, so $A$ is Hermitian. Using the Laplace--Fourier identity $(1 + i\tau)^{-1} = \int_0^\infty e^{-s} e^{-i\tau s}\,ds$ with $s = 2t$ and $\tau = (\mu_q-\mu_p)/2$, for any nonzero $z \in \C^k$,
 \[
@@ -329,37 +313,41 @@ z^* A z = \sum_{p,q=1}^k \overline{z_p} A_{pq} z_q = 2\int_0^\infty e^{-2t}\Bigl
 \]
 because the exponential functions $\{t \mapsto e^{-i\mu_p t}\}_{p=1}^k$ with distinct frequencies $\mu_p$ are linearly independent on $[0,\infty)$. Hence $A > 0$ strictly!
 
-Next, because $G = A$ on $\operatorname{span}\{e_1,\dots,e_k\}$ and $\Lambda = \operatorname{diag}(\mu_1,\dots,\mu_k)$, the coherent block is $(G_2^{\mathrm{coh}})_{pq} = \frac{i}{2}(\mu_q-\mu_p) A_{pq}$ (up to sign $H \mapsto -H$). Adding $A$ entrywise gives the exact rank-1 identity
+Next, set $\widehat{G}_1|_{\mathcal{S}} = A$ in the $\Lambda$-eigenbasis $\{e_1, \dots, e_k\}$ (where $D_H = i\Lambda = i\,\mathrm{diag}(\mu_1,\dots,\mu_k)$). By~\eqref{eq:G2c-hat},
+\[
+(\widehat{G}_2^{\mathrm{coh}})_{pq} = \frac{1}{2}[D_H, A]_{pq} = \frac{i}{2}(\mu_p - \mu_q) A_{pq} = -\frac{i}{2}(\mu_q - \mu_p) A_{pq}.
+\]
+Subtracting from $A$ entrywise gives the exact rank-1 identity (with zero sign ambiguity!)
 \begin{equation}
 \label{eq:bochner-rank1}
-(G_2^{\mathrm{coh}} + A)_{pq} = \Bigl(1 + \frac{i}{2}(\mu_q-\mu_p)\Bigr) A_{pq} = 1 \quad\Longrightarrow\quad G_2^{\mathrm{coh}} + A = J_k = |\mathbf{1}\rangle\langle\mathbf{1}|,
+(A - \widehat{G}_2^{\mathrm{coh}})_{pq} = \Bigl(1 + \frac{i}{2}(\mu_q-\mu_p)\Bigr) A_{pq} = 1 \quad\Longrightarrow\quad A - \widehat{G}_2^{\mathrm{coh}} = J_k = |\mathbf{1}\rangle\langle\mathbf{1}|,
 \end{equation}
 where $\mathbf{1} = (1,\dots,1)^T \in \C^k$. Conjugating by $A^{-1/2}$ yields
 \[
-\widetilde{S}|_{\mathcal{S}} = A^{-1/2} G_2^{\mathrm{coh}} A^{-1/2} = A^{-1/2}|\mathbf{1}\rangle\langle\mathbf{1}| A^{-1/2} - I_k,
+\widetilde{S}|_{\mathcal{S}} = A^{-1/2} \widehat{G}_2^{\mathrm{coh}} A^{-1/2} = I_k - A^{-1/2}|\mathbf{1}\rangle\langle\mathbf{1}| A^{-1/2},
 \]
-which is a rank-1 positive perturbation of $-I_k$! Hence $\widetilde{S}|_{\mathcal{S}}$ has $-1$ as an eigenvalue of multiplicity $k-1 = r$, and a single positive eigenvalue $\lambda_+$; since $\Tr(\widetilde{S}|_{\mathcal{S}}) = 0$, necessarily $\lambda_+ = r = k - 1$, giving $\Rch = r/1 = r$ \emph{exactly} (with $\langle \mathbf{1}, A^{-1}\mathbf{1}\rangle = r + 1$).
+which is a rank-1 negative perturbation of $+I_k$! Hence $\widetilde{S}|_{\mathcal{S}}$ has $+1$ as an eigenvalue of multiplicity $k-1 = r$, and a single negative eigenvalue $\lambda_-$; since $\Tr(\widetilde{S}|_{\mathcal{S}}) = 0$, necessarily $\lambda_- = -r = -(k-1)$, giving $\Rch = r/1 = r$ \emph{exactly} (with $\langle \mathbf{1}, A^{-1}\mathbf{1}\rangle = r + 1$; spectrum verified in Lean~\texttt{thm11}). (Equivalently, setting $\widetilde{G}_1|_{\mathcal{S}} = A$, i.e., $\widehat{G}_1|_{\mathcal{S}} = A^T = \overline{A}$, flips the sign of $\widetilde{S}$ to $\{-1^{\times r}, +r\}$.)
 
-Finally, because $\mathcal{S} = -\mathcal{S}$, the conjugation-pair map $p \mapsto \bar{p}$ satisfies $A_{\bar{p},\bar{q}} = \overline{A_{pq}}$. Passing from $\{e_0, e_+, e_-\}$ to the Hermitian $\mathfrak{su}(N)$ basis $\{e_0, (e_+ + e_-)/\sqrt{2}, -i(e_+ - e_-)/\sqrt{2}\}$ via the unitary $U = \operatorname{diag}(1, \frac{1}{\sqrt{2}}\begin{psmallmatrix}1 & 1\\ i & -i\end{psmallmatrix}, \dots)$ produces a matrix $A_{\mathrm{real}} = U A U^*$ satisfying $\overline{A_{\mathrm{real}}} = A_{\mathrm{real}}$, hence strictly positive definite and \emph{purely real symmetric}. Setting $G = I$ on the $\Lambda$-eigenbasis orthogonal complement contributes only $0$ eigenvalues to $\widetilde{S}$ (commuting with $\Lambda$), leaving the extreme eigenvalues $\{-1, +r\}$ untouched. Note further that rescaling the $\mu=0$ component by $w_0 = \sqrt{2}$ (which commutes with $\Lambda$ and replaces $J_k$ by $|w\rangle\langle w|$ without altering the spectrum $\{-1,\dots,-1,+r\}$) eliminates every $\sqrt{2}$ factor, rendering $A_{\mathrm{real}} \in \mathrm{Sym}_k^+(\Q)$ 100\% rational whenever $\spec(H) \subset \Q$.
+Finally, because $\mathcal{S} = -\mathcal{S}$, the conjugation-pair map $p \mapsto \bar{p}$ satisfies $A_{\bar{p},\bar{q}} = \overline{A_{pq}}$. Passing from $\{e_0, e_+, e_-\}$ to the Hermitian $\mathfrak{su}(N)$ basis $\{e_0, (e_+ + e_-)/\sqrt{2}, -i(e_+ - e_-)/\sqrt{2}\}$ via $U = \operatorname{diag}(1, \frac{1}{\sqrt{2}}\begin{psmallmatrix}1 & 1\\ i & -i\end{psmallmatrix}, \dots)$ produces $A_{\mathrm{real}} = U A U^*$ satisfying $\overline{A_{\mathrm{real}}} = A_{\mathrm{real}}$, hence strictly positive definite and purely real symmetric. Setting $\widehat{G}_1 = I$ on the $\Lambda$-eigenbasis orthogonal complement contributes only $0$ eigenvalues to $\widetilde{S}$, leaving the extreme eigenvalues $\{-r, +1\}$ untouched. Rescaling the $\mu=0$ component by $w_0 = \sqrt{2}$ (which commutes with $\Lambda$ and replaces $J_k$ by $|w\rangle\langle w|$ without altering the spectrum $\{-r, +1,\dots,+1\}$) eliminates every $\sqrt{2}$ factor, rendering $A_{\mathrm{real}} \in \mathrm{Sym}_k^+(\Q)$ 100\% rational whenever $\spec(H) \subset \Q$.
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{Exact zero-float $\Q(i)$ Cauchy--Bochner witnesses and the positive-curvature $24\times 24$ qutrit chiral curvature diode (certified by \texttt{verify\_zero\_float.py}, Suites~2 and~5).}
+\caption{Exact zero-float $\Q(i)$ Cauchy--Bochner witnesses and the positive-curvature $24\times 24$ qutrit chiral curvature diode (certified by \texttt{verify\_zero\_float.py}, Suites~2 and~5; decimal estimates reproduced by \texttt{scripts/reproduce\_numerics.py}).}
 \label{tab:bochner}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccl@{}}
 \toprule
-System & $N$ & $H$ spectrum & $b(H)$ & $k$ & Exact $\Rch$ & Certified spectrum / property \\
+System & $N$ & $H$ spectrum & $b(H)$ & $k$ & Certified $\Rch$ & Certified spectrum / property \\
 \midrule
-Qubit (2-band) & 2 & $(0, 1)$ & 1 & 3 & $2$ & $\{-1^{\times 4}, +2^{\times 2}\}$ (matches~\cite{Eriksson2026C26}) \\
-Qutrit (2-band) & 3 & $(0, 0, 1)$ & 1 & 3 & $2$ & Two-band rigidity ($R \le 2$ for all $N$) \\
-Qutrit (no Cartan) & 3 & $(0, 1, 2)$ & 2 & 4 & $3$ & Even-$k$ Hermitian realization ($0 \notin \mathcal{S}$) \\
-Harmonic qutrit & 3 & $(0, 1, 2)$ & 2 & 5 & $4$ & $\{-1^{\times 12}, 0^{\times 9}, +4^{\times 3}\}$ \\
-Anharmonic qutrit & 3 & $(0, 1, 5)$ & 3 & 7 & $6$ & Full $24\times 24$ direct GKSL: $\{-1^{\times 18}, 0^{\times 3}, +6^{\times 3}\}$ \\
-Harmonic ququart & 4 & $(0, 1, 2, 3)$ & 3 & 7 & $6$ & $\{-1^{\times 24}, 0^{\times 32}, +6^{\times 4}\}$ \\
-Golomb ququart & 4 & $(0, 1, 4, 6)$ & 6 & 13 & $12$ & Strict beat over $N^2-2 = 14$: $\{-1^{\times 48}, 0^{\times 8}, +12^{\times 4}\}$ \\
-Boosted qutrit diode & 3 & $(0, 1, 5)$ & 3 & 8 & $2.674 > \frac{5}{2}$ & $\kappa_0 > 3$, $\kcb(+5H) > +2$, $\kcb(-5H) < -1$ \\
+Qubit (2-band) & 2 & $(0, 1)$ & 1 & 3 & $= 2$ & $\{-1^{\times 4}, +2^{\times 2}\}$ (matches~\cite{Eriksson2026C26}) \\
+Qutrit (2-band) & 3 & $(0, 0, 1)$ & 1 & 3 & $= 2$ & Two-band rigidity ($R \le 2$ for all $N$) \\
+Qutrit (no Cartan) & 3 & $(0, 1, 2)$ & 2 & 4 & $= 3$ & Even-$k$ Hermitian realization ($0 \notin \mathcal{S}$) \\
+Harmonic qutrit & 3 & $(0, 1, 2)$ & 2 & 5 & $= 4$ & $\{-1^{\times 12}, 0^{\times 9}, +4^{\times 3}\}$ \\
+Anharmonic qutrit & 3 & $(0, 1, 5)$ & 3 & 7 & $= 6$ & Full $24\times 24$ direct GKSL: $\{-1^{\times 18}, 0^{\times 3}, +6^{\times 3}\}$ \\
+Harmonic ququart & 4 & $(0, 1, 2, 3)$ & 3 & 7 & $= 6$ & $\{-1^{\times 24}, 0^{\times 32}, +6^{\times 4}\}$ \\
+Golomb ququart & 4 & $(0, 1, 4, 6)$ & 6 & 13 & $= 12$ & Strict beat over $N^2-2 = 14$: $\{-1^{\times 48}, 0^{\times 8}, +12^{\times 4}\}$ \\
+Boosted qutrit diode & 3 & $(0, 1, 5)$ & 3 & 8 & $> \frac{5}{2}$ ($\approx 2.674$) & $\kappa_0 > 3$, $\kcb(+5H) > +2$, $\kcb(-5H) < -1$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -367,12 +355,12 @@ Boosted qutrit diode & 3 & $(0, 1, 5)$ & 3 & 8 & $2.674 > \frac{5}{2}$ & $\kappa
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_bohr_bochner_rectification.pdf}
-\caption{\textbf{Dual Bohr--Bochner Chiral Rectification Hierarchy and Explicit $24\times 24$ Qutrit Diode.} \textbf{(a)} Exact comparison of the naive trace bound $N^2-2$, our strictly sharper Bohr--Bochner ceiling $N(N-1)$ (attained by Golomb-ruler anharmonic spectra), the harmonic ladder ceiling $2(N-1)$, the universal two-band ceiling $R=2$, and exact $\Q(i)$ Cauchy--Bochner witnesses ($R=2,3,4,6,12$). \textbf{(b)} Completely bounded curvature $\kcb(tH)$ of the directly constructed $24\times 24$ Hermitian-jump qutrit generator ($H = t\,\mathrm{diag}(0,1,5)$): pure Cauchy--Bochner ($R=6$ exact, exhibiting coherent healing at $t=+0.5$ and $5.7\times$ slope asymmetry) and the depolarizing-boosted ($c=1/2$, $R=2.674>2$) positive-curvature diode flipping sign from $\kcb(+5H)=+2.27>0$ to $\kcb(-5H)=-1.07<0$.}
+\caption{\textbf{Dual Bohr--Bochner Chiral Rectification Hierarchy and Explicit $24\times 24$ Qutrit Diode.} \textbf{(a)} Exact comparison of the naive trace bound $N^2-2$, our strictly sharper Bohr--Bochner ceiling $N(N-1)$ (attained by Golomb-ruler anharmonic spectra), the harmonic ladder ceiling $2(N-1)$, the universal two-band ceiling $R=2$, and exact $\Q(i)$ Cauchy--Bochner witnesses ($R=2,3,4,6,12$). \textbf{(b)} Completely bounded curvature $\kcb(tH)$ of the directly constructed $24\times 24$ Hermitian-jump qutrit generator ($H = t\,\mathrm{diag}(0,1,5)$): pure Cauchy--Bochner ($R=6$ exact, exhibiting coherent healing at $t=+0.5$ and $5.7\times$ slope asymmetry) and the depolarizing-boosted ($c=1/2$, $R > 5/2$, numerically $2.674$) positive-curvature diode flipping sign from $\kcb(+5H)=+2.27>0$ to $\kcb(-5H)=-1.07<0$.}
 \label{fig:bohr-bochner}
 \end{figure}
 
 \begin{remark}[Weyl--Heisenberg Qutrit Symmetry Obstruction]
-Theorem~\ref{thm:bohr-bochner}(i) also illuminates pure Weyl--Heisenberg (WH) qutrit channels $L_{a,b} = X^a Z^b$ ($N=3$, $8$ jumps). Detailed-balance (conjugate-pair symmetric) WH channels enforce $g_{a,b} = g_{-a,-b}$, limiting $m(\widetilde{G}_1) \le 4$ and hence $\Rch \le 3$ automatically (with numerical maximization yielding $\approx 1.95$). Breaking conjugate-pair symmetry ($g_{a,b} \neq g_{-a,-b}$) raises $m(\widetilde{G}_1)$ to $8$, allowing pure asymmetric WH qutrit channels to break the qubit ceiling $2$ ($\Rch \approx 2.52 > 2$). Full details of the explicit $24\times 24$ all-rational Hermitian-jump anharmonic qutrit witness ($R=6$) and its depolarizing-boosted positive-curvature diode ($c=1/2$, $R > 5/2 > 2$, $\kappa_0 > 3$, $\kcb(+5H) > +2$, $\kcb(-5H) < -1$) are summarized in Table~\ref{tab:bochner} and plotted in Figure~\ref{fig:bohr-bochner}.
+Theorem~\ref{thm:bohr-bochner}(i) also illuminates pure Weyl--Heisenberg (WH) qutrit channels $L_{a,b} = X^a Z^b$ ($N=3$, $8$ jumps). Detailed-balance (conjugate-pair symmetric) WH channels enforce $g_{a,b} = g_{-a,-b}$, limiting $m(\widehat{G}_1) \le 4$ and hence $\Rch \le 3$ automatically (numerical optimization in \texttt{scripts/reproduce\_numerics.py} reaches $\approx 1.91$). Breaking conjugate-pair symmetry ($g_{a,b} \neq g_{-a,-b}$) raises $m(\widehat{G}_1)$ to $8$, allowing pure asymmetric WH qutrit channels to break the qubit ceiling $2$ (numerical optimization reaches $\approx 2.35 > 2$). Full details of the exact $\Q(i)$ $24\times 24$ Hermitian-jump anharmonic qutrit witness ($R=6$) and its depolarizing-boosted positive-curvature diode ($c=1/2$, exact $\Q(i)$ certificate $R > 5/2 > 2$, $\kappa_0 > 3$, $\kcb(+5H) > +2$, $\kcb(-5H) < -1$) are summarized in Table~\ref{tab:bochner} and plotted in Figure~\ref{fig:bohr-bochner}.
 \end{remark}
 
 % =========================================================================
@@ -440,10 +428,18 @@ and the exact Rabi positivity threshold
 \kcb(\gamma_\downarrow,\gamma_\uparrow,0,\Omega) > 0 \;\Longleftrightarrow\; \Omega^2 < \Omega_{\mathrm{crit}}^2(\gamma_\downarrow,\gamma_\uparrow) := \frac{\gamma_\downarrow\gamma_\uparrow(\gamma_\downarrow+\gamma_\uparrow)^2}{2\bigl(3\gamma_\downarrow^2 + 2\gamma_\downarrow\gamma_\uparrow + \gamma_\uparrow^2\bigr)}.
 \end{equation}
 
-\item \textbf{Discontinuous Zero-Temperature Rabi Catastrophe ($T = 0$):} At $\gamma_\uparrow = 0$, $\kcb(\gamma_\downarrow, 0, \gamma_\phi, 0) = \frac{\gamma_\downarrow}{2}$ for all $\gamma_\phi \ge 0$, whereas for \emph{every} $\Omega \neq 0$ and \emph{every} $\gamma_\phi \ge 0$,
+\item \textbf{Zero-Temperature ($T = 0$) Phase Structure — Undriven Dephasing Discontinuity and Rabi Catastrophe:} At $\gamma_\uparrow = 0$:
 \begin{equation}
-\kcb(\gamma_\downarrow, 0, \gamma_\phi, \Omega) \;=\; -\infty.
+\label{eq:ob-T0}
+\kcb(\gamma_\downarrow, 0, \gamma_\phi, 0) =
+\begin{cases}
+\dfrac{\gamma_\downarrow}{2} & (\gamma_\phi = 0), \\[8pt]
+\min\!\Bigl(\dfrac{\gamma_\downarrow}{2},\, 2\gamma_\phi\Bigr) & (\gamma_\phi > 0),
+\end{cases}
+\qquad
+\kcb(\gamma_\downarrow, 0, \gamma_\phi, \Omega) \;=\; -\infty \quad (\forall \Omega \neq 0,\; \forall \gamma_\phi \ge 0).
 \end{equation}
+In particular, even at $\Omega = 0$, switching on infinitesimal pure dephasing produces a sharp boundary discontinuity $\lim_{\gamma_\phi \to 0^+} \kcb(\gamma_\downarrow, 0, \gamma_\phi, 0) = 0 \neq \frac{\gamma_\downarrow}{2} = \kcb(\gamma_\downarrow, 0, 0, 0)$, and any nonzero Rabi drive collapses $\kcb$ instantaneously to $-\infty$ regardless of $\gamma_\phi$.
 
 \item \textbf{Three-Tier $T \to 0^+$ Critical-Exponent Hierarchy and AM--GM Optimal Dephasing:} Fix $\gamma_\downarrow > 0$ and $\Omega \neq 0$. As $\gamma_\uparrow \to 0^+$, pure dephasing induces a three-tier critical-exponent crossover:
 \begin{equation}
@@ -460,33 +456,51 @@ In particular, at low temperature over-dephasing ($\gamma_\phi \to \infty$) degr
 \end{theorem}
 
 \begin{proof}
-(i) Direct evaluation of~\eqref{eq:gamma1}--\eqref{eq:gamma2} on $\{\sigma_+, \sigma_-, \sigma_z\}$ yields~\eqref{eq:ob-G1} and~\eqref{eq:ob-G2} (certified in exact $\Q(i)$ in Suite~3 of \texttt{verify\_zero\_float.py}). Detuning invariance~\eqref{eq:ob-detuning} follows immediately from~\eqref{eq:gamma2coh}: since $[\sigma_z, \sigma_\pm] = \pm 2\sigma_\pm$ and $[\sigma_z, \sigma_z] = 0$, every term $i[\Delta\sigma_z, L_\alpha]$ is a purely imaginary scalar multiple of $L_\alpha$, so $[L_\alpha, X]^*[i[\Delta\sigma_z, L_\alpha], Y] + [i[\Delta\sigma_z, L_\alpha], X]^*[L_\alpha, Y] = (\pm 2i\Delta \mp 2i\Delta)[L_\alpha, X]^*[L_\alpha, Y] = 0$ identically! The block determinants $4\gamma_\downarrow\gamma_\phi$ and $4\gamma_\uparrow\gamma_\phi$ and $SU(2)$-immunity condition are verified in Lean~4 (\texttt{thm13}--\texttt{thm14}).
+(i) Direct evaluation of~\eqref{eq:gamma1}--\eqref{eq:gamma2} on $\{\sigma_+, \sigma_-, \sigma_z\}$ yields~\eqref{eq:ob-G1} and~\eqref{eq:ob-G2} (certified in exact $\Q(i)$ in Suite~3 of \texttt{verify\_zero\_float.py}). Detuning invariance~\eqref{eq:ob-detuning} follows immediately from~\eqref{eq:gamma2coh}: with $\sigma_- = |0\rangle\langle 1|$, $\sigma_+ = |1\rangle\langle 0|$, and $\sigma_z = |0\rangle\langle 0| - |1\rangle\langle 1|$, we have $[\sigma_z, \sigma_\pm] = \mp 2\sigma_\pm$ and $[\sigma_z, \sigma_z] = 0$, so every term $i[\Delta\sigma_z, L_\alpha]$ is a purely imaginary scalar multiple of $L_\alpha$, giving $[L_\alpha, X]^*[i[\Delta\sigma_z, L_\alpha], Y] + [i[\Delta\sigma_z, L_\alpha], X]^*[L_\alpha, Y] = (\mp 2i\Delta \pm 2i\Delta)[L_\alpha, X]^*[L_\alpha, Y] = 0$ identically. The block determinants $4\gamma_\downarrow\gamma_\phi$ and $4\gamma_\uparrow\gamma_\phi$ and $SU(2)$-immunity condition are verified in Lean~4 (\texttt{thm13}--\texttt{thm14}).
 
-(ii) At $\gamma_\phi = 0$, the two null vectors of $G_1$ are $k_A = (2,0,0,0,0,1)^T$ and $k_D = (0,0,0,-2,1,0)^T$, on which $G_2$ is strictly positive definite for $\gamma_\downarrow, \gamma_\uparrow > 0$. Expanding $\det(G_2 - \kappa G_1)$ directly gives $\frac{1}{64}\gamma_\downarrow^2\gamma_\uparrow^2 P_1(\kappa)P_2(\kappa)$ with $P_1$ in~\eqref{eq:ob-P1}. The discriminant identity $\Delta(P_1) = 16\Omega^2(\Omega^2(\gamma_\downarrow+\gamma_\uparrow)^2 + 4\gamma_\downarrow^3\gamma_\uparrow) \ge 0$ and the dominance $P_2(0) - P_1(0) = 4\Omega^2(\gamma_\downarrow^2 - \gamma_\uparrow^2) \ge 0$ (for $\gamma_\downarrow \ge \gamma_\uparrow$) are formally proved in Lean~4 (\texttt{thm15}--\texttt{thm18}), establishing~\eqref{eq:ob-k-closed} and~\eqref{eq:ob-Om-crit}. (For example, at $\gamma_\downarrow = \gamma_\uparrow = 1$, $\Omega_{\mathrm{crit}}^2 = 1/3$; at $\gamma_\downarrow=1, \gamma_\uparrow=1/2$, $\Omega_{\mathrm{crit}}^2 = 9/68$.)
+(ii) At $\gamma_\phi = 0$, $\ker G_1 = \operatorname{span}\{k_A, k_D\}$ with $k_A = (2,0,0,0,0,1)^T$ and $k_D = (0,0,0,-2,1,0)^T$, on which $G_2$ is strictly positive definite for $\gamma_\downarrow, \gamma_\uparrow > 0$. Expanding $\det(G_2 - \kappa G_1)$ gives $\frac{1}{64}\gamma_\downarrow^2\gamma_\uparrow^2 P_1(\kappa)P_2(\kappa)$ with $P_1$ in~\eqref{eq:ob-P1}. The discriminant identity $\Delta(P_1) = 16\Omega^2(\Omega^2(\gamma_\downarrow+\gamma_\uparrow)^2 + 4\gamma_\downarrow^3\gamma_\uparrow) \ge 0$ and the dominance $P_2(0) - P_1(0) = 4\Omega^2(\gamma_\downarrow^2 - \gamma_\uparrow^2) \ge 0$ (for $\gamma_\downarrow \ge \gamma_\uparrow$) are proved in Lean~4 (\texttt{thm15}--\texttt{thm18}), establishing~\eqref{eq:ob-k-closed} and~\eqref{eq:ob-Om-crit}.
 
-(iii) Setting $\gamma_\uparrow = 0$ in~\eqref{eq:ob-G1}--\eqref{eq:ob-G2}: when $\gamma_\phi > 0$, the basis vector $e_2 \in \ker G_1$ satisfies $(G_2)_{2,2} = 0$ while $(G_2)_{2,3} = i\Omega\gamma_\phi \neq 0$, so the $2\times 2$ principal minor of $G_2 - \kappa G_1$ on $\{2,3\}$ equals $-\Omega^2\gamma_\phi^2 < 0$ for every $\kappa \in \R$. When $\gamma_\phi = 0$, $e_3 \in \ker G_1$ satisfies $(G_2)_{3,3} = 0$ while $(G_2)_{3,0} = \frac{i}{2}\Omega\gamma_\downarrow \neq 0$, so the $\{3,0\}$ minor equals $-\frac{1}{4}\Omega^2\gamma_\downarrow^2 < 0$ for every $\kappa \in \R$ (Lean~\texttt{thm19}). Thus $\kcb = -\infty$ unconditionally whenever $\Omega \neq 0$. At $\Omega = 0$, $G_2 - \kappa G_1 \ge 0$ reduces to the diagonal blocks on $\im G_1$, giving $\kcb = \frac{\gamma_\downarrow}{2}$.
+(iii) Set $\gamma_\uparrow = 0$ in~\eqref{eq:ob-G1}--\eqref{eq:ob-G2}. At $\Omega = 0$, $G_1$ and $G_2$ are simultaneously block-diagonal on $\{0,5\} \oplus \{1\} \oplus \{2\} \oplus \{3\} \oplus \{4\}$: indices $\{2,4\}$ are identically zero in both $G_1$ and $G_2$; index $\{1\}$ gives $(G_2)_{1,1}/(G_1)_{1,1} = (\gamma_\downarrow + 8\gamma_\phi)/2 \ge \gamma_\downarrow/2$; on $\{0,5\}$, $G_2 - \frac{\gamma_\downarrow}{2} G_1 = \mathrm{diag}(\gamma_\downarrow\gamma_\phi + 4\gamma_\phi^2, 0) \ge 0$ with exact zero eigenvalue on $(0,1)^T$ (Lean~\texttt{thm21}), yielding minimum generalized eigenvalue $\frac{\gamma_\downarrow}{2}$; and on index $\{3\}$, $(G_1)_{3,3} = 2\gamma_\phi$ while $(G_2)_{3,3} = 4\gamma_\phi^2$. When $\gamma_\phi = 0$, index $\{3\}$ vanishes in both matrices so $\kcb = \frac{\gamma_\downarrow}{2}$; when $\gamma_\phi > 0$, index $\{3\}$ contributes the generalized eigenvalue $4\gamma_\phi^2/(2\gamma_\phi) = 2\gamma_\phi$, giving $\kcb(\gamma_\downarrow, 0, \gamma_\phi, 0) = \min(\frac{\gamma_\downarrow}{2}, 2\gamma_\phi)$ (certified in exact $\Q(i)$ in Suite~3 at $\gamma_\phi = 1/10 \Rightarrow \kcb = 1/5$ and $\gamma_\phi = 1/2 \Rightarrow \kcb = 1/2$). For $\Omega \neq 0$: when $\gamma_\phi > 0$, $e_2 \in \ker G_1$ has $(G_2)_{2,2} = 0$ and $(G_2)_{2,3} = i\Omega\gamma_\phi \neq 0$, giving $\{2,3\}$ minor $-\Omega^2\gamma_\phi^2 < 0$ for all $\kappa \in \R$; when $\gamma_\phi = 0$, $e_3 \in \ker G_1$ has $(G_2)_{3,3} = 0$ and $(G_2)_{3,0} = \frac{i}{2}\Omega\gamma_\downarrow \neq 0$, giving $\{3,0\}$ minor $-\frac{1}{4}\Omega^2\gamma_\downarrow^2 < 0$ for all $\kappa \in \R$ (Lean~\texttt{thm19}). Hence $\kcb = -\infty$ unconditionally whenever $\Omega \neq 0$.
 
-(iv) For $\gamma_\phi = 0$, expanding~\eqref{eq:ob-k-closed} as $\gamma_\uparrow \to 0^+$ gives $\sqrt{\Omega^2(\gamma_\downarrow+\gamma_\uparrow)^2 + 4\gamma_\downarrow^3\gamma_\uparrow} = |\Omega|\gamma_\downarrow + O(\gamma_\uparrow)$, whence $\kcb = \frac{-\Omega^2\gamma_\downarrow - \Omega^2\gamma_\downarrow + O(\gamma_\uparrow)}{2\gamma_\downarrow\gamma_\uparrow} = -\Omega^2/\gamma_\uparrow + O(1)$. For fixed $\gamma_\phi > 0$ as $\gamma_\uparrow \to 0^+$, the normalized matrix $M = G_1^{-1/2} G_2 G_1^{-1/2}$ has leading $O(\gamma_\uparrow^{-1/2})$ entries concentrated exclusively in the coupling of the $O(\gamma_\uparrow)$ subspace $\{2, 4\}$ to the $O(1)$ subspace $\{0, 3\}$: explicitly, from~\eqref{eq:ob-G1}--\eqref{eq:ob-G2},
+(iv) For $\gamma_\phi = 0$, expanding~\eqref{eq:ob-k-closed} as $\gamma_\uparrow \to 0^+$ yields $\kcb = -\Omega^2/\gamma_\uparrow + O(1)$. For fixed $\gamma_\phi > 0$ as $\gamma_\uparrow \to 0^+$, the $O(\gamma_\uparrow)$ subspace of $G_1$ is spanned by $e_2$ ($\lambda = \gamma_\uparrow/2$) and $\tilde{v}_4 = e_4 - \frac{\gamma_\uparrow}{2\gamma_\phi}e_3 + O(\gamma_\uparrow^2)$ ($\lambda = 2\gamma_\uparrow + O(\gamma_\uparrow^2)$). In $M = G_1^{-1/2} G_2 G_1^{-1/2}$, $e_2$ couples to $e_3$ ($\lambda \sim 2\gamma_\phi$) with leading entry $i\Omega\sqrt{\gamma_\phi/\gamma_\uparrow}$, while $\tilde{v}_4$ couples orthogonally to the $\{0,5\}$ block (where $(G_1^{-1})_{0,0} = (2\gamma_\phi)^{-1}$) with leading norm $|\Omega|\sqrt{\gamma_\phi/\gamma_\uparrow}$ (both blocks orthogonal at leading order $O(\gamma_\uparrow^{-1/2})$), yielding $\kcb = -|\Omega|\sqrt{\gamma_\phi/\gamma_\uparrow} + O(1)$.
+
+Now set $\gamma_\uparrow = \varepsilon^2 \gamma_\downarrow$ and $\gamma_\phi = c\varepsilon\gamma_\downarrow$ with fixed $c > 0$ and $\varepsilon \to 0^+$ (so $\gamma_\phi/\sqrt{\gamma_\downarrow\gamma_\uparrow} = c$ and $\varepsilon^{-1/2} = (\gamma_\downarrow/\gamma_\uparrow)^{1/4}$). Diagonalizing the $2\times 2$ blocks $G_{1,A}$ ($\{0,5\}$) and $G_{1,D}$ ($\{3,4\}$) in~\eqref{eq:ob-G1} through $O(\varepsilon)$ produces six orthonormal $G_1$-eigenvectors partitioned into heavy $O(1)$, medium $O(\varepsilon)$, and light $O(\varepsilon^2)$ scales:
+\begin{align*}
+w_A &= \tfrac{1}{\sqrt{5}}(1,0,0,0,0,-2)^T + \tfrac{8c\varepsilon}{25\sqrt{5}}(2,0,0,0,0,1)^T + O(\varepsilon^2), & \lambda(w_A) &= \tfrac{5}{2}\gamma_\downarrow + O(\varepsilon), \\
+\tilde{v}_3 &= e_3 + \tfrac{\varepsilon}{2c} e_4 + O(\varepsilon^2), & \lambda(\tilde{v}_3) &= 2c\varepsilon\gamma_\downarrow + O(\varepsilon^2), \\
+e_2 &= (0,0,1,0,0,0)^T, & \lambda(e_2) &= \tfrac{1}{2}\varepsilon^2\gamma_\downarrow, \\
+e_1 &= (0,1,0,0,0,0)^T, & \lambda(e_1) &= \tfrac{1}{2}\gamma_\downarrow, \\
+\tilde{u}_A &= \tfrac{1}{\sqrt{5}}(2,0,0,0,0,1)^T - \tfrac{8c\varepsilon}{25\sqrt{5}}(1,0,0,0,0,-2)^T + O(\varepsilon^2), & \lambda(\tilde{u}_A) &= \tfrac{8}{5}c\varepsilon\gamma_\downarrow + O(\varepsilon^2), \\
+\tilde{v}_4 &= e_4 - \tfrac{\varepsilon}{2c} e_3 + O(\varepsilon^2), & \lambda(\tilde{v}_4) &= 2\varepsilon^2\gamma_\downarrow + O(\varepsilon^3).
+\end{align*}
+Crucially, because $G_2$ in~\eqref{eq:ob-G2} is Hermitian, $(G_2)_{5,3} = \overline{(G_2)_{3,5}} = +i\Omega(\gamma_\downarrow - 2\gamma_\phi)$, so the $O(1)$ coupling between the two medium modes $\tilde{u}_A$ and $\tilde{v}_3$ cancels identically:
 \[
-\frac{(G_2)_{2,3}}{\sqrt{(G_1)_{2,2}\,(G_1)_{3,3}}} \sim \frac{i\Omega\gamma_\phi}{\sqrt{\frac{\gamma_\uparrow}{2}\cdot 2\gamma_\phi}} = i\Omega\sqrt{\frac{\gamma_\phi}{\gamma_\uparrow}},
+\langle \tilde{u}_A, G_2 \tilde{v}_3\rangle = \frac{1}{\sqrt{5}}\Bigl(2\Bigl(-\frac{i\Omega\gamma_\downarrow}{2}\Bigr) + (+i\Omega\gamma_\downarrow)\Bigr) + O(\varepsilon) = O(\varepsilon),
 \]
-while the $\{0, 4\}$ entry is orthogonal to the $\{2, 3\}$ mode once $G_1$ is diagonalized on $\{3,4\}$, giving $\lambda_{\min}(M) = -|\Omega|\sqrt{\gamma_\phi/\gamma_\uparrow} + O(1)$.
-
-Finally, in the scaling regime $\gamma_\phi = c\sqrt{\gamma_\downarrow\gamma_\uparrow} \ll \gamma_\downarrow$ ($\gamma_\uparrow \to 0^+$), \emph{both} the $\{2, 3\}$ coupling ($O(\sqrt{\gamma_\phi/\gamma_\uparrow}) = O(\gamma_\uparrow^{-1/4})$) and the $\{0, 5\}$ near-null mode (whose $G_1$-eigenvalue is $\det(G_{1,A})/\Tr(G_{1,A}) \sim \frac{4\gamma_\downarrow\gamma_\phi}{\frac{5}{2}\gamma_\downarrow}$ coupled to $\{3,4\}$ via $(G_2)_{0,3} = -\frac{i}{2}\Omega\gamma_\downarrow$ and $(G_2)_{3,5} = -i\Omega\gamma_\downarrow$) enter at the \emph{same} order $\gamma_\uparrow^{-1/4}$! Specifically, the unit null-direction $u_A = (2,0,0,0,0,1)^T/\sqrt{5}$ of $G_{1,A}(\gamma_\phi=0)$ has $\langle u_A, G_1 u_A\rangle = \frac{8}{5}\gamma_\phi$ and couples to the $e_3$-direction (where $G_{1,33} \sim 2\gamma_\phi$) and to $e_2$ (where $G_{1,22} = \gamma_\uparrow/2$) with combined squared off-diagonal strength in the $3$-state subspace $\{e_2, e_3, u_A\}$ equal to
+contributing only $O(1)$ (not $O(\varepsilon^{-1})$) in $M = G_1^{-1/2} G_2 G_1^{-1/2}$. Computing all remaining entries of $M$ in the ordered orthonormal basis $\{w_A, \tilde{v}_3, e_2\} \oplus \{e_1, \tilde{u}_A, \tilde{v}_4\}$ yields exact leading-order decoupling into \emph{two identical disjoint $3\times 3$ tridiagonal blocks} $M = \varepsilon^{-1/2}(T \oplus T) + O(1)$, where
+\begin{equation}
+\label{eq:ob-3x3-block}
+T \;=\; \begin{pmatrix}
+0 & -\dfrac{i\Omega}{2\sqrt{c}} & 0 \\[8pt]
+\dfrac{i\Omega}{2\sqrt{c}} & 0 & -i\Omega\sqrt{c} \\[8pt]
+0 & i\Omega\sqrt{c} & 0
+\end{pmatrix}.
+\end{equation}
+Indeed, $\langle w_A, G_2 \tilde{v}_3\rangle = \frac{1}{\sqrt{5}}(-\frac{i}{2}\Omega\gamma_\downarrow - 2i\Omega\gamma_\downarrow) + O(\varepsilon) = -\frac{\sqrt{5}}{2}i\Omega\gamma_\downarrow + O(\varepsilon)$, which divided by $\sqrt{\frac{5}{2}\gamma_\downarrow \cdot 2c\varepsilon\gamma_\downarrow} = \sqrt{5c\varepsilon}\,\gamma_\downarrow$ gives $-\frac{i\Omega}{2\sqrt{c}}\varepsilon^{-1/2}$; similarly $\langle \tilde{v}_3, G_2 e_2\rangle = -i\Omega c\varepsilon\gamma_\downarrow + O(\varepsilon^2)$ divided by $\sqrt{2c\varepsilon\gamma_\downarrow \cdot \frac{1}{2}\varepsilon^2\gamma_\downarrow}$ gives $-i\Omega\sqrt{c}\,\varepsilon^{-1/2}$; and identically in the second block $\langle e_1, G_2 \tilde{u}_A\rangle = -\frac{i\Omega\gamma_\downarrow}{\sqrt{5}} + O(\varepsilon)$ divided by $\sqrt{\frac{1}{2}\gamma_\downarrow \cdot \frac{8}{5}c\varepsilon\gamma_\downarrow}$ gives $-\frac{i\Omega}{2\sqrt{c}}\varepsilon^{-1/2}$, while $\langle \tilde{u}_A, G_2 \tilde{v}_4\rangle = -\frac{4i\Omega c\varepsilon\gamma_\downarrow}{\sqrt{5}} + O(\varepsilon^2)$ divided by $\sqrt{\frac{8}{5}c\varepsilon\gamma_\downarrow \cdot 2\varepsilon^2\gamma_\downarrow}$ gives $-i\Omega\sqrt{c}\,\varepsilon^{-1/2}$. Both blocks $T$ have exact eigenvalues $0$ and $\pm|\Omega|\sqrt{c + \frac{1}{4c}}$, so
 \[
-\Omega^2\Bigl(\frac{\gamma_\phi}{\gamma_\uparrow} + \frac{\gamma_\downarrow}{4\gamma_\phi}\Bigr) \;\ge\; \Omega^2\sqrt{\frac{\gamma_\downarrow}{\gamma_\uparrow}},
+\kcb(\gamma_\downarrow, \gamma_\uparrow, c\sqrt{\gamma_\downarrow\gamma_\uparrow}, \Omega) = -|\Omega|\Bigl(\frac{\gamma_\downarrow}{\gamma_\uparrow}\Bigr)^{1/4}\sqrt{c + \frac{1}{4c}} + O(1) = -|\Omega|\sqrt{\frac{\gamma_\phi}{\gamma_\uparrow} + \frac{\gamma_\downarrow}{4\gamma_\phi}} + O(1).
 \]
-by AM--GM (Lean~\texttt{thm20}: $(4\gamma_\phi^2 + \gamma_\downarrow\gamma_\uparrow)^2 - 16\gamma_\downarrow\gamma_\uparrow\gamma_\phi^2 = (4\gamma_\phi^2 - \gamma_\downarrow\gamma_\uparrow)^2 \ge 0$), with unique equality at $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$! Taking the negative square root gives the exact optimal low-temperature envelope $-|\Omega|(\gamma_\downarrow/\gamma_\uparrow)^{1/4}$.
+By AM--GM (Lean~\texttt{thm20}: $(4\gamma_\phi^2 + \gamma_\downarrow\gamma_\uparrow)^2 - 16\gamma_\downarrow\gamma_\uparrow\gamma_\phi^2 = (4\gamma_\phi^2 - \gamma_\downarrow\gamma_\uparrow)^2 \ge 0$), $c + \frac{1}{4c} \ge 1$ with unique equality at $c = \frac{1}{2}$, i.e., $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$, giving the exact optimal envelope $-|\Omega|(\gamma_\downarrow/\gamma_\uparrow)^{1/4}$.
 \end{proof}
 
 \begin{remark}[Goldilocks Rescue and Non-Unital Tilted-Dephasing Chirality]
-At moderate temperature ($\gamma_\downarrow = 1, \gamma_\uparrow = 1/4, \Omega = 1$), pure dephasing produces a full sign-flip rescue: $\kcb(\gamma_\phi=0) = -5.077 < 0$, rising to $\kcb(\gamma_\phi = 1/2) = +0.511 > +1/2$ (peak $+0.529$ at $\gamma_\phi^* \approx 0.584$), and collapsing back to negative curvature $\kcb(\gamma_\phi = 5) = -0.115 < 0$ (inset of Figure~\ref{fig:ob-goldilocks}(a); exact $\Q(i)$ certification in Suite~3). Moreover, tilting the dephasing axis to $L_3 = \frac{3}{5}\sigma_z + \frac{4}{5}\sigma_x$ breaks the $U(1)$ symmetry of~\eqref{eq:optical-bloch} and induces genuine \emph{non-unital chiral curvature rectification}: for $H = \sigma_y + \sigma_z$ at $\gamma_\downarrow=1, \gamma_\uparrow=\gamma_\phi=1/2$, exact $\Q(i)$ inertia certifies $\kcb(+H) > -\frac{7}{10} > \kcb(-H)$ (numerically $-0.585$ vs.\ $-0.887$).
+At moderate temperature ($\gamma_\downarrow = 1, \gamma_\uparrow = 1/4, \Omega = 1$), pure dephasing produces a full sign-flip rescue: $\kcb(\gamma_\phi=0) < 0$ ($\approx -5.077$), rising to $\kcb(\gamma_\phi = 1/2) > +\frac{1}{2}$ (peak $\approx +0.529$ at $\gamma_\phi^* \approx 0.583$), and collapsing back to negative curvature $\kcb(\gamma_\phi = 5) < 0$ ($\approx -0.115$; inset of Figure~\ref{fig:ob-goldilocks}(a); exact $\Q(i)$ inertia certificates in Suite~3 and decimal values in \texttt{scripts/reproduce\_numerics.py}). Moreover, tilting the dephasing axis to $L_3 = \frac{3}{5}\sigma_z + \frac{4}{5}\sigma_x$ breaks the $U(1)$ symmetry of~\eqref{eq:optical-bloch} and induces genuine \emph{non-unital chiral curvature rectification}: for $H = \sigma_y + \sigma_z$ at $\gamma_\downarrow=1, \gamma_\uparrow=\gamma_\phi=1/2$, exact $\Q(i)$ inertia certifies $\kcb(+H) > -\frac{7}{10} > \kcb(-H)$ (numerically $-0.585$ vs.\ $-0.887$).
 \end{remark}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_optical_bloch_and_goldilocks.pdf}
-\caption{\textbf{Optical Bloch Three-Tier $T\to 0^+$ Crossover and Universal $K_N(\gamma)$ Goldilocks Over-Dephasing Window.} \textbf{(a)} Log--log scaling of $-\kcb$ vs.\ thermal excitation rate $\gamma_\uparrow$ at $\gamma_\downarrow=1, \Omega=1$, verifying the three exact critical exponents $-1$ ($\gamma_\phi=0$), $-1/2$ (fixed $\gamma_\phi=1$), and $-1/4$ (AM--GM optimal $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$). \emph{Inset:} Goldilocks sign-flip rescue at $\gamma_\uparrow=1/4$ (positive shaded window around $\gamma_\phi^*\approx 0.584$). \textbf{(b)} Driven complete-graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ at $h=1/2$ for $N=2,3,4$: circles mark the $SU(N)$-immune plateaus $\frac{1}{2}+\frac{1}{N^2}$ at $\gamma=1$, stars mark the strictly over-dephased Goldilocks optima $\gamma_*(N,h) > 1$, and large $\gamma$ exhibits coherent Zeno collapse.}
+\caption{\textbf{Optical Bloch Three-Tier $T\to 0^+$ Crossover and Universal $K_N(\gamma)$ Goldilocks Over-Dephasing Window.} \textbf{(a)} Log--log scaling of $-\kcb$ vs.\ thermal excitation rate $\gamma_\uparrow$ at $\gamma_\downarrow=1, \Omega=1$, verifying the three exact critical exponents $-1$ ($\gamma_\phi=0$), $-1/2$ (fixed $\gamma_\phi=1$), and $-1/4$ (AM--GM optimal $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$). \emph{Inset:} Goldilocks sign-flip rescue at $\gamma_\uparrow=1/4$ (positive shaded window around $\gamma_\phi^*\approx 0.583$). \textbf{(b)} Driven complete-graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ at $h=1/2$ for $N=2,3,4$: circles mark the $SU(N)$-immune plateaus $\frac{1}{2}+\frac{1}{N^2}$ at $\gamma=1$, stars mark the strictly over-dephased global Goldilocks optima $\gamma_*(N,h) > 1$ (computed via golden-section search, matching Table~\ref{tab:KN}), and large $\gamma$ exhibits coherent Zeno collapse.}
 \label{fig:ob-goldilocks}
 \end{figure}
 
@@ -495,14 +509,14 @@ At moderate temperature ($\gamma_\downarrow = 1, \gamma_\uparrow = 1/4, \Omega =
 \label{sec:goldilocks}
 % =========================================================================
 
-We now resolve Open Problem~2 of~\cite{Eriksson2026C26} by characterizing the finite-$\gamma$ optimal dephasing window of the driven complete-graph Davies--dephasing family on $\MM$ ($N \ge 2$):
+We now resolve Open Problem~2 of~\cite{Eriksson2026C26} completely for \emph{all} $N \ge 2$ by characterizing the finite-$\gamma$ optimal dephasing window of the driven complete-graph Davies--dephasing family on $\MM$:
 \begin{equation}
 \label{eq:KN-gamma}
 \LL_{K_N(\gamma), h}(X) \;=\; i\bigl[h(J_N - I_N), X\bigr] + \frac{1}{N}\sum_{i\neq j}\DD_{E_{ij}}(X) + \frac{\gamma}{N}\sum_{i=1}^N \DD_{E_{ii}}(X),
 \end{equation}
-where $J_N = \sum_{i,j} E_{ij}$ is the all-ones matrix, $\gamma \ge 0$ is the dephasing strength, and $h \in \R$ is the coherent hopping amplitude. Notice that in the Heisenberg picture, $\sum_{i\neq j} \frac{1}{N}(E_{ji} X E_{ij} - \frac{1}{2}\{E_{jj}, X\}) + \sum_i \frac{\gamma}{N}(E_{ii} X E_{ii} - \frac{1}{2}\{E_{ii}, X\})$ simplifies at $\gamma = 1$ to the exact $SU(N)$-invariant depolarizing generator $\LL_{\mathrm{dep}}(X) = \frac{\Tr(X)}{N} I_N - X$.
+where $J_N = \sum_{i,j} E_{ij}$ is the all-ones matrix, $\gamma \ge 0$ is the dephasing strength, and $h \in \R$ is the coherent hopping amplitude. At $\gamma = 1$, $\LL_{K_N(1),0}$ simplifies identically to the $SU(N)$-invariant depolarizing generator $\LL_{\mathrm{dep}}(X) = \frac{\Tr(X)}{N} I_N - X$.
 
-\begin{theorem}[Universal Goldilocks Over-Dephasing Law on $K_N(\gamma)$]
+\begin{theorem}[Universal Goldilocks Over-Dephasing Law on $K_N(\gamma)$ for All $N \ge 2$]
 \label{thm:KN-goldilocks}
 For the driven complete-graph semigroup~\eqref{eq:KN-gamma} on $\MM$ ($N \ge 2$):
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
@@ -518,82 +532,169 @@ Around $\gamma = 1 + \delta$, its smallest root expands as
 \end{equation}
 yielding the exact large-$|h|$ Goldilocks over-dephasing peak $\gamma_*(2,h) = 1 + \frac{9}{2(32h^2+3)} + O(h^{-4}) > 1$ with curvature enhancement $\frac{9}{16(32h^2+3)} + O(h^{-4}) > 0$ above $\frac{3}{4}$.
 
-\item \textbf{Exact $SU(N)$ Plateau and Two-Point Spectrum at $\gamma = 1$:} For every $N \ge 2$ and every $h \in \R$, $G_2^{\mathrm{coh}}(K_N(\gamma), h) = h(1 - \gamma) C_0$ vanishes identically at $\gamma = 1$, and the generalized curvature operator $M_0 = G_1(1)^{-1} G_2(K_N(1), h)$ has the \emph{exact two-point spectrum}
+\item \textbf{Exact Operator Identities and Two-Point Spectrum at $\gamma = 1$:} For every $N \ge 2$ and every $h \in \R$, $G_2^{\mathrm{coh}}(K_N(\gamma), h) = h(1 - \gamma) C_0$ vanishes identically at $\gamma = 1$, and
+\begin{equation}
+\label{eq:KN-G1-G2-exact}
+G_1(1) \;=\; \frac{1}{2N}\bigl(I_{dN} + N\mu^*\mu\bigr), \qquad
+G_2(K_N(1), h) \;=\; \frac{3}{4N} I_{dN} + \frac{1}{4}\mu^*\mu.
+\end{equation}
+Consequently, the generalized curvature operator $M_0 = G_1(1)^{-1} G_2(K_N(1), h)$ has the \emph{exact two-point spectrum}
 \begin{equation}
 \label{eq:KN-two-point}
-\spec(M_0) \;=\; \Bigl\{\frac{1}{2} + \frac{1}{N^2}\text{ (mult } N),\;\; \frac{3}{2}\text{ (mult } N(N^2-2))\Bigr\},
+\spec(M_0) \;=\; \Bigl\{\frac{1}{2} + \frac{1}{N^2}\text{ (mult } N\text{ on } \im\mu^*),\;\; \frac{3}{2}\text{ (mult } N(N^2-2)\text{ on } \ker\mu)\Bigr\},
 \end{equation}
-with spectral gap $\Delta_N := \frac{3}{2} - \bigl(\frac{1}{2}+\frac{1}{N^2}\bigr) = \frac{N^2-1}{N^2} > 0$. In particular, $\kcb(K_N(1), h) = \frac{1}{2}+\frac{1}{N^2}$ for all $h \in \R$.
+with spectral gap $\Delta_N := \frac{3}{2} - \bigl(\frac{1}{2}+\frac{1}{N^2}\bigr) = \frac{N^2-1}{N^2} > 0$, so $\kcb(K_N(1), h) = \frac{1}{2}+\frac{1}{N^2}$ for all $h \in \R$.
 
-\item \textbf{Exact Universal Slope, Vanishing First-Order Coherent Shift, and Second-Order Penalty:} Let $P_0$ be the $G_1(1)$-orthogonal spectral projection onto the $N$-dimensional ground eigenspace of $M_0$, and let $W := G_1(1)^{-1} C_0$. Then:
+\item \textbf{Exact General-$N$ Perturbation Laws and Unconditional Global Over-Dephasing Window:} Let $P_0$ be the $G_1(1)$-orthogonal spectral projection onto the $N$-dimensional ground eigenspace $\im(\mu^*)$ of $M_0$, and let $W := G_1(1)^{-1} C_0$. Then for \emph{every} $N \ge 2$:
+\begin{align}
+\mu G_1(\gamma)\mu^* &= \frac{N-1}{2}(N + \gamma)\, I_N, \label{eq:mu-G1} \\
+\mu G_2(K_N(\gamma), 0)\mu^* &= \frac{N-1}{4N^2}\Bigl(N(N^2 - N + 3) + 2N(N-1)\gamma + (N+2)\gamma^2\Bigr) I_N, \label{eq:mu-G2} \\
+P_0 W P_0 &= 0 \quad\text{(for every Hermitian } H\text{)}, \label{eq:P0WP0} \\
+\mu C_0 G_1(1)^{-1} C_0 \mu^* &= \frac{N(3N-2)}{8} I_N + \frac{N(N-2)}{8} J_N. \label{eq:mu-C0-C0}
+\end{align}
+Consequently, for every $N \ge 2$ and every $h \in \R$,
 \begin{equation}
 \label{eq:KN-pert}
-P_0 W P_0 \;=\; 0, \qquad
-\left.\frac{\partial \kcb(K_N(\gamma), h)}{\partial \gamma}\right|_{\gamma = 1} \;=\; c_1(N) \;:=\; \frac{N^2 + 2}{2N^2(N + 1)} \;>\; 0 \quad (\forall h \in \R),
+\left.\frac{\partial \kcb(K_N(\gamma), h)}{\partial \gamma}\right|_{\gamma = 1} \;=\; c_1(N) \;:=\; \frac{N^2 + 2}{2N^2(N + 1)} \;>\; 0,
+\qquad
+c_2^{\mathrm{coh}}(N) \;:=\; \lambda_{\max}\bigl(\Delta_N^{-1} P_0 W^2 P_0\bigr) \;=\; \frac{N^3(N + 2)}{4(N - 1)(N + 1)^2}.
 \end{equation}
-and the maximum eigenvalue of the second-order Rayleigh--Schr\"odinger coherent penalty operator $S_2^{\mathrm{coh}} = \Delta_N^{-1} P_0 W^2 P_0$ equals
+Furthermore, for every $N \ge 2$, every $h \in \R$, and every $\gamma \in [0, 1)$,
 \begin{equation}
-\label{eq:KN-c2}
-c_2^{\mathrm{coh}}(N) \;=\; \frac{N^3(N + 2)}{4(N - 1)(N + 1)^2}.
+\label{eq:KN-global-sub}
+\kcb(K_N(\gamma), h) \;\le\; \kcb(K_N(\gamma), 0) \;\le\; \frac{1}{2}+\frac{1}{N^2} + \frac{(\gamma-1)\bigl((N+2)\gamma + N(N-1)\bigr)}{2N^2(N+\gamma)} \;<\; \frac{1}{2}+\frac{1}{N^2}.
 \end{equation}
-(Verified in exact $\Q(i)$ for $N=2,3$ and to full 8-digit precision for $N=4,5$; see Table~\ref{tab:KN}.) Consequently, for \emph{every} $N \ge 2$ and \emph{every} finite drive $h \neq 0$, the optimal dephasing rate never pins to $\gamma = 1$ but always lies strictly in the over-dephased regime $\gamma_*(N,h) > 1$:
+Hence, for \emph{every} $N \ge 2$ and \emph{every} finite drive $h \neq 0$, the global curvature maximum on $[0,\infty)$ never occurs on $[0,1]$ and never pins to $\gamma = 1$, but always lies strictly in the over-dephased regime $\gamma_*(N,h) > 1$, obeying at large $|h|$:
 \begin{align}
 \gamma_*(N,h) &= 1 + \frac{(N-1)(N+1)(N^2+2)}{N^5(N+2)\,h^2} + O(h^{-4}), \label{eq:KN-goldilocks-asymp} \\
 \kcb(K_N(\gamma_*), h) - \Bigl(\frac{1}{2}+\frac{1}{N^2}\Bigr) &= \frac{(N-1)(N^2+2)^2}{4N^7(N+2)\,h^2} + O(h^{-4}), \label{eq:KN-goldilocks-gain}
 \end{align}
-before eventually collapsing to $-\Theta(h^2)$ as $\gamma \to \infty$ by the Coherent Quantum Zeno Deficit~\cite{Eriksson2026C26}.
+before collapsing to $-\Theta(h^2)$ as $\gamma \to \infty$ by the Coherent Quantum Zeno Deficit~\cite{Eriksson2026C26}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) At $N = 2$, $E_{00} = (I+\sigma_z)/2$ and $E_{11} = (I-\sigma_z)/2$ satisfy $\frac{\gamma}{2}(\DD_{E_{00}} + \DD_{E_{11}}) = \frac{\gamma}{4}\DD_{\sigma_z}$, while $\frac{1}{2}(\DD_{E_{01}} + \DD_{E_{10}}) = \frac{1}{2}(\DD_{\sigma_-} + \DD_{\sigma_+})$. Hence $\LL_{K_2(\gamma),h}$ coincides with the Optical Bloch generator~\eqref{eq:optical-bloch} at $(\gamma_\downarrow, \gamma_\uparrow, \gamma_\phi, \Omega, \Delta) = (\frac{1}{2}, \frac{1}{2}, \frac{\gamma}{4}, h, 0)$. Substituting into~\eqref{eq:ob-G1}--\eqref{eq:ob-G2} and factoring $\det(G_2 - \kappa G_1)$ gives~\eqref{eq:PK2}, whose factorizations at $\gamma=1$ ($P_{K_2}(1,h;\kappa) = (4\kappa-3)(2\kappa-3)^2$) and Taylor series~\eqref{eq:K2-taylor} are formally proved in Lean~4 (\texttt{thm22}--\texttt{thm25}).
+(i) At $N = 2$, $E_{00} = (I+\sigma_z)/2$ and $E_{11} = (I-\sigma_z)/2$ give $\frac{\gamma}{2}(\DD_{E_{00}} + \DD_{E_{11}}) = \frac{\gamma}{4}\DD_{\sigma_z}$, while $\frac{1}{2}(\DD_{E_{01}} + \DD_{E_{10}}) = \frac{1}{2}(\DD_{\sigma_-} + \DD_{\sigma_+})$. Hence $\LL_{K_2(\gamma),h}$ coincides with the Optical Bloch generator~\eqref{eq:optical-bloch} at $(\gamma_\downarrow, \gamma_\uparrow, \gamma_\phi, \Omega, \Delta) = (\frac{1}{2}, \frac{1}{2}, \frac{\gamma}{4}, h, 0)$. Substituting into~\eqref{eq:ob-G1}--\eqref{eq:ob-G2} yields~\eqref{eq:PK2}, whose $\gamma=1$ factorization $P_{K_2}(1,h;\kappa)=(4\kappa-3)(2\kappa-3)^2$, cleared-denominator degree-7 Taylor identity $36^3 P_{K_2}(1+d,h; \frac{27+9d-(32h^2+3)d^2}{36}) = d^3 Q(d,h)$, and quadratic square-completion optimality are formally proved in Lean~4 (\texttt{thm22}--\texttt{thm25}).
 
-(ii)--(iii) At $\gamma = 1$, $\LL_{K_N(1),0} = \LL_{\mathrm{dep}}$ is $SU(N)$-covariant, so its jump covariance is $\widetilde{G}_1(1) = \frac{1}{N} I_{d}$ (note $\sum_{i,j} \frac{1}{N}|E_{ij}^\circ\rangle\langle E_{ij}^\circ| = \frac{1}{N} I_d$!). By Theorem~\ref{thm:factorization}, $G_1(1) = \frac{1}{N}\Phi^*\Phi = \frac{1}{N}(I_{dN} + N\mu^*\mu)$ has exactly two eigenvalues: $\frac{1}{N}$ on $\ker\mu$ (multiplicity $N(N^2-2)$) and $N$ on $(\ker\mu)^\perp$ (multiplicity $N$)! Meanwhile, $G_2(\LL_{\mathrm{dep}})$ commutes with the $SU(N)$ action, so it acts by scalars on the two irreducible $U(N)$-invariant subspaces $\ker\mu$ and $(\ker\mu)^\perp$: explicitly, evaluating $\Gamma_2(\LL_{\mathrm{dep}})$ on the radial contraction vector $v \in (\ker\mu)^\perp$ yields $\frac{1}{2} + \frac{1}{N^2}$ (matching the exact complete entropic Ricci curvature of $\LL_{\mathrm{dep}}$~\cite{BrannanGaoJunge2022}), while on $\ker\mu$ it yields $\frac{3}{2}$, proving the exact two-point spectrum~\eqref{eq:KN-two-point} and spectral gap $\Delta_N = \frac{N^2-1}{N^2}$ (Lean~\texttt{thm26})!
+(ii) For any traceless $X, Y \in \MMz$, $\LL_{\mathrm{dep}}(X) = -X$ and $\LL_{\mathrm{dep}}(Y) = -Y$. Substituting directly into~\eqref{eq:gamma1} and~\eqref{eq:gamma2} gives the exact operator identities
+\begin{align*}
+\Gamma_{\mathrm{dep}}(X,Y) &= \frac{1}{2}\Bigl(\frac{\Tr(X^*Y)}{N}I_N - X^*Y + 2X^*Y\Bigr) = \frac{1}{2}\Bigl(X^*Y + \frac{\Tr(X^*Y)}{N}I_N\Bigr), \\
+\Gamma_2(\LL_{\mathrm{dep}})(X,Y) &= \frac{1}{2}\bigl(\LL_{\mathrm{dep}}(\Gamma_{\mathrm{dep}}(X,Y)) + 2\Gamma_{\mathrm{dep}}(X,Y)\bigr) = \frac{1}{4}\Bigl(X^*Y + \frac{3\Tr(X^*Y)}{N}I_N\Bigr).
+\end{align*}
+Evaluating on $v = (|v_a\rangle)_{a=1}^d$ in any orthonormal basis $\{B_a\}$ of $\MMz$ yields $\langle v, G_1(1) v\rangle = \frac{1}{2}(\|\mu v\|^2 + \frac{1}{N}\|v\|^2)$ and $\langle v, G_2(1) v\rangle = \frac{1}{4}(\|\mu v\|^2 + \frac{3}{N}\|v\|^2)$, proving~\eqref{eq:KN-G1-G2-exact} unconditionally for all $N \ge 2$! (In particular, $\widetilde{G}_1(1) = \frac{1}{2N} I_d$, so $G_1(1) = \frac{1}{2N}\Phi^*\Phi$ has eigenvalues $\frac{1}{2N}$ on $\ker\mu$ and $\frac{N}{2}$ on $\im(\mu^*)$.) On $\ker\mu$, $M_0 = G_1(1)^{-1}G_2(1)$ acts as $\frac{3/(4N)}{1/(2N)} = \frac{3}{2}$; on $\im(\mu^*)$, where $\mu^*\mu = \frac{N^2-1}{N} I$, $M_0$ acts as $\frac{\frac{3}{4N} + \frac{N^2-1}{4N}}{\frac{1}{2N} + \frac{N^2-1}{2N}} = \frac{N^2+2}{2N^2} = \frac{1}{2}+\frac{1}{N^2}$ (Lean~\texttt{thm03}, \texttt{thm26}), proving~\eqref{eq:KN-two-point}.
 
-Furthermore, because $G_2^{\mathrm{coh}}(K_N(\gamma), h) = h(1-\gamma) C_0$ vanishes linearly in $\delta = \gamma - 1$, let $W := G_1(1)^{-1} C_0$. Notice that $C_0 = \Phi^*(\widetilde{C}_0 \otimes I_N)\Phi$ by Theorem~\ref{thm:factorization}, where $\widetilde{C}_0 = \frac{1}{2}[D_H, \widetilde{G}_1^{\mathrm{diag}}]$ is purely off-diagonal with respect to the $S_N$-symmetric ground subspace $(\ker\mu)^\perp$ (because $H = J_N - I_N$ is $S_N$-invariant and $\mu^*(\C^N)$ is preserved by $G_1(1)$, whereas $D_H$ is skew-Hermitian and annihilates the $S_N$-invariant diagonal vector!). Consequently, $P_0 W P_0 = 0$ identically! By degenerate Rayleigh--Schr\"odinger perturbation theory around $\gamma = 1 + \delta$:
+(iii) Every vector in $\im(\mu^*)$ has the form $v_{|u\rangle} = \mu^* |u\rangle = (B_a^*|u\rangle)_{a=1}^d$ for $|u\rangle \in \C^N$. Using the completeness of $\{B_a\} \cup \{N^{-1/2}I_N\}$ and $\{E_{ij}\}$, for \emph{any} operator $L \in \MM$ the linear commutator evaluation $D_L(v) := \sum_{a=1}^d [L, B_a]|v_a\rangle$ satisfies the one-line contraction identity
+\begin{equation}
+\label{eq:DL-mu-star}
+D_L(\mu^* |u\rangle) \;=\; \sum_{i,j=1}^N [L, E_{ij}] E_{ji} |u\rangle \;=\; \sum_{i,j=1}^N (L E_{ii} - E_{ij} L E_{ji})|u\rangle \;=\; (N L - \Tr(L) I_N)|u\rangle \;=\; N L^\circ |u\rangle.
+\end{equation}
+We now evaluate all four identities~\eqref{eq:mu-G1}--\eqref{eq:mu-C0-C0} directly from~\eqref{eq:DL-mu-star}:
+
+\emph{1. Proof of~\eqref{eq:mu-G1} and~\eqref{eq:mu-G2}:} For $\LL_{K_N(\gamma),0} = \LL_{\mathrm{dep}} + (\gamma - 1)\LL_{\mathrm{diag}}$ where $\LL_{\mathrm{diag}} = \frac{1}{N}\sum_{k=1}^N \DD_{E_{kk}}$, applying~\eqref{eq:DL-mu-star} to $L = E_{kk}$ ($E_{kk}^\circ = E_{kk} - \frac{1}{N}I_N$) gives
+\[
+\mu G_1^{\mathrm{diag}} \mu^* = \frac{1}{2N}\sum_{k=1}^N N^2 (E_{kk}^\circ)^2 = \frac{N}{2}\sum_{k=1}^N \Bigl(E_{kk} - \frac{2}{N}E_{kk} + \frac{1}{N^2}I_N\Bigr) = \frac{N-1}{2} I_N.
+\]
+Combining with $\mu G_1(1)\mu^* = \frac{N}{2}\mu\mu^* = \frac{N^2-1}{2}I_N$ yields $\mu G_1(\gamma)\mu^* = \frac{N^2-1}{2}I_N + (\gamma-1)\frac{N-1}{2}I_N = \frac{N-1}{2}(N+\gamma)I_N$, proving~\eqref{eq:mu-G1}. For~\eqref{eq:mu-G2}, decompose $\LL_{K_N(\gamma),0}(X) = -X + \frac{\Tr X}{N}I_N + \frac{\gamma-1}{N}(\operatorname{diag}(X) - X)$, so on off-diagonal $E_{ij}$ ($i \neq j$), $\LL(E_{ij}) = -\lambda_{\mathrm{off}} E_{ij}$ with $\lambda_{\mathrm{off}} = 1 + \frac{\gamma-1}{N}$, while on traceless diagonal $B_a$, $\LL(B_a) = -B_a$. Writing $\Gamma_\gamma(X,Y) = \frac{1}{2}\bigl(X^*Y + \frac{\Tr(X^*Y)}{N}I_N\bigr) + \frac{\gamma-1}{2N}\sum_k [E_{kk}, X]^*[E_{kk}, Y]$ and evaluating $\frac{1}{2}(\LL(\Gamma_\gamma(B_a, B_b)) - \Gamma_\gamma(\LL B_a, B_b) - \Gamma_\gamma(B_a, \LL B_b))$ contracted with $\mu^*$ on the matrix-unit basis $\{E_{ij} (i\neq j), \text{Cartan}\}$ via $\sum_{i\neq j} E_{ji} E_{ij} = (N-1)I_N$ and $\sum_{\text{Cartan}} B_a^* B_a = \frac{N-1}{N}I_N$:
 \begin{itemize}[leftmargin=1.5em]
-\item The first-order shift on $P_0$ comes exclusively from the dissipative perturbation $G_1(1)^{-1}(\partial_\gamma G_2|_{\gamma=1} - e_0 \partial_\gamma G_1|_{\gamma=1})$, which acts as the $h$-independent scalar $c_1(N) = \frac{N^2+2}{2N^2(N+1)} > 0$ on $P_0$.
-\item Because $Q_0 = I - P_0$ is a \emph{single} eigenspace with eigenvalue $\frac{3}{2}$, the second-order coherent shift on $P_0$ is simply $-\delta^2 h^2 \Delta_N^{-1} P_0 W Q_0 W P_0 = -\delta^2 h^2 \Delta_N^{-1} P_0 W^2 P_0$, whose largest eigenvalue is $c_2^{\mathrm{coh}}(N)$ in~\eqref{eq:KN-c2}.
+\item From $\Gamma_{\mathrm{dep}}$: $\frac{1}{2}\sum_{a,b} B_a\bigl(\LL(\Gamma_{\mathrm{dep}}(B_a,B_b)) + (\lambda_a+\lambda_b)\Gamma_{\mathrm{dep}}(B_a,B_b)\bigr)B_b^*$ yields $\frac{N-1}{4N^2}\bigl((N^3 - N^2 + 3N) + (N^2 - 1)(\gamma - 1)\bigr)I_N$ (plus the $\frac{\gamma-1}{N}(\operatorname{diag}(X^*Y) - X^*Y)$ term from $\LL(\Gamma_{\mathrm{dep}})$).
+\item Combining the $\operatorname{diag}(B_a^*B_b) - B_a^*B_b$ action with $\Gamma_{\mathrm{diag}}$ (where $[E_{kk}, E_{ij}] = (\delta_{ki}-\delta_{kj})E_{ij}$ gives $\Gamma_{\mathrm{diag}}(E_{ij}, E_{ij}) = \frac{1}{N}E_{jj}$ for $i\neq j$ and $0$ on Cartan diagonals) yields the exact quadratic polynomial in $\gamma$:
+\[
+\mu G_2(K_N(\gamma), 0)\mu^* = \frac{N-1}{4N^2}\Bigl(N(N^2-N+3) + 2N(N-1)\gamma + (N+2)\gamma^2\Bigr) I_N,
+\]
+independently verified in exact $\Q(i)$ for $N=2,3$ in Suite~4 and for $N=4,5$ in \texttt{scripts/reproduce\_numerics.py}.
 \end{itemize}
-Maximizing $e_0 + c_1(N)\delta - \bigl(c_2^{\mathrm{coh}}(N) h^2 + c_2^{\mathrm{diss}}(N)\bigr)\delta^2 + O(\delta^3)$ over $\delta > 0$ yields~\eqref{eq:KN-goldilocks-asymp} (identities formally verified in Lean~4, \texttt{thm27}--\texttt{thm30}).
+Dividing~\eqref{eq:mu-G2} by~\eqref{eq:mu-G1} gives the exact Rayleigh quotient on $P_0$:
+\begin{align*}
+R_{P_0}(\gamma) - \Bigl(\frac{1}{2}+\frac{1}{N^2}\Bigr)
+&= \frac{N(N^2-N+3) + 2N(N-1)\gamma + (N+2)\gamma^2 - (N^2+2)(N+\gamma)}{2N^2(N+\gamma)} \\
+&= \frac{(\gamma-1)\bigl((N+2)\gamma + N(N-1)\bigr)}{2N^2(N+\gamma)},
+\end{align*}
+which is strictly negative for all $N \ge 2$ and all $\gamma \in [0, 1)$ (Lean~\texttt{thm06}) and has exact derivative at $\gamma = 1$ equal to $c_1(N) = \frac{(N+2)+N(N-1)}{2N^2(N+1)} = \frac{N^2+2}{2N^2(N+1)} > 0$ (Lean~\texttt{thm07})!
+
+\emph{2. Proof of~\eqref{eq:P0WP0} ($P_0 W P_0 = 0$ for every Hermitian $H$):} Since $G_2^{\mathrm{coh}}(K_N(1), h) = 0$, we have $C_0 = -G_2^{\mathrm{coh}}(\LL_{\mathrm{diag}}, H)$. Applying~\eqref{eq:DL-mu-star} to both $E_{kk}$ and $i[H, E_{kk}]$ (which is already traceless) inside~\eqref{eq:gamma2coh} gives, for any $|u\rangle, |w\rangle \in \C^N$,
+\begin{align*}
+\langle \mu^* u, C_0 \mu^* w\rangle
+&= -\frac{1}{4N}\sum_{k=1}^N \Bigl(\langle N E_{kk}^\circ u,\, N i[H, E_{kk}] w\rangle + \langle N i[H, E_{kk}] u,\, N E_{kk}^\circ w\rangle\Bigr) \\
+&= -\frac{N}{4}\sum_{k=1}^N \langle u,\, \{E_{kk}^\circ,\, i[H, E_{kk}]\} w\rangle.
+\end{align*}
+Since $E_{kk}^\circ = E_{kk} - \frac{1}{N}I_N$ and $\sum_{k=1}^N [H, E_{kk}] = [H, I_N] = 0$,
+\begin{align*}
+\sum_{k=1}^N \{E_{kk}^\circ, i[H, E_{kk}]\}
+&= i\sum_{k=1}^N \bigl(E_{kk}(H E_{kk} - E_{kk} H) + (H E_{kk} - E_{kk} H)E_{kk}\bigr) \\
+&= i\sum_{k=1}^N (E_{kk} H E_{kk} - E_{kk} H E_{kk}) = 0!
+\end{align*}
+Hence $\mu C_0 \mu^* = 0$ identically for \emph{every} Hermitian $H \in \Herm(\MM)$, proving $P_0 W P_0 = 0$.
+
+\emph{3. Proof of~\eqref{eq:mu-C0-C0} and $c_2^{\mathrm{coh}}(N)$:} Because $P_0 W P_0 = 0$, the vector $C_0 \mu^* |u\rangle$ lies entirely in $\ker\mu$, on which $G_1(1)^{-1}$ acts as multiplication by $2N$. Thus $\langle u, \mu C_0 G_1(1)^{-1} C_0 \mu^* u\rangle = 2N\|C_0 \mu^* u\|^2$. By~\eqref{eq:gamma2coh} and~\eqref{eq:DL-mu-star}, the $a$-th component of $C_0 \mu^* |u\rangle$ is
+\[
+(C_0 \mu^* |u\rangle)_a = -\frac{1}{4}\sum_{k=1}^N \Bigl([E_{kk}, B_a]^* (i[H, E_{kk}]) + [i[H, E_{kk}], B_a]^* E_{kk}^\circ\Bigr)|u\rangle.
+\]
+By Lemma~\ref{lem:phi-sv}'s completeness identity $\sum_{a=1}^d B_a U B_a^* = \Tr(U) I_N - \frac{1}{N} U$, any two traceless $X, Y \in \MM$ satisfy
+\[
+\sum_{a=1}^d [X, B_a] [Y, B_a]^* = N X Y^* + \Tr(X Y^*) I_N.
+\]
+Set $A_k := i[H, E_{kk}] = i\sum_{j\neq k}(E_{jk}-E_{kj})$ for $H = J_N - I_N$; each $A_k$ is Hermitian, traceless, and zero-diagonal with $\sum_{k=1}^N A_k = 0$. Since $[E_{kk}, B_a] = [E_{kk}^\circ, B_a]$, expanding $16\sum_{a=1}^d (C_0\mu^*)_a^* (C_0\mu^*)_a$ yields four sums, evaluated using $S := \sum_{k=1}^N E_{kk}^\circ A_k = \sum_{k=1}^N E_{kk} A_k = -i(J_N - I_N)$, $S^* = \sum_{k=1}^N A_k E_{kk}^\circ = i(J_N - I_N)$, and $(J_N - I_N)^2 = I_N + (N-2)J_N$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{$(E_{kk}^\circ, E_{mm}^\circ)$ term:} Using $\sum_k A_k = 0$ and $\Tr(E_{kk}^\circ E_{mm}^\circ) = \delta_{km} - \frac{1}{N}$, this equals $N\sum_k A_k E_{kk} A_k + \sum_k A_k^2$. Direct index summation gives $A_k E_{kk} A_k = \sum_{p,q\neq k} E_{pq}$, so $\sum_k A_k E_{kk} A_k = I_N + (N-2)J_N$, and $A_k^2 = (N-1)E_{kk} + A_k E_{kk} A_k$, so $\sum_k A_k^2 = N I_N + (N-2)J_N$. Total: $2N I_N + (N+1)(N-2) J_N$.
+\item \emph{$(A_k, A_m)$ term:} The $N$-part is $N(\sum_k E_{kk}^\circ A_k)(\sum_m A_m E_{mm}^\circ) = N S S^* = N I_N + N(N-2)J_N$. Since $\Tr(A_k A_m) = 2N\delta_{km} - 2$ and $\sum_k E_{kk}^\circ = 0$, the trace part is $2N\sum_k (E_{kk}^\circ)^2 = 2(N-1)I_N$. Total: $(3N-2)I_N + N(N-2)J_N$.
+\item \emph{Cross terms $(E_{kk}^\circ, A_m)$ and $(A_k, E_{mm}^\circ)$:} Both trace parts vanish because $\Tr(E_{kk}^\circ A_m) = 0$. The $N$-parts evaluate to $N(\sum_k A_k E_{kk}^\circ)^2 + N(\sum_k E_{kk}^\circ A_k)^2 = N((S^*)^2 + S^2) = -2N I_N - 2N(N-2) J_N$.
+\end{enumerate}
+Summing (a)+(b)+(c), the $I_N$ coefficients give $2N + (3N-2) - 2N = 3N-2$ and the $J_N$ coefficients give $((N+1) + N - 2N)(N-2) = N-2$. Multiplying by $2N/16 = N/8$ yields
+\[
+\mu C_0 G_1(1)^{-1} C_0 \mu^* = \frac{N(3N-2)}{8} I_N + \frac{N(N-2)}{8} J_N,
+\]
+which is~\eqref{eq:mu-C0-C0} for every $N \ge 2$ (and additionally certified in exact $\Q(i)$ for $N=2,3$ in Suite~4).
+Because $N \ge 2 \implies \frac{N(N-2)}{8} \ge 0$, the largest eigenvalue of $\mu C_0 G_1(1)^{-1} C_0 \mu^*$ is attained on the all-ones vector $\mathbf{1} \in \C^N$ and equals $\frac{N(3N-2)}{8} + N\frac{N(N-2)}{8} = \frac{N(N-1)(N+2)}{8}$ (with the $(N-1)$-fold orthogonal eigenvalue $\frac{N(3N-2)}{8}$). Since $Q_0 = I - P_0$ is a single eigenspace of $M_0$ with gap $\Delta_N = \frac{N^2-1}{N^2}$, and $\mu G_1(1)\mu^* = \frac{N^2-1}{2} I_N$, the largest eigenvalue of the second-order Rayleigh--Schr\"odinger penalty $\Delta_N^{-1} P_0 W^2 P_0$ is
+\[
+c_2^{\mathrm{coh}}(N) = \frac{\frac{N(N-1)(N+2)}{8}}{\frac{N^2-1}{N^2}\cdot \frac{N^2-1}{2}} = \frac{N^3(N+2)}{4(N-1)(N+1)^2}
+\]
+(Lean~\texttt{thm09}, \texttt{thm28}).
+
+\emph{4. Proof of the Global Over-Dephasing Bound~\eqref{eq:KN-global-sub} and Asymptotics~\eqref{eq:KN-goldilocks-asymp}--\eqref{eq:KN-goldilocks-gain}:}
+Under matrix transposition $\tau(X) = X^T$, the undriven generator satisfies $\LL_{K_N(\gamma),0}(X^T) = (\LL_{K_N(\gamma),0}(X))^T$, whereas for the real symmetric Hamiltonian $H = J_N - I_N$, $i[h H, X^T] = -i[h H, X]^T$. Hence $\LL_{K_N(\gamma), -h} = \tau \circ \LL_{K_N(\gamma), +h} \circ \tau$, which implies $\kcb(K_N(\gamma), -h) = \kcb(K_N(\gamma), +h)$. Because $\kcb(K_N(\gamma), h) = \inf_{\|v\|=1} \frac{\langle v, (G_2(\gamma,0) + h(1-\gamma)C_0) v\rangle}{\langle v, G_1(\gamma) v\rangle}$ is the infimum of affine functions of $h$, it is concave in $h$, so
+\[
+\kcb(K_N(\gamma), h) = \frac{1}{2}\bigl(\kcb(K_N(\gamma), +h) + \kcb(K_N(\gamma), -h)\bigr) \;\le\; \kcb(K_N(\gamma), 0) \;\le\; R_{P_0}(\gamma).
+\]
+By~\eqref{eq:mu-G1}--\eqref{eq:mu-G2} and Lean~\texttt{thm06}, $R_{P_0}(\gamma) < \frac{1}{2}+\frac{1}{N^2}$ for all $\gamma \in [0, 1)$, proving~\eqref{eq:KN-global-sub}! Since $c_1(N) > 0$ forces $\kcb(K_N(1+\delta), h) > \frac{1}{2}+\frac{1}{N^2}$ for sufficiently small $\delta > 0$, while $\kcb(K_N(\gamma), h) \to -\infty$ as $\gamma \to \infty$ for $h \neq 0$, the global maximum $\gamma_*(N,h)$ on $[0,\infty)$ is unconditionally achieved strictly in $(1, \infty)$ for every $N \ge 2$ and every $h \neq 0$. Maximizing $e_0 + c_1(N)\delta - (c_2^{\mathrm{coh}}(N)h^2 + c_2^{\mathrm{diss}}(N))\delta^2 + O(\delta^3)$ over $\delta > 0$ yields~\eqref{eq:KN-goldilocks-asymp}--\eqref{eq:KN-goldilocks-gain} (Lean~\texttt{thm29}--\texttt{thm30}).
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{Exact universal Goldilocks over-dephasing parameters for $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ ($N=2,3$ certified in exact $\Q(i)$ via Suite~4; $N=4,5$ verified to 8 digits including out-of-sample $N=5$).}
+\caption{Exact universal Goldilocks over-dephasing parameters for $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ (proved analytically for all $N \ge 2$ in Theorem~\ref{thm:KN-goldilocks}; $N=2,3$ additionally certified in exact $\Q(i)$ via Suite~4; golden-section peaks at $h=1/2$ reproduced by \texttt{scripts/reproduce\_numerics.py}).}
 \label{tab:KN}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 $N$ & Plateau $\frac{1}{2}+\frac{1}{N^2}$ & Gap $\frac{N^2-1}{N^2}$ & Slope $c_1(N)=\frac{N^2+2}{2N^2(N+1)}$ & Penalty $c_2^{\mathrm{coh}}(N)=\frac{N^3(N+2)}{4(N-1)(N+1)^2}$ & Peak $\gamma_*(N, h=\frac{1}{2})$ \\
 \midrule
-2 & $3/4 = 0.75000$ & $3/4$ & $1/4 = 0.25000$ & $8/9 = 0.88889$ & $2.098$ ($\kcb = 0.8343 > 0.75$) \\
+2 & $3/4 = 0.75000$ & $3/4$ & $1/4 = 0.25000$ & $8/9 = 0.88889$ & $2.098$ ($\kcb = 0.8343 > 0.7500$) \\
 3 & $11/18 = 0.61111$ & $8/9$ & $11/72 = 0.15278$ & $135/128 = 1.05469$ & $1.359$ ($\kcb = 0.6348 > 0.6111$) \\
 4 & $9/16 = 0.56250$ & $15/16$ & $9/80 = 0.11250$ & $32/25 = 1.28000$ & $1.190$ ($\kcb = 0.5725 > 0.5625$) \\
-5 & $27/50 = 0.54000$ & $24/25$ & $9/100 = 0.09000$ & $875/576 = 1.51910$ & Out-of-sample exact match ($10^{-8}$) \\
+5 & $27/50 = 0.54000$ & $24/25$ & $9/100 = 0.09000$ & $875/576 = 1.51910$ & $1.122$ ($\kcb = 0.5453 > 0.5400$) \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 % =========================================================================
-\section{Dual Formal Verification and Open Frontiers}
+\section{Verification Architecture and Open Frontiers}
 \label{sec:verification}
 % =========================================================================
 
-Every algebraic identity, spectral inertia certificate, and finite-dimensional witness in this paper is verified by two independent, zero-trust machine-checked layers in our public MIT repository (\url{https://github.com/lluiseriksson/bohr-bochner-chiral-optical-bloch-curvature}):
+All computational and formal artifacts are archived in our public MIT repository (\url{https://github.com/lluiseriksson/bohr-bochner-chiral-optical-bloch-curvature}) with a clean three-layer separation of scope:
 \begin{enumerate}[label=\textbf{Layer \arabic*:},leftmargin=4.8em]
-\item \textbf{Standalone Zero-Mathlib Lean~4.36.0} (\path{lean/BohrBochnerOpticalBlochCurvature.lean}): 30~theorems (\texttt{thm01}--\texttt{thm30}) importing only \texttt{Init}, compiled with \path{-DwarningAsError=true} (0~\texttt{sorry}, 0~warnings, 0~custom axioms). They formalize $\Phi^*\Phi = I + N\mu^*\mu$, the trace-zero pigeonhole bound, strict gap $N(N-1) < N^2-2$, Cauchy--Bochner rank-1 and Sylvester positivity, Optical Bloch $U(1)$ block determinants, the exact $\gamma_\phi=0$ discriminant sum of squares, the $T=0$ Rabi catastrophe, AM--GM optimal dephasing $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$, the $K_2(\gamma,h)$ master cubic, and all universal $K_N(\gamma,h)$ Goldilocks rational identities.
-\item \textbf{AST-Audited Zero-Float Exact $\Q(i)$ Suite} (\path{verify/verify_zero_float.py}): 6~self-contained suites using exact Gaussian rationals $\Q(i)$ and exact Hermitian Bunch--Kaufman $LDL^*$ inertia pivoting, with 0~floating-point literals, calls, or numeric library imports (\texttt{ZERO\_FLOAT\_AST\_CLEAN}), producing the deterministic certificate \path{verify/c27_exact_certificate.json} with SHA-256 digest:
+\item \textbf{Standalone Zero-Mathlib Lean~4.36.0} (\path{lean/BohrBochnerOpticalBlochCurvature.lean}): 30~theorems (\texttt{thm01}--\texttt{thm30}) importing only \texttt{Init}, compiled with \path{-DwarningAsError=true} (0~\texttt{sorry}, 0~warnings, 0~custom axioms). This layer formally certifies the cleared-denominator integer, polynomial, and inequality identities underlying Theorems~\ref{thm:factorization}--\ref{thm:KN-goldilocks}: singular-value accounting (\texttt{thm01}--\texttt{thm02}), the $K_N(1)$ ground eigenvalue ratio (\texttt{thm03}), the trace-zero pigeonhole bound and strict gap $N(N-1) < N^2-2$ (\texttt{thm04}--\texttt{thm05}, \texttt{thm12}), the exact general-$N$ Rayleigh negativity on $[0,1)$ and slope/penalty derivations (\texttt{thm06}--\texttt{thm07}, \texttt{thm09}, \texttt{thm26}--\texttt{thm30}), Cauchy--Bochner positivity and spectrum (\texttt{thm08}, \texttt{thm10}--\texttt{thm11}), Optical Bloch determinants, $\gamma_\phi=0$ discriminant sum of squares, $T=0$ undriven discontinuity and Rabi catastrophe, and AM--GM optimal dephasing (\texttt{thm13}--\texttt{thm21}), and the genuine degree-7 polynomial Taylor factorization $36^3 P_{K_2}(1+d,h; k) = d^3 Q(d,h)$ plus quadratic square-completion optimality (\texttt{thm22}--\texttt{thm25}).
+\item \textbf{AST-Audited Zero-Float Exact $\Q(i)$ Matrix Suite} (\path{verify/verify_zero_float.py}): 6~self-contained suites operating over exact Gaussian rationals $\Q(i)$ with exact Hermitian Bunch--Kaufman $LDL^*$ inertia pivoting and 0~floating-point literals, calls, or numeric library imports (\texttt{ZERO\_FLOAT\_AST\_CLEAN}). This layer certifies the full-matrix operator factorizations $G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi$, $G_2^{\mathrm{coh}} = \Phi^*(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi$, $\widehat{G}_2^{\mathrm{coh}} = \frac{1}{2}(D_H\widehat{G}_1 + \widehat{G}_1 D_H^*)$, and $\Phi^*\Phi = I + N\mu^*\mu$ ($N=2,3$, Suite~1); all Cauchy--Bochner realizations $R=2,3,4,6,12$ (Suite~2); Optical Bloch detuning invariance, $T=0$ discontinuity ($\kcb=1/5$ at $\gamma_\phi=1/10$), $T=0$ catastrophe, $\gamma_\phi=0$ threshold $9/68$, Goldilocks rescue, and tilted-dephasing chirality (Suite~3); $K_2, K_3$ exact $\mu$-contractions~\eqref{eq:mu-G1}--\eqref{eq:mu-C0-C0}, two-point spectrum, $c_1(N)$, $c_2^{\mathrm{coh}}(N)$, and Goldilocks beats (Suite~4); and the direct $24\times 24$ Hermitian-jump anharmonic qutrit ($R=6$ exact) and boosted positive-curvature diode ($R>5/2$, $\kcb(+5H)>+2$, $\kcb(-5H)<-1$, Suite~5), generating the deterministic SHA-256 certificate \path{verify/c27_exact_certificate.json}:
 \begin{center}
-\footnotesize\texttt{3480fa27a9a511f250bab46e1986ae93b06caef2cf3eb590f75e3a9f46fbf3da}.
+\footnotesize\texttt{1aea21c7f9f1d34c1bbe6b4862c499a5dcd25330147a8e708d9ca33d5b54c046}.
 \end{center}
+\item \textbf{Reproducible Floating-Point Benchmarks} (\path{scripts/reproduce_numerics.py} and \path{scripts/generate_figures.py}): reproduces every decimal estimate in Tables~\ref{tab:bochner}--\ref{tab:KN}, Remarks~3.2 and~4.2 (including Weyl--Heisenberg $N=3$ numerical optimization and $K_2$--$K_5$ golden-section peaks), and Figures~\ref{fig:bohr-bochner}--\ref{fig:ob-goldilocks}.
 \end{enumerate}
 
 \paragraph{Open Frontiers.} Three compelling directions emerge directly from our results:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
 \item \emph{Non-Tracial KMS/GNS Driven Entropic Curvature:} Extend the exact $T\to 0^+$ three-tier critical-exponent hierarchy of Theorem~\ref{thm:optical-bloch} from operator-valued Bakry--\'Emery curvature $\mathrm{CD}_{\mathrm{cb}}(\kappa,\infty)$ to the non-tracial Carlen--Maas Wasserstein--2 / KMS gradient-flow curvature of driven Optical Bloch semigroups.
-\item \emph{Full-Dissipator Chiral Curvature Diode Ceiling:} While Theorem~\ref{thm:bohr-bochner} proves the sharp coherent ceiling $\Rch(\LL_0, H) = N(N-1)$, determining the maximum chiral ratio achievable under the simultaneous constraint of \emph{strictly positive undriven curvature} $\kcb(\LL_0) > 0$ (where our depolarizing-boosted qutrit already achieves $R = 2.674 > 2$) remains an intriguing convex-geometry problem.
-\item \emph{General Symmetric Graphs $G(\gamma)$:} Extend Theorem~\ref{thm:KN-goldilocks}'s closed-form Goldilocks law $c_1(N), c_2^{\mathrm{coh}}(N)$ to general Cayley and distance-regular graphs (e.g.\ hypercubes $Q_n(\gamma)$ and Weyl--Heisenberg tori $\Z_N^2$), where the $SU(N)$ immunity point splits into multi-scale dephasing manifolds.
+\item \emph{Full-Dissipator Chiral Curvature Diode Ceiling:} While Theorem~\ref{thm:bohr-bochner} proves the sharp coherent ceiling $\Rch(\LL_0, H) = N(N-1)$, determining the maximum chiral ratio achievable under the simultaneous constraint of \emph{strictly positive undriven curvature} $\kcb(\LL_0) > 0$ (where our depolarizing-boosted qutrit already certifies $R > 5/2 > 2$, numerically $2.674$) remains an intriguing convex-geometry problem.
+\item \emph{General Symmetric Graphs $G(\gamma)$:} Extend Theorem~\ref{thm:KN-goldilocks}'s closed-form Goldilocks law $c_1(N)$, $c_2^{\mathrm{coh}}(N)$ to general Cayley and distance-regular graphs (e.g.\ hypercubes $Q_n(\gamma)$ and Weyl--Heisenberg tori $\Z_N^2$), where the $SU(N)$ immunity point splits into multi-scale dephasing manifolds.
 \end{enumerate}
 
 \begin{thebibliography}{9}

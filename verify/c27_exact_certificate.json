@@ -1,10 +1,11 @@
 {
   "arr_id": "ARR-2026-7DPYW2H7K49S9RB2",
-  "master_sha256": "3480fa27a9a511f250bab46e1986ae93b06caef2cf3eb590f75e3a9f46fbf3da",
+  "master_sha256": "1aea21c7f9f1d34c1bbe6b4862c499a5dcd25330147a8e708d9ca33d5b54c046",
   "record_id": "arr:record:edb7b828-9e64-4e53-858b-f6769ccff381",
   "suite1_universal_factorization": {
     "N2": {
       "G1_exact_match": true,
+      "G2c_hat_commutator_exact": true,
       "G2coh_exact_match": true,
       "Phi_multiplicities": [
         4,
@@ -18,6 +19,7 @@
     },
     "N3": {
       "G1_exact_match": true,
+      "G2c_hat_commutator_exact": true,
       "G2coh_exact_match": true,
       "Phi_multiplicities": [
         21,
@@ -217,7 +219,17 @@
       "gp_1/2": {
         "neg_eigs_at_k_minus10000": 2,
         "rank_G1": 4
-      }
+      },
+      "undriven_gp_1_10_kappa_1_5_exact": [
+        3,
+        3,
+        0
+      ],
+      "undriven_gp_1_2_kappa_1_2_exact": [
+        3,
+        3,
+        0
+      ]
     },
     "detuning_invariance_exact": true,
     "goldilocks_sign_flip_rescue": {
@@ -261,6 +273,7 @@
       "c1_exact": "1/4",
       "c2_coh_exact": "8/9",
       "goldilocks_beat": "g=2, h=1/2 -> k > 4/5 > 3/4",
+      "mu_contraction_formulas_exact": true,
       "plateau_exact": "3/4",
       "two_point_spectrum_exact": true,
       "zeno_overdephase_drop": "g=10, h=1 -> k < 3/4"
@@ -270,6 +283,7 @@
       "c1_exact": "11/72",
       "c2_coh_exact": "135/128",
       "goldilocks_beat": "g=3/2, h=1/2 -> k > 63/100 > 11/18",
+      "mu_contraction_formulas_exact": true,
       "plateau_exact": "11/18",
       "two_point_spectrum_exact": true,
       "zeno_overdephase_drop": "g=5, h=1 -> k < 11/18"
@@ -305,7 +319,7 @@
     "float_calls": 0,
     "float_consts": 0,
     "forbidden_imports": [],
-    "source_sha256": "28b2a816b4ec0d5ac3d7c428c2977101993498824e92d250d63b7ba4c639556d",
+    "source_sha256": "3b5cd0d8b9bde345cd1c6d8cf24e802b8d071ca9fc90348651867f3914f32d93",
     "status": "ZERO_FLOAT_AST_CLEAN"
   }
 }
