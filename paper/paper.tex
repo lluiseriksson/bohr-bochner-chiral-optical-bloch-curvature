@@ -67,7 +67,7 @@ where $b(H) = \#\{|E_i - E_j| > 0\}$ counts the distinct positive Bohr transitio
 
 Third (\emph{Driven Optical Bloch Equations}), we derive the exact $U(1)$-adapted $6\times 6$ block reduction of driven thermal amplitude damping plus dephasing, proving exact Bohr--Bloch detuning invariance ($\partial_\Delta G_2 \equiv 0$), the closed-form $\gamma_\phi=0$ Rabi positivity threshold $\Omega_{\mathrm{crit}}^2(\gamma_\downarrow,\gamma_\uparrow)$, the exact zero-temperature phase structure---including both an undriven dephasing discontinuity $\kcb(\gamma_\downarrow,0,\gamma_\phi,0) = \min(\frac{\gamma_\downarrow}{2}, 2\gamma_\phi)$ ($\gamma_\phi>0$) vs.\ $\frac{\gamma_\downarrow}{2}$ ($\gamma_\phi=0$) and the discontinuous Rabi catastrophe $\kcb \equiv -\infty$ for all $\Omega\neq 0, \gamma_\phi \ge 0$---and an exact three-tier $T \to 0^+$ critical-exponent hierarchy: $-\Omega^2/\gamma_\uparrow$ ($\gamma_\phi=0$, exponent $-1$), $-|\Omega|\sqrt{\gamma_\phi/\gamma_\uparrow}$ (fixed $\gamma_\phi>0$, exponent $-1/2$), and $-|\Omega|(\gamma_\downarrow/\gamma_\uparrow)^{1/4}$ (exponent $-1/4$) attained uniquely by the AM--GM thermal geometric-mean dephasing rate $\gamma_\phi^* = \frac{1}{2}\sqrt{\gamma_\downarrow\gamma_\uparrow}$.
 
-Fourth (\emph{Goldilocks Over-Dephasing Windows on $K_N(\gamma)$}), for driven complete-graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ we prove analytically for \emph{all} $N \ge 2$ the exact $SU(N)$ immunity plateau $\kcb(K_N(1),h) = \frac{1}{2}+\frac{1}{N^2}$, the exact operator identities $G_1(1) = \frac{1}{2N}(I_{dN}+N\mu^*\mu)$ and $G_2(1) = \frac{3}{4N}I_{dN} + \frac{1}{4}\mu^*\mu$ (exact two-point spectrum $\{\frac{1}{2}+\frac{1}{N^2}, \frac{3}{2}\}$), exact vanishing $P_0 W P_0 = 0$, the exact $h$-independent positive slope $c_1(N) = \frac{N^2+2}{2N^2(N+1)}$, the exact second-order coherent penalty $c_2^{\mathrm{coh}}(N) = \frac{N^3(N+2)}{4(N-1)(N+1)^2}$, and the unconditional global bound $\kcb(K_N(\gamma),h) \le \kcb(K_N(\gamma),0) < \frac{1}{2}+\frac{1}{N^2}$ on $\gamma \in [0,1)$, proving that for every $N \ge 2$ and every finite $h \neq 0$ the global optimum satisfies $\gamma_*(N,h) > 1$ strictly before large-$\gamma$ coherent Zeno collapse. Scalar/polynomial identities are machine-checked by 30 standalone zero-Mathlib Lean~4.36.0 theorems, full-matrix factorizations and finite-dimensional witnesses are certified by 6 AST-audited zero-float $\Q(i)$ suites, and all floating-point benchmarks are reproduced by a companion script.
+Fourth (\emph{Goldilocks Over-Dephasing Windows and Universal Zeno Tail Law on $K_N(\gamma)$}), for driven complete-graph semigroups $K_N(\gamma) + i[h(J_N-I_N),\cdot]$ we prove analytically for \emph{all} $N \ge 2$ the exact $SU(N)$ immunity plateau $\kcb(K_N(1),h) = \frac{1}{2}+\frac{1}{N^2}$, the exact operator identities $G_1(1) = \frac{1}{2N}(I_{dN}+N\mu^*\mu)$ and $G_2(1) = \frac{3}{4N}I_{dN} + \frac{1}{4}\mu^*\mu$ (exact two-point spectrum $\{\frac{1}{2}+\frac{1}{N^2}, \frac{3}{2}\}$), exact vanishing $P_0 W P_0 = 0$, the exact $h$-independent positive slope $c_1(N) = \frac{N^2+2}{2N^2(N+1)}$, the exact second-order coherent penalty $c_2^{\mathrm{coh}}(N) = \frac{N^3(N+2)}{4(N-1)(N+1)^2}$, the global sub-plateau bound $\kcb(K_N(\gamma),h) < \frac{1}{2}+\frac{1}{N^2}$ on $\gamma \in [0,1)$, and the exact $\gamma \to \infty$ Zeno tail law $\kcb(K_N(\gamma),h) = \kappa_\infty(N,h) + \frac{c_+(N,h)}{\gamma} + O(\gamma^{-2})$ with finite limit $\kappa_\infty(N,h) = \frac{1}{2}+\frac{1}{N}-\frac{N^3}{2(N+2)}h^2$ and strictly positive approach-from-above coefficient $c_+(N,h) = \frac{N^3(N^2-2N+4)}{2(N+2)^2}h^2 + \frac{N^7(3N-2)}{8(N+2)^3}h^4 > 0$, proving unconditionally that for every $N \ge 2$ and every finite $h \neq 0$ the global optimum satisfies $\gamma_*(N,h) \in (1,\infty)$. Scalar/polynomial identities are machine-checked by 32 standalone zero-Mathlib Lean~4.36.0 theorems, full-matrix factorizations and finite-dimensional witnesses are certified by 6 AST-audited zero-float $\Q(i)$ suites, and all floating-point benchmarks are reproduced by a companion script.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Bakry--\'Emery curvature, Lindblad semigroups, chiral curvature rectification, Cauchy--Bochner kernel, Bohr spectrum, Optical Bloch equations, quantum Zeno deficit, formal verification.\\
@@ -333,7 +333,7 @@ Finally, because $\mathcal{S} = -\mathcal{S}$, the conjugation-pair map $p \maps
 
 \begin{table}[t]
 \centering
-\caption{Exact zero-float $\Q(i)$ Cauchy--Bochner witnesses and the positive-curvature $24\times 24$ qutrit chiral curvature diode (certified by \texttt{verify\_zero\_float.py}, Suites~2 and~5; decimal estimates reproduced by \texttt{scripts/reproduce\_numerics.py}).}
+\caption{Exact zero-float $\Q(i)$ Cauchy--Bochner witnesses and the positive-curvature $24\times 24$ qutrit chiral curvature diode (certified by \texttt{verify\_zero\_float.py}, Suites~2 and~5; spectra reported in the $+H \leftrightarrow -H$ orientation $\widetilde{G}_1|_{\mathcal{S}} = A$, cf.~\eqref{eq:bochner-rank1}; decimal estimates reproduced by \texttt{scripts/reproduce\_numerics.py}).}
 \label{tab:bochner}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccl@{}}
@@ -553,23 +553,34 @@ P_0 W P_0 &= 0 \quad\text{(for every Hermitian } H\text{)}, \label{eq:P0WP0} \\
 \mu C_0 G_1(1)^{-1} C_0 \mu^* &= \frac{N(3N-2)}{8} I_N + \frac{N(N-2)}{8} J_N. \label{eq:mu-C0-C0}
 \end{align}
 Consequently, for every $N \ge 2$ and every $h \in \R$,
-\begin{equation}
-\label{eq:KN-pert}
-\left.\frac{\partial \kcb(K_N(\gamma), h)}{\partial \gamma}\right|_{\gamma = 1} \;=\; c_1(N) \;:=\; \frac{N^2 + 2}{2N^2(N + 1)} \;>\; 0,
-\qquad
-c_2^{\mathrm{coh}}(N) \;:=\; \lambda_{\max}\bigl(\Delta_N^{-1} P_0 W^2 P_0\bigr) \;=\; \frac{N^3(N + 2)}{4(N - 1)(N + 1)^2}.
-\end{equation}
-Furthermore, for every $N \ge 2$, every $h \in \R$, and every $\gamma \in [0, 1)$,
+\begin{align}
+\left.\frac{\partial \kcb(K_N(\gamma), h)}{\partial \gamma}\right|_{\gamma = 1} &\;=\; c_1(N) \;:=\; \frac{N^2 + 2}{2N^2(N + 1)} \;>\; 0, \label{eq:KN-pert-c1} \\
+c_2^{\mathrm{coh}}(N) &\;:=\; \lambda_{\max}\bigl(\Delta_N^{-1} P_0 W^2 P_0\bigr) \;=\; \frac{N^3(N + 2)}{4(N - 1)(N + 1)^2}. \label{eq:KN-pert}
+\end{align}
+Furthermore, for every $N \ge 2$ and every $h \in \R$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item On the under-dephased interval $\gamma \in [0, 1)$,
 \begin{equation}
 \label{eq:KN-global-sub}
 \kcb(K_N(\gamma), h) \;\le\; \kcb(K_N(\gamma), 0) \;\le\; \frac{1}{2}+\frac{1}{N^2} + \frac{(\gamma-1)\bigl((N+2)\gamma + N(N-1)\bigr)}{2N^2(N+\gamma)} \;<\; \frac{1}{2}+\frac{1}{N^2}.
 \end{equation}
-Hence, for \emph{every} $N \ge 2$ and \emph{every} finite drive $h \neq 0$, the global curvature maximum on $[0,\infty)$ never occurs on $[0,1]$ and never pins to $\gamma = 1$, but always lies strictly in the over-dephased regime $\gamma_*(N,h) > 1$, obeying at large $|h|$:
+\item As $\gamma \to \infty$, the curvature converges to the \emph{exact finite Zeno limit}
+\begin{equation}
+\label{eq:KN-zeno-limit}
+\kappa_\infty(N, h) \;:=\; \lim_{\gamma \to \infty} \kcb(K_N(\gamma), h) \;=\; \frac{1}{2} + \frac{1}{N} - \frac{N^3}{2(N+2)}\,h^2,
+\end{equation}
+approached \emph{strictly from above} for every $h \neq 0$ according to the exact $O(\gamma^{-1})$ tail law
+\begin{align}
+\kcb(K_N(\gamma), h) &\;=\; \kappa_\infty(N, h) + \frac{c_+(N, h)}{\gamma} + O(\gamma^{-2}), \label{eq:KN-zeno-tail} \\
+c_+(N, h) &\;:=\; \frac{N^3(N^2-2N+4)}{2(N+2)^2}\,h^2 + \frac{N^7(3N-2)}{8(N+2)^3}\,h^4 \;>\; 0. \nonumber
+\end{align}
+\end{enumerate}
+Hence, for \emph{every} $N \ge 2$ and \emph{every} finite drive $h \neq 0$, the global curvature maximum on $[0,\infty)$ never occurs on $[0,1]$, never pins to $\gamma = 1$, and never escapes to $\gamma = \infty$, but is always attained at a finite strictly over-dephased optimum $\gamma_*(N,h) \in (1,\infty)$, obeying at large $|h|$:
 \begin{align}
 \gamma_*(N,h) &= 1 + \frac{(N-1)(N+1)(N^2+2)}{N^5(N+2)\,h^2} + O(h^{-4}), \label{eq:KN-goldilocks-asymp} \\
 \kcb(K_N(\gamma_*), h) - \Bigl(\frac{1}{2}+\frac{1}{N^2}\Bigr) &= \frac{(N-1)(N^2+2)^2}{4N^7(N+2)\,h^2} + O(h^{-4}), \label{eq:KN-goldilocks-gain}
 \end{align}
-before collapsing to $-\Theta(h^2)$ as $\gamma \to \infty$ by the Coherent Quantum Zeno Deficit~\cite{Eriksson2026C26}.
+before approaching the finite Zeno limit $\kappa_\infty(N,h) = \frac{1}{2}+\frac{1}{N}-\frac{N^3}{2(N+2)}h^2$ (which turns negative for $|h| > \sqrt{\frac{(N+2)^2}{N^4}}$ by the Coherent Quantum Zeno Deficit~\cite{Eriksson2026C26}).
 \end{enumerate}
 \end{theorem}
 
@@ -650,12 +661,45 @@ c_2^{\mathrm{coh}}(N) = \frac{\frac{N(N-1)(N+2)}{8}}{\frac{N^2-1}{N^2}\cdot \fra
 \]
 (Lean~\texttt{thm09}, \texttt{thm28}).
 
-\emph{4. Proof of the Global Over-Dephasing Bound~\eqref{eq:KN-global-sub} and Asymptotics~\eqref{eq:KN-goldilocks-asymp}--\eqref{eq:KN-goldilocks-gain}:}
-Under matrix transposition $\tau(X) = X^T$, the undriven generator satisfies $\LL_{K_N(\gamma),0}(X^T) = (\LL_{K_N(\gamma),0}(X))^T$, whereas for the real symmetric Hamiltonian $H = J_N - I_N$, $i[h H, X^T] = -i[h H, X]^T$. Hence $\LL_{K_N(\gamma), -h} = \tau \circ \LL_{K_N(\gamma), +h} \circ \tau$, which implies $\kcb(K_N(\gamma), -h) = \kcb(K_N(\gamma), +h)$. Because $\kcb(K_N(\gamma), h) = \inf_{\|v\|=1} \frac{\langle v, (G_2(\gamma,0) + h(1-\gamma)C_0) v\rangle}{\langle v, G_1(\gamma) v\rangle}$ is the infimum of affine functions of $h$, it is concave in $h$, so
+\emph{4. Proof of the Global Sub-Plateau Bound~\eqref{eq:KN-global-sub}, Exact Zeno Limit~\eqref{eq:KN-zeno-limit}--\eqref{eq:KN-zeno-tail}, and Unconditional Existence of $\gamma_*(N,h) \in (1,\infty)$:}
+First, consider entrywise complex conjugation $\sigma(X) := \overline{X}$, which is a genuine $*$-automorphism of $\MM$ ($\sigma(X^*Y) = \sigma(X)^*\sigma(Y)$). Because the jump operators $E_{ij}$ and the Hamiltonian $H = J_N - I_N$ have purely real entries, $\sigma(\LL_{K_N(\gamma),0}(X)) = \LL_{K_N(\gamma),0}(\sigma(X))$ whereas $\sigma(i[hH, X]) = -i[hH, \sigma(X)]$. Thus $\LL_{K_N(\gamma), -h} = \sigma \circ \LL_{K_N(\gamma), +h} \circ \sigma$, so in any real orthonormal basis of $\MMz$, $G_1(-h) = G_1(+h)$ and $G_2(-h) = \overline{G_2(+h)}$, which share the exact same eigenvalues: $\kcb(K_N(\gamma), -h) = \kcb(K_N(\gamma), +h)$. Because $\kcb(K_N(\gamma), h) = \inf_{\|v\|=1} \frac{\langle v, (G_2(\gamma,0) + h(1-\gamma)C_0) v\rangle}{\langle v, G_1(\gamma) v\rangle}$ is the infimum of affine functions of $h$, it is concave in $h$, so
 \[
 \kcb(K_N(\gamma), h) = \frac{1}{2}\bigl(\kcb(K_N(\gamma), +h) + \kcb(K_N(\gamma), -h)\bigr) \;\le\; \kcb(K_N(\gamma), 0) \;\le\; R_{P_0}(\gamma).
 \]
-By~\eqref{eq:mu-G1}--\eqref{eq:mu-G2} and Lean~\texttt{thm06}, $R_{P_0}(\gamma) < \frac{1}{2}+\frac{1}{N^2}$ for all $\gamma \in [0, 1)$, proving~\eqref{eq:KN-global-sub}! Since $c_1(N) > 0$ forces $\kcb(K_N(1+\delta), h) > \frac{1}{2}+\frac{1}{N^2}$ for sufficiently small $\delta > 0$, while $\kcb(K_N(\gamma), h) \to -\infty$ as $\gamma \to \infty$ for $h \neq 0$, the global maximum $\gamma_*(N,h)$ on $[0,\infty)$ is unconditionally achieved strictly in $(1, \infty)$ for every $N \ge 2$ and every $h \neq 0$. Maximizing $e_0 + c_1(N)\delta - (c_2^{\mathrm{coh}}(N)h^2 + c_2^{\mathrm{diss}}(N))\delta^2 + O(\delta^3)$ over $\delta > 0$ yields~\eqref{eq:KN-goldilocks-asymp}--\eqref{eq:KN-goldilocks-gain} (Lean~\texttt{thm29}--\texttt{thm30}).
+By~\eqref{eq:mu-G1}--\eqref{eq:mu-G2} and Lean~\texttt{thm06}, $R_{P_0}(\gamma) < \frac{1}{2}+\frac{1}{N^2}$ for all $\gamma \in [0, 1)$, proving~\eqref{eq:KN-global-sub}.
+
+Second, to establish~\eqref{eq:KN-zeno-limit}--\eqref{eq:KN-zeno-tail} for every $N \ge 2$, write $G_1(\gamma) = G_1^{(0)} + \gamma G_1^{\mathrm{diag}}$ and $G_2(\gamma, h) = A_0 + \gamma A_1 + \gamma^2 A_2 + h(1-\gamma)C_0$, and decompose $\MMz \otimes \C^N = \mathcal{V}_c \oplus \mathcal{R} \oplus \mathcal{K}_{\mathrm{off}}$ orthogonally, where $\mathcal{V}_c := \mathrm{Cartan}\otimes\C^N$ ($\dim N(N-1)$), $\mathcal{R} := \operatorname{span}\{E_{ij}\otimes|j\rangle : i\neq j\}$ ($\dim N(N-1)$), and $\mathcal{K}_{\mathrm{off}} := \operatorname{span}\{E_{ij}\otimes|m\rangle : i\neq j,\, m\neq j\}$ ($\dim N(N-1)(N-2)$).
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Block structure:} Because $[E_{kk}, D] = 0$ and $\LL_{K_N(\gamma),0}(D) = -D$ for every traceless diagonal $D \in \mathrm{Cartan}$, we have $G_1^{\mathrm{diag}}|_{\mathcal{V}_c} = A_2|_{\mathcal{V}_c} = A_1|_{\mathcal{V}_c} = C_0|_{\mathcal{V}_c} = 0$, and $\mathcal{V}_c$ decouples completely from $\mathcal{K}_{\mathrm{off}}$ in $G_1(\gamma)$ and $G_2(\gamma, h)$. On $\mathcal{V}_c$, direct evaluation of $\Gamma_0$ and $\Gamma_2(K_N(0),0)$ on diagonal traceless matrices gives
+\[
+G_{1,c} = \frac{1}{2N} I_{\mathcal{V}_c} + \frac{1}{2}\mu_c^*\mu_c, \qquad
+A_{0,c} = \frac{3}{4N} I_{\mathcal{V}_c} + \frac{1}{4}\mu_c^*\mu_c,
+\]
+where $\mu_c := \mu|_{\mathcal{V}_c}$ satisfies $\mu_c\mu_c^* = \sum_k (E_{kk}^\circ)^2 = \frac{N-1}{N} I_N$. Hence $A_{0,c} \ge (\frac{1}{2}+\frac{1}{N})G_{1,c}$ on $\mathcal{V}_c$ with equality if and only if $w \in \im(\mu_c^*) = \operatorname{span}\{E_{mm}^\circ\otimes|m\rangle : m=1,\dots,N\}$ (and eigenvalue $\frac{3}{2}$ on $\ker\mu_c$). On each fiber $\mathcal{R}_i := \operatorname{span}\{E_{ij}\otimes|j\rangle : j\neq i\}$ of $\mathcal{R}$, $[E_{kk}, E_{ij}] = (\delta_{ki}-\delta_{kj})E_{ij}$ and $\LL_{\mathrm{diag}}(E_{ij}) = -\frac{1}{N}E_{ij}$ yield
+\begin{align*}
+G_1^{\mathrm{diag}}|_{\mathcal{R}_i} &= \frac{1}{2N}(I_{N-1} + J_{N-1}), \qquad
+A_2|_{\mathcal{R}_i} = \frac{1}{4N^2}(3I_{N-1} + J_{N-1}), \\
+A_2|_{\mathcal{R}_i}^{-1} &= \frac{4N^2}{3}\Bigl(I_{N-1} - \frac{1}{N+2}J_{N-1}\Bigr),
+\end{align*}
+while on $\mathcal{K}_{\mathrm{off}}$ we have $G_1^{\mathrm{diag}}|_{\mathcal{K}_{\mathrm{off}}} = A_2|_{\mathcal{K}_{\mathrm{off}}} = 0$ and $A_1|_{\mathcal{K}_{\mathrm{off}}} = \frac{1}{N^2} I_{\mathcal{K}_{\mathrm{off}}} > 0$. Thus all eigenvalues supported on $\mathcal{R} \oplus \mathcal{K}_{\mathrm{off}}$ diverge as $+\Theta(\gamma)$, and the $\gamma\to\infty$ limit of $\kcb(K_N(\gamma), h)$ is governed by the Schur complement $M_{\mathrm{eff}}(h) := A_{0,c} - h^2 S_c$ on $\mathcal{V}_c$, where $S_c := C_{0,c\mathcal{R}} A_{2,\mathcal{R}}^{-1} C_{0,\mathcal{R}c}$.
+\item \emph{Exact operator identity and sharp Cauchy--Schwarz bound for $S_c$:} For any $w = \sum_{m=1}^N D^{(m)}\otimes|m\rangle \in \mathcal{V}_c$ with $D^{(m)} = \mathrm{diag}(d_1^{(m)},\dots,d_N^{(m)})$ traceless, set $b_{im} := d_m^{(m)} - d_i^{(m)}$ (so $b_{ii}=0$, $\sum_{i,m}|b_{im}|^2 = \|w\|^2 + N\|\mu_c w\|^2 = 2N\langle w, G_{1,c} w\rangle$) and $a_i := \sum_{m\neq i} b_{im}$. Using~\eqref{eq:gamma2coh} with $[E_{kk}, D^{(m)}] = 0$ and $[i[H,E_{kk}], D^{(m)}] = i\sum_{p\neq k}(d_k^{(m)}-d_p^{(m)})(E_{pk}+E_{kp})$ gives $\langle w, C_0(E_{ij}\otimes|j\rangle)\rangle = -\frac{i}{4N}(a_i + b_{ij})$ for every $i\neq j$, with fiber sum $\sum_{j\neq i}(a_i+b_{ij}) = N a_i$. Evaluating $\langle w, S_c w\rangle = \frac{1}{12}\sum_i\bigl(\sum_{j\neq i}|a_i+b_{ij}|^2 - \frac{N^2}{N+2}|a_i|^2\bigr)$ collapses exactly to
+\[
+\langle w, S_c w\rangle \;=\; \frac{N}{6}\langle w, G_{1,c} w\rangle + \frac{3N+2}{12(N+2)}\sum_{i=1}^N |a_i|^2.
+\]
+By Cauchy--Schwarz, $|a_i|^2 = \bigl|\sum_{m\neq i} b_{im}\bigr|^2 \le (N-1)\sum_{m\neq i}|b_{im}|^2$, so summing over $i$ yields $\sum_i |a_i|^2 \le 2N(N-1)\langle w, G_{1,c} w\rangle$ and hence (Lean~\texttt{thm31})
+\[
+\langle w, S_c w\rangle \;\le\; \Bigl(\frac{N}{6} + \frac{2N(N-1)(3N+2)}{12(N+2)}\Bigr)\langle w, G_{1,c} w\rangle \;=\; \frac{N^3}{2(N+2)}\langle w, G_{1,c} w\rangle,
+\]
+with equality if and only if $b_{im}$ is independent of $m\neq i$ for every $i$. Combining $A_{0,c} \ge (\frac{1}{2}+\frac{1}{N})G_{1,c}$ and $S_c \le \frac{N^3}{2(N+2)}G_{1,c}$ yields the exact $\gamma\to\infty$ Zeno limit~\eqref{eq:KN-zeno-limit}, attained on the unique ground state line $\C v_*$ ($v_* := \sum_{m=1}^N E_{mm}^\circ\otimes|m\rangle$) for every $N \ge 3$ and $h\neq 0$ (since $w = \sum_m c_m E_{mm}^\circ\otimes|m\rangle \in \im(\mu_c^*)$ has $b_{im} = c_m$, which is independent of $m\neq i$ for all $i$ iff $c_1=\dots=c_N$), and on all of $\mathcal{V}_c$ at $N=2$.
+\item \emph{Exact $O(\gamma^{-1})$ approach from above:} At $N = 2$, substituting $\kappa = 1 - h^2$ into~\eqref{eq:PK2} cancels the $\gamma^3$ term identically and gives $P_{K_2}(\gamma, h; 1-h^2) = -8h^2(1+h^2)\gamma^2 + O(\gamma) < 0$ (Lean~\texttt{thm32}) while $\partial_\kappa P_{K_2} = 8\gamma^3 + O(\gamma^2) > 0$, immediately yielding $\kcb(K_2(\gamma), h) = (1-h^2) + \frac{h^2(1+h^2)}{\gamma} + O(\gamma^{-2})$, which matches~\eqref{eq:KN-zeno-tail} at $N=2$. For every $N \ge 3$ and $h\neq 0$, the ground state $v_*$ of $M_{\mathrm{eff}}(h)$ is non-degenerate and satisfies the exact splitting $\mu^*|\mathbf{1}\rangle = v_* + w_{\mathcal{R}}$, where $w_{\mathcal{R}} := \sum_{i\neq j} E_{ij}\otimes|j\rangle \in \mathcal{R}$ ($\|w_{\mathcal{R}}\|^2 = N(N-1)$, $\|v_*\|^2 = N-1$, $\langle v_*, G_{1,c} v_*\rangle = \frac{N-1}{2}$). Direct evaluation gives $C_0 v_* = \frac{i}{4} w_{\mathcal{R}}$, $A_2 w_{\mathcal{R}} = \frac{N+2}{4N^2} w_{\mathcal{R}}$, $G_1^{\mathrm{diag}} w_{\mathcal{R}} = \frac{1}{2} w_{\mathcal{R}}$, $\langle w_{\mathcal{R}}, A_1 w_{\mathcal{R}}\rangle = \frac{N-1}{2N}\|w_{\mathcal{R}}\|^2$, and real projections $P_{\mathcal{R}} G_1^{(0)} v_* = \frac{N-1}{2N} w_{\mathcal{R}}$ and $P_{\mathcal{R}} A_0 v_* = \frac{N-1}{4N} w_{\mathcal{R}}$ (whose real inner products with $i w_{\mathcal{R}}$ vanish identically). Moreover, $\langle \mu^*\mathbf{1}, C_0 \mu^*\mathbf{1}\rangle = 0$ forces $\langle w_{\mathcal{R}}, C_0 w_{\mathcal{R}}\rangle = 0$, and subtracting $\|P_{\mathcal{V}_c} C_0\mu^*\mathbf{1}\|^2 = \frac{N^2(N-1)}{16}$ and $\|P_{\mathcal{R}} C_0\mu^*\mathbf{1}\|^2 = \frac{N(N-1)}{16}$ from $\|C_0\mu^*\mathbf{1}\|^2 = \frac{N(N-1)(N+2)}{16}$ (proved in Step~3) gives by Pythagoras $\|P_{\mathcal{K}_{\mathrm{off}}} C_0 w_{\mathcal{R}}\|^2 = \frac{N(N-1)}{16} = \frac{1}{16}\|w_{\mathcal{R}}\|^2$. Expanding the 3-block Schur complement $(\mathcal{V}_c, \mathcal{R}, \mathcal{K}_{\mathrm{off}})$ through $O(\gamma^{-1})$ on $v_*$ therefore yields
+\begin{align*}
+c_+(N, h)
+&= \frac{N^3}{N+2} h^2 + \frac{2N^5}{(N+2)^2} h^2\Bigl(\frac{N-1}{2N} - \frac{1}{2}\kappa_\infty(N,h) - \frac{N^2}{16}h^2\Bigr) \\
+&= \frac{N^3(N^2-2N+4)}{2(N+2)^2}\,h^2 + \frac{N^7(3N-2)}{8(N+2)^3}\,h^4 > 0
+\end{align*}
+(Lean~\texttt{thm31}), proving~\eqref{eq:KN-zeno-tail} for every $N \ge 2$ and every $h \neq 0$.
+\end{enumerate}
+Because $c_1(N) > 0$ gives $\sup_{\gamma>1} \kcb(K_N(\gamma), h) > \frac{1}{2}+\frac{1}{N^2} \ge \sup_{\gamma\in[0,1]} \kcb(K_N(\gamma), h)$ and $c_+(N, h) > 0$ gives $\sup_{\gamma>1} \kcb(K_N(\gamma), h) > \kappa_\infty(N, h)$, the continuous function $\gamma \mapsto \kcb(K_N(\gamma), h)$ on $[0,\infty)$ unconditionally attains its global maximum at a finite strictly over-dephased point $\gamma_*(N,h) \in (1,\infty)$ for every $N \ge 2$ and every $h \neq 0$. Maximizing $e_0 + c_1(N)\delta - (c_2^{\mathrm{coh}}(N)h^2 + c_2^{\mathrm{diss}}(N))\delta^2 + O(\delta^3)$ over $\delta > 0$ yields~\eqref{eq:KN-goldilocks-asymp}--\eqref{eq:KN-goldilocks-gain} (Lean~\texttt{thm29}--\texttt{thm30}).
 \end{proof}
 
 \begin{table}[t]
@@ -682,7 +726,7 @@ $N$ & Plateau $\frac{1}{2}+\frac{1}{N^2}$ & Gap $\frac{N^2-1}{N^2}$ & Slope $c_1
 
 All computational and formal artifacts are archived in our public MIT repository (\url{https://github.com/lluiseriksson/bohr-bochner-chiral-optical-bloch-curvature}) with a clean three-layer separation of scope:
 \begin{enumerate}[label=\textbf{Layer \arabic*:},leftmargin=4.8em]
-\item \textbf{Standalone Zero-Mathlib Lean~4.36.0} (\path{lean/BohrBochnerOpticalBlochCurvature.lean}): 30~theorems (\texttt{thm01}--\texttt{thm30}) importing only \texttt{Init}, compiled with \path{-DwarningAsError=true} (0~\texttt{sorry}, 0~warnings, 0~custom axioms). This layer formally certifies the cleared-denominator integer, polynomial, and inequality identities underlying Theorems~\ref{thm:factorization}--\ref{thm:KN-goldilocks}: singular-value accounting (\texttt{thm01}--\texttt{thm02}), the $K_N(1)$ ground eigenvalue ratio (\texttt{thm03}), the trace-zero pigeonhole bound and strict gap $N(N-1) < N^2-2$ (\texttt{thm04}--\texttt{thm05}, \texttt{thm12}), the exact general-$N$ Rayleigh negativity on $[0,1)$ and slope/penalty derivations (\texttt{thm06}--\texttt{thm07}, \texttt{thm09}, \texttt{thm26}--\texttt{thm30}), Cauchy--Bochner positivity and spectrum (\texttt{thm08}, \texttt{thm10}--\texttt{thm11}), Optical Bloch determinants, $\gamma_\phi=0$ discriminant sum of squares, $T=0$ undriven discontinuity and Rabi catastrophe, and AM--GM optimal dephasing (\texttt{thm13}--\texttt{thm21}), and the genuine degree-7 polynomial Taylor factorization $36^3 P_{K_2}(1+d,h; k) = d^3 Q(d,h)$ plus quadratic square-completion optimality (\texttt{thm22}--\texttt{thm25}).
+\item \textbf{Standalone Zero-Mathlib Lean~4.36.0} (\path{lean/BohrBochnerOpticalBlochCurvature.lean}): 32~theorems (\texttt{thm01}--\texttt{thm32}) importing only \texttt{Init}, compiled with \path{-DwarningAsError=true} (0~\texttt{sorry}, 0~warnings, 0~custom axioms). This layer formally certifies the cleared-denominator integer, polynomial, and inequality identities underlying Theorems~\ref{thm:factorization}--\ref{thm:KN-goldilocks}: singular-value accounting (\texttt{thm01}--\texttt{thm02}), the $K_N(1)$ ground eigenvalue ratio (\texttt{thm03}), the trace-zero pigeonhole bound and strict gap $N(N-1) < N^2-2$ (\texttt{thm04}--\texttt{thm05}, \texttt{thm12}), the exact general-$N$ Rayleigh negativity on $[0,1)$, slope/penalty derivations, and Zeno Cauchy--Schwarz/tail positivity identities (\texttt{thm06}--\texttt{thm07}, \texttt{thm09}, \texttt{thm26}--\texttt{thm32}), Cauchy--Bochner positivity and spectrum (\texttt{thm08}, \texttt{thm10}--\texttt{thm11}), Optical Bloch determinants, $\gamma_\phi=0$ discriminant sum of squares, $T=0$ undriven discontinuity and Rabi catastrophe, and AM--GM optimal dephasing (\texttt{thm13}--\texttt{thm21}), and the genuine degree-7 polynomial Taylor factorization $36^3 P_{K_2}(1+d,h; k) = d^3 Q(d,h)$ plus quadratic square-completion optimality and $N=2$ Zeno approach-from-above (\texttt{thm22}--\texttt{thm25}, \texttt{thm32}).
 \item \textbf{AST-Audited Zero-Float Exact $\Q(i)$ Matrix Suite} (\path{verify/verify_zero_float.py}): 6~self-contained suites operating over exact Gaussian rationals $\Q(i)$ with exact Hermitian Bunch--Kaufman $LDL^*$ inertia pivoting and 0~floating-point literals, calls, or numeric library imports (\texttt{ZERO\_FLOAT\_AST\_CLEAN}). This layer certifies the full-matrix operator factorizations $G_1 = \Phi^*(\widetilde{G}_1 \otimes I_N)\Phi$, $G_2^{\mathrm{coh}} = \Phi^*(\widetilde{G}_2^{\mathrm{coh}} \otimes I_N)\Phi$, $\widehat{G}_2^{\mathrm{coh}} = \frac{1}{2}(D_H\widehat{G}_1 + \widehat{G}_1 D_H^*)$, and $\Phi^*\Phi = I + N\mu^*\mu$ ($N=2,3$, Suite~1); all Cauchy--Bochner realizations $R=2,3,4,6,12$ (Suite~2); Optical Bloch detuning invariance, $T=0$ discontinuity ($\kcb=1/5$ at $\gamma_\phi=1/10$), $T=0$ catastrophe, $\gamma_\phi=0$ threshold $9/68$, Goldilocks rescue, and tilted-dephasing chirality (Suite~3); $K_2, K_3$ exact $\mu$-contractions~\eqref{eq:mu-G1}--\eqref{eq:mu-C0-C0}, two-point spectrum, $c_1(N)$, $c_2^{\mathrm{coh}}(N)$, and Goldilocks beats (Suite~4); and the direct $24\times 24$ Hermitian-jump anharmonic qutrit ($R=6$ exact) and boosted positive-curvature diode ($R>5/2$, $\kcb(+5H)>+2$, $\kcb(-5H)<-1$, Suite~5), generating the deterministic SHA-256 certificate \path{verify/c27_exact_certificate.json}:
 \begin{center}
 \footnotesize\texttt{1aea21c7f9f1d34c1bbe6b4862c499a5dcd25330147a8e708d9ca33d5b54c046}.

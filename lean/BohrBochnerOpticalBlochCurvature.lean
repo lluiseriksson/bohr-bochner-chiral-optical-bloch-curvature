@@ -121,9 +121,9 @@ theorem thm09_KN_c2_coh_general_N_derivation (N : Int) :
 
 /-- Theorem 10: Exact 3x3 Sylvester leading principal minors for N=2 Cauchy-Bochner matrix A_real:
     With A_real = [[1, 4*sqrt(2)/5, 2*sqrt(2)/5], [4*sqrt(2)/5, 3/2, 1/2], [2*sqrt(2)/5, 1/2, 1/2]],
-    cleared minors are M1 = 1 > 0, 50*M2 = 75 - 64 = 11 > 0, 50*M3 = 25 - 16 + 16 - 24 = 1 > 0. -/
+    cleared minors are M1 = 1 > 0, 50*M2 = 75 - 64 = 11 > 0, 50*M3 = 25 - 32 + 32 - 24 = 1 > 0. -/
 theorem thm10_bochner_n2_exact_sylvester_minors :
-    ((1 : Int) > 0) /\ ((75 : Int) - 64 = 11) /\ ((25 : Int) - 16 + 16 - 24 = 1) := by
+    ((1 : Int) > 0) /\ ((75 : Int) - 64 = 11) /\ ((25 : Int) - 32 + 32 - 24 = 1) := by
   decide
 
 /-- Theorem 11: Exact general-N trace-zero spectrum check for Cauchy-Bochner witness of rank r = k - 1:
@@ -412,6 +412,36 @@ theorem thm30_KN_goldilocks_gain_identity (N : Int) :
     let g_num := (N - 1) * (N * N + 2) * (N * N + 2)
     let g_den := 4 * N * N * N * N * N * N * N * (N + 2)
     (c1_num * c1_num * c2_den) * g_den = (4 * c1_den * c1_den * c2_num) * g_num := by
+  grind
+
+/-- Theorem 31: Exact general-N Zeno limit Cauchy-Schwarz cancellation and 1/gamma coefficient algebra:
+    (a) N/6 + ((3*N+2)/(12*(N+2))) * 2*N*(N-1) = N^3 / (2*(N+2)) (cleared denominator 12*(N+2));
+    (b) 2*(N+2) + N*(N-4) = N^2 - 2*N + 4 = (N-1)^2 + 3 > 0 for all N >= 2;
+    (c) 4*N^3 - N^2*(N+2) = N^2*(3*N - 2) > 0 for all N >= 2. -/
+theorem thm31_KN_zeno_limit_and_tail_algebra (N : Int) (hN : N >= 2) :
+    (2 * N * (N + 2) + 2 * N * (N - 1) * (3 * N + 2) = 6 * N * N * N) /\
+    (2 * (N + 2) + N * (N - 4) = (N - 1) * (N - 1) + 3) /\
+    ((N - 1) * (N - 1) + 3 > 0) /\
+    (4 * N * N * N - N * N * (N + 2) = N * N * (3 * N - 2)) /\
+    (3 * N - 2 > 0) := by
+  refine ⟨by grind, by grind, ?_, by grind, by omega⟩
+  have hsq : 0 <= (N - 1) * (N - 1) := sq_nonneg (N - 1)
+  omega
+
+/-- Theorem 32: Exact N=2 master cubic Zeno approach-from-above identity:
+    Substituting kappa = 1 - h^2 into P_{K_2}(g, h; kappa) cancels the g^3 term identically
+    and yields P_{K_2}(g, h; 1 - h^2) = -8*h^2*(1 + h^2)*g^2 + (2 + 8*h^2 - 16*h^4 - 16*h^6)*g + (12*h^4 - 1),
+    whose leading g^2 coefficient -8*h^2*(1 + h^2) is strictly negative for all h != 0. -/
+theorem thm32_K2_zeno_approach_from_above (g h : Int) :
+    let k := 1 - h * h
+    let pk2 := 16 * g * k * k * k
+             - 4 * (6 * g * g + 8 * g + 1) * k * k
+             + 4 * (2 * g * g * g + 9 * g * g + 6 * g + 1) * k
+             - (2 * g + 1) * (2 * g + 1) * (2 * g + 1)
+             + 4 * h * h * (g - 1) * (g - 1) * (2 * g + 3 - 4 * k)
+    pk2 = -8 * h * h * (1 + h * h) * g * g
+        + (2 + 8 * h * h - 16 * h * h * h * h - 16 * h * h * h * h * h * h) * g
+        + (12 * h * h * h * h - 1) := by
   grind
 
 end BohrBochnerOpticalBloch
