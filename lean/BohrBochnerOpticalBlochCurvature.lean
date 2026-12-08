@@ -1,7 +1,7 @@
 /-
   BohrBochnerOpticalBlochCurvature.lean
   Standalone zero-Mathlib (Init-only) Lean 4.36.0 formalization for Cycle 27
-  (ARR-2026-7DPYW2H7K49S9RB2, v1.0.1):
+  (ARR-2026-7DPYW2H7K49S9RB2, v1.0.3):
   Scalar, polynomial, and cleared-denominator rational algebraic certificates
   supporting the exact matrix proofs in the paper and verify/verify_zero_float.py.
 
