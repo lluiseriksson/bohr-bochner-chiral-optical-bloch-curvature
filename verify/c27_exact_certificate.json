@@ -1,0 +1,311 @@
+{
+  "arr_id": "ARR-2026-7DPYW2H7K49S9RB2",
+  "master_sha256": "3480fa27a9a511f250bab46e1986ae93b06caef2cf3eb590f75e3a9f46fbf3da",
+  "record_id": "arr:record:edb7b828-9e64-4e53-858b-f6769ccff381",
+  "suite1_universal_factorization": {
+    "N2": {
+      "G1_exact_match": true,
+      "G2coh_exact_match": true,
+      "Phi_multiplicities": [
+        4,
+        2
+      ],
+      "Phi_singular_values_exact": [
+        1,
+        2
+      ],
+      "trace_S_zero": true
+    },
+    "N3": {
+      "G1_exact_match": true,
+      "G2coh_exact_match": true,
+      "Phi_multiplicities": [
+        21,
+        3
+      ],
+      "Phi_singular_values_exact": [
+        1,
+        3
+      ],
+      "trace_S_zero": true
+    }
+  },
+  "suite2_bochner_realization": {
+    "bochner_witnesses": [
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          2
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          2,
+          0
+        ],
+        "N": 2,
+        "R_exact": 2,
+        "b_H": 1,
+        "h_diag": [
+          0,
+          1
+        ],
+        "k_subspace": 3
+      },
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          2
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          2,
+          0
+        ],
+        "N": 3,
+        "R_exact": 2,
+        "b_H": 1,
+        "h_diag": [
+          0,
+          0,
+          1
+        ],
+        "k_subspace": 3
+      },
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          3
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          3,
+          0
+        ],
+        "N": 3,
+        "R_exact": 3,
+        "b_H": 2,
+        "h_diag": [
+          0,
+          1,
+          2
+        ],
+        "k_subspace": 4
+      },
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          4
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          4,
+          0
+        ],
+        "N": 3,
+        "R_exact": 4,
+        "b_H": 2,
+        "h_diag": [
+          0,
+          1,
+          2
+        ],
+        "k_subspace": 5
+      },
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          6
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          6,
+          0
+        ],
+        "N": 3,
+        "R_exact": 6,
+        "b_H": 3,
+        "h_diag": [
+          0,
+          1,
+          5
+        ],
+        "k_subspace": 7
+      },
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          6
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          6,
+          0
+        ],
+        "N": 4,
+        "R_exact": 6,
+        "b_H": 3,
+        "h_diag": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "k_subspace": 7
+      },
+      {
+        "A_real_PD": true,
+        "G2c_minus_R_A_inertia": [
+          0,
+          1,
+          12
+        ],
+        "G2c_plus_A_inertia": [
+          1,
+          12,
+          0
+        ],
+        "N": 4,
+        "R_exact": 12,
+        "b_H": 6,
+        "h_diag": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "k_subspace": 13
+      }
+    ],
+    "full_24x24_qutrit_R6_exact": {
+      "G1_inertia": [
+        24,
+        0,
+        0
+      ],
+      "G2c_minus_6G1_inertia": [
+        0,
+        3,
+        21
+      ],
+      "G2c_plus_G1_inertia": [
+        6,
+        18,
+        0
+      ],
+      "R_exact": 6,
+      "multiplicity": 3
+    }
+  },
+  "suite3_optical_bloch": {
+    "T0_catastrophe": {
+      "gp_0": {
+        "neg_eigs_at_k_minus10000": 2,
+        "rank_G1": 2
+      },
+      "gp_1/2": {
+        "neg_eigs_at_k_minus10000": 2,
+        "rank_G1": 4
+      }
+    },
+    "detuning_invariance_exact": true,
+    "goldilocks_sign_flip_rescue": {
+      "gp0_neg_eigs": 2,
+      "gp5_overdephase_neg_eigs": 1,
+      "gp_half_gt_half": true
+    },
+    "gp0_threshold_9_over_68_bracket": {
+      "above_inertia": [
+        5,
+        0,
+        1
+      ],
+      "below_inertia": [
+        6,
+        0,
+        0
+      ]
+    },
+    "lowT_three_tier_at_gu_1e_4": {
+      "gp_fixed_1_lt_minus99": true,
+      "gp_opt_1_200_bracket": "(-10, -9)"
+    },
+    "su2_immunity_exact": true,
+    "tilted_nonunital_chirality_at_minus_7_10": {
+      "minus_H_inertia": [
+        5,
+        0,
+        1
+      ],
+      "plus_H_inertia": [
+        6,
+        0,
+        0
+      ]
+    }
+  },
+  "suite4_KN_goldilocks": {
+    "K_2": {
+      "P0_W_P0_zero": true,
+      "c1_exact": "1/4",
+      "c2_coh_exact": "8/9",
+      "goldilocks_beat": "g=2, h=1/2 -> k > 4/5 > 3/4",
+      "plateau_exact": "3/4",
+      "two_point_spectrum_exact": true,
+      "zeno_overdephase_drop": "g=10, h=1 -> k < 3/4"
+    },
+    "K_3": {
+      "P0_W_P0_zero": true,
+      "c1_exact": "11/72",
+      "c2_coh_exact": "135/128",
+      "goldilocks_beat": "g=3/2, h=1/2 -> k > 63/100 > 11/18",
+      "plateau_exact": "11/18",
+      "two_point_spectrum_exact": true,
+      "zeno_overdephase_drop": "g=5, h=1 -> k < 11/18"
+    }
+  },
+  "suite5_direct_24x24_qutrit_R6_diode": {
+    "G2c_minus_6G1_inertia": [
+      0,
+      3,
+      21
+    ],
+    "G2c_plus_G1_inertia": [
+      6,
+      18,
+      0
+    ],
+    "all_jumps_hermitian_Q_i": true,
+    "direct_24x24_R_exact": 6,
+    "n_hermitian_jumps": 8,
+    "oriented_sign": "+H",
+    "pure_R6_t5_asymmetry": {
+      "minus_5_lt_minus16": true,
+      "plus_5_gt_minus4": true
+    },
+    "qutrit_diode_c_half_sign_flip": {
+      "R_strictly_gt_5_over_2_cert_scale": "437/512",
+      "k0_gt_3": true,
+      "minus_5H_lt_minus1": true,
+      "plus_5H_gt_plus2": true
+    }
+  },
+  "suite6_ast_audit": {
+    "float_calls": 0,
+    "float_consts": 0,
+    "forbidden_imports": [],
+    "source_sha256": "28b2a816b4ec0d5ac3d7c428c2977101993498824e92d250d63b7ba4c639556d",
+    "status": "ZERO_FLOAT_AST_CLEAN"
+  }
+}

@@ -1,0 +1,41 @@
+name: Cycle 27 Dual Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Verify 30 standalone Lean 4.36.0 theorems (-DwarningAsError=true)
+        run: lean -DwarningAsError=true lean/BohrBochnerOpticalBlochCurvature.lean
+
+  zero-float-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 6/6 zero-float Q(i) suites & AST audit
+        run: python3 verify/verify_zero_float.py
+
+  pytest-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run pytest suite
+        run: pytest -q tests/test_c27.py
